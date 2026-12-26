@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tft-helper",
+  "compatibility_date": "2026-12-17",
+  "routes": [{ "pattern": "tft.y1shua1.com", "custom_domain": true }],
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "not_found_handling": "single-page-application"
+  }
+}

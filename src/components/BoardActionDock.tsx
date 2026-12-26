@@ -1,4 +1,4 @@
-import { ArrowRight, Package, RefreshCw, Trash2 } from 'lucide-react';
+﻿import { Package, RefreshCw, Trash2 } from 'lucide-react';
 import type { Champion, StageVariant } from '../engine/types';
 import { getCostBorderClass } from './uiUtils';
 
@@ -14,13 +14,10 @@ export function BoardActionDock({
   const hasTempUnlock = Boolean(
     variant.temporaryUnlockUnits && variant.temporaryUnlockUnits.length > 0
   );
-  const hasDiff =
-    variant.diffFromPrev.added.length > 0 ||
-    variant.diffFromPrev.removed.length > 0;
   const hasKeep = variant.keepOnBench.length > 0;
   const hasFlex = variant.flexAlternatives.length > 0;
 
-  if (!hasTempUnlock && !hasDiff && !hasKeep && !hasFlex) {
+  if (!hasTempUnlock && !hasKeep && !hasFlex) {
     return null;
   }
 
@@ -32,7 +29,7 @@ export function BoardActionDock({
           <div className="rounded-lg border border-rose-500/40 bg-rose-950/25 px-2.5 py-2">
             <div className="mb-1 flex items-center gap-1.5 text-[11px] font-bold text-rose-300">
               <Trash2 className="h-3.5 w-3.5" />
-              临时凑羁绊牌（解锁史密奇立刻卖）
+              临时凑数（解锁史密奇后卖）
             </div>
             <div className="flex flex-wrap gap-1.5">
               {variant.temporaryUnlockUnits!.map((c) => (
@@ -60,10 +57,7 @@ export function BoardActionDock({
             <div className="mb-1.5 flex items-center justify-between text-[11px] font-bold text-amber-300">
               <span className="flex items-center gap-1.5">
                 <Package className="h-3.5 w-3.5" />
-                本阶段备战席留牌提示
-              </span>
-              <span className="text-[10px] font-normal text-slate-400">
-                顺手留 {variant.keepOnBench.length} 张
+                备战席留牌
               </span>
             </div>
             <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
@@ -97,9 +91,6 @@ export function BoardActionDock({
                         {item.tag}
                       </span>
                     </div>
-                    <p className="mt-0.5 line-clamp-2 text-[9.5px] leading-snug text-slate-400">
-                      {item.reason}
-                    </p>
                   </div>
                 </div>
               ))}
@@ -107,41 +98,6 @@ export function BoardActionDock({
           </div>
         )}
 
-        {hasDiff && (
-          <div className="rounded-lg border border-slate-800/90 bg-[#0B111E] px-2.5 py-2">
-            <div className="mb-1 flex items-center gap-1 text-[10.5px] font-bold text-[#F0E6D2]">
-              <ArrowRight className="h-3.5 w-3.5 text-[#C8AA6E]" />
-              较上一实战阶段换牌
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              {variant.diffFromPrev.added.map((c) => (
-                <span
-                  key={`add-${c.id}`}
-                  className={`flex items-center gap-1 rounded border bg-emerald-950/35 px-1.5 py-0.5 text-[10px] text-emerald-100 ${getCostBorderClass(
-                    c.cost
-                  )}`}
-                >
-                  <span className="font-bold text-emerald-400">+</span>
-                  <img
-                    src={c.avatarUrl}
-                    alt={c.name}
-                    className="h-3.5 w-3.5 rounded-sm object-cover"
-                  />
-                  {c.name}
-                </span>
-              ))}
-              {variant.diffFromPrev.removed.map((c) => (
-                <span
-                  key={`rem-${c.id}`}
-                  className="flex items-center gap-1 rounded border border-rose-500/30 bg-rose-950/25 px-1.5 py-0.5 text-[10px] text-rose-200/90 line-through decoration-rose-400/60"
-                >
-                  <span className="font-bold text-rose-400 no-underline">-</span>
-                  {c.name}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
 
       {/* 右栏：不 D 牌灵活备选替换 */}
@@ -149,11 +105,9 @@ export function BoardActionDock({
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-1.5 text-[11px] font-bold text-cyan-300">
             <RefreshCw className="h-3.5 w-3.5" />
-            不 D 牌灵活备选替换
+            备选替换
           </span>
-          <span className="text-[10px] text-slate-400">
-            点击一键替换同定位最低费
-          </span>
+          <span className="text-[10px] text-slate-400">点击替换</span>
         </div>
 
         <div className="space-y-2">
@@ -165,9 +119,6 @@ export function BoardActionDock({
               <div className="flex items-baseline justify-between gap-2 mb-1.5">
                 <span className="text-[10.5px] font-semibold text-slate-200">
                   {group.roleLabel}
-                </span>
-                <span className="truncate text-[9.5px] text-slate-500">
-                  {group.hint}
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -213,3 +164,4 @@ export function BoardActionDock({
     </section>
   );
 }
+

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import { BoardActionDock } from './components/BoardActionDock';
 import { CoachingPanel } from './components/CoachingPanel';
 import { CollabSelector } from './components/CollabSelector';
@@ -8,6 +8,7 @@ import { HexBoard } from './components/HexBoard';
 import { MetaRankingsView } from './components/MetaRankingsView';
 import { StageTabs } from './components/StageTabs';
 import { TraitPanel } from './components/TraitPanel';
+import { UnitRoster } from './components/UnitRoster';
 import { CHAMPION_BY_ID, CHAMPION_BY_NAME, SMEECH, SONA } from './data/dataset';
 import {
   DEFAULT_META_STATS,
@@ -64,6 +65,9 @@ export function App() {
 
   const [activeStageKey, setActiveStageKey] = useState<StageKey>('lv9_smeech');
   const [activeVariantIndex, setActiveVariantIndex] = useState(0);
+  const [showBoard, setShowBoard] = useState(false);
+  const [slideDir, setSlideDir] = useState<'left' | 'right' | null>(null);
+  const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null);
   const [mobilePanel, setMobilePanel] = useState<'guide' | 'traits' | 'dock' | 'items'>('guide');
 
   // Per-variant custom override (swap position or replace champion)
@@ -196,6 +200,27 @@ export function App() {
     setActiveVariantIndex(0);
   };
 
+  const stageIdx = matchPlan.stages.findIndex((s) => s.key === activeStage.key);
+  const goStageBy = (delta: number) => {
+    const next = matchPlan.stages[stageIdx + delta];
+    if (!next) return;
+    setSlideDir(delta > 0 ? 'left' : 'right');
+    handleSelectStage(next.key);
+  };
+  const onTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    const el = e.target as HTMLElement;
+    setTouchStart(el.closest('[data-no-swipe]') ? null : { x: t.clientX, y: t.clientY });
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (!touchStart) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStart.x;
+    const dy = t.clientY - touchStart.y;
+    setTouchStart(null);
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) goStageBy(dx < 0 ? 1 : -1);
+  };
+
   const handleSwapPositions = (a: HexCoord, b: HexCoord) => {
     const base = [...displayedPlacedUnits];
     const idxA = base.findIndex(
@@ -278,6 +303,35 @@ export function App() {
     activeStage.key === 'lv9_smeech' ||
     activeStage.key === 'lv10_cap';
 
+  const rosterEl = (
+    <UnitRoster
+      variant={activeVariant}
+      placedUnits={displayedPlacedUnits}
+      frontlineCount={displayedEvaluation.frontlineCount}
+      backlineCount={displayedEvaluation.backlineCount}
+      totalCost={displayedEvaluation.totalCost}
+      showBoard={showBoard}
+      onToggleBoard={() => setShowBoard((v) => !v)}
+    />
+  );
+  const boardEl = (
+    <div data-no-swipe>
+      <HexBoard
+        placedUnits={displayedPlacedUnits}
+        stageDescription={activeVariant.description}
+        targetLevel={activeVariant.level}
+        frontlineCount={displayedEvaluation.frontlineCount}
+        backlineCount={displayedEvaluation.backlineCount}
+        totalCost={displayedEvaluation.totalCost}
+        coreSummary={activeVariant.coreSummary}
+        hasCustomOverride={Boolean(customPlaced)}
+        onSwapPositions={handleSwapPositions}
+        onReplaceUnit={handleReplaceUnit}
+        onResetCustom={handleResetCustom}
+      />
+    </div>
+  );
+
   return (
     <div className="min-h-screen flex flex-col">
       <HeaderBar
@@ -315,6 +369,7 @@ export function App() {
               onApplyHistory={setSelectedCollabIds}
             />
 
+            <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} className="flex flex-col gap-2.5 sm:gap-3">
             <StageTabs
               stages={matchPlan.stages}
               activeStageKey={activeStage.key}
@@ -326,39 +381,8 @@ export function App() {
               onChangePivotCarryId={setPivotCarryId}
             />
 
-            {/* Mobile compact KPI strip (hidden on desktop) */}
-            <div className="grid grid-cols-3 gap-1.5 lg:hidden">
-              <div className="gold-panel rounded-lg px-2 py-1.5 text-center">
-                <div className="text-[9.5px] text-slate-400">史密奇羁绊</div>
-                <div
-                  className={`font-mono text-xs font-extrabold ${
-                    displayedEvaluation.smeechUnlockReady
-                      ? 'text-emerald-300'
-                      : 'text-amber-300'
-                  }`}
-                >
-                  {displayedEvaluation.activeNonUniqueCount} / 9
-                </div>
-              </div>
-              <div className="gold-panel rounded-lg px-2 py-1.5 text-center">
-                <div className="text-[9.5px] text-slate-400">灵光速度</div>
-                <div className="text-xs font-bold text-fuchsia-300">
-                  {displayedEvaluation.inspirationsPerRound > 0
-                    ? `${displayedEvaluation.inspirationsPerRound}/回合`
-                    : `差${Math.max(0, 3 - displayedEvaluation.collabCount)}`}
-                </div>
-              </div>
-              <div className="gold-panel rounded-lg px-2 py-1.5 text-center">
-                <div className="text-[9.5px] text-slate-400">爵士增益</div>
-                <div className="text-xs font-bold text-cyan-300">
-                  {displayedEvaluation.jazzActive
-                    ? `+${displayedEvaluation.jazzBonusPct}%`
-                    : '未开'}
-                </div>
-              </div>
-            </div>
-
-            {showCoreEquipBar && (
+            <div className="hidden lg:block">
+{showCoreEquipBar && (
               <CoreEquipBar
                 stageKey={activeStage.key}
                 coreSummary={activeVariant.coreSummary}
@@ -369,6 +393,7 @@ export function App() {
                 onChangeCoreTankIds={setCoreTankIds}
               />
             )}
+            </div>
 
             {/* Desktop 3-Column Team Planner Workspace */}
             <div className="hidden lg:grid gap-3 lg:grid-cols-[255px_minmax(0,1fr)_330px]">
@@ -379,20 +404,7 @@ export function App() {
               />
 
               <div className="flex min-w-0 flex-col gap-3">
-                <HexBoard
-                  placedUnits={displayedPlacedUnits}
-                  stageDescription={activeVariant.description}
-                  targetLevel={activeVariant.level}
-                  frontlineCount={displayedEvaluation.frontlineCount}
-                  backlineCount={displayedEvaluation.backlineCount}
-                  totalCost={displayedEvaluation.totalCost}
-                  coreSummary={activeVariant.coreSummary}
-                  hasCustomOverride={Boolean(customPlaced)}
-                  onSwapPositions={handleSwapPositions}
-                  onReplaceUnit={handleReplaceUnit}
-                  onResetCustom={handleResetCustom}
-                />
-
+                {rosterEl}
                 <BoardActionDock
                   variant={activeVariant}
                   onQuickSwapAlt={handleQuickSwapAlt}
@@ -406,32 +418,34 @@ export function App() {
               />
             </div>
 
-            {/* Mobile Board-First Workspace */}
-            <div className="flex flex-col gap-2.5 lg:hidden">
-              <HexBoard
-                placedUnits={displayedPlacedUnits}
-                stageDescription={activeVariant.description}
-                targetLevel={activeVariant.level}
-                frontlineCount={displayedEvaluation.frontlineCount}
-                backlineCount={displayedEvaluation.backlineCount}
-                totalCost={displayedEvaluation.totalCost}
-                coreSummary={activeVariant.coreSummary}
-                hasCustomOverride={Boolean(customPlaced)}
-                onSwapPositions={handleSwapPositions}
-                onReplaceUnit={handleReplaceUnit}
-                onResetCustom={handleResetCustom}
-              />
+            {/* Mobile: roster first, details below */}
+            <div key={activeStage.key} className={`flex flex-col gap-3 lg:hidden ${slideDir ? `stage-slide-${slideDir}` : ""}`}>
+              {rosterEl}
 
-              {/* 4-way mobile panel switcher */}
-              <div className="grid grid-cols-4 gap-1 rounded-xl border border-slate-800 bg-[#0B111E] p-1">
+{showCoreEquipBar && (
+                <CoreEquipBar
+                  stageKey={activeStage.key}
+                  coreSummary={activeVariant.coreSummary}
+                  coreCarryIds={coreCarryIds}
+                  coreTankIds={coreTankIds}
+                  metaStats={metaStats}
+                  onChangeCoreCarryIds={setCoreCarryIds}
+                  onChangeCoreTankIds={setCoreTankIds}
+                />
+              )}
+
+              <div
+                data-no-swipe
+                className="grid grid-cols-4 gap-1 rounded-xl border border-slate-800 bg-[#0B111E] p-1"
+              >
                 {[
                   { key: 'guide', label: '运营指挥' },
-                  {
-                    key: 'traits',
-                    label: `羁绊(${displayedEvaluation.activeNonUniqueCount}/9)`,
-                  },
                   { key: 'dock', label: '留牌备选' },
                   { key: 'items', label: '装备分配' },
+                  {
+                    key: 'traits',
+                    label: `羁绊 ${displayedEvaluation.activeNonUniqueCount}/9`,
+                  },
                 ].map((t) => {
                   const active = mobilePanel === t.key;
                   return (
@@ -439,7 +453,7 @@ export function App() {
                       key={t.key}
                       type="button"
                       onClick={() => setMobilePanel(t.key as typeof mobilePanel)}
-                      className={`rounded-lg py-1.5 text-[10.5px] font-bold transition ${
+                      className={`rounded-lg py-2.5 text-[13px] font-bold transition ${
                         active
                           ? 'bg-[#C8AA6E] text-slate-950'
                           : 'text-slate-400 hover:text-slate-100'
@@ -483,9 +497,36 @@ export function App() {
                 />
               )}
             </div>
+            </div>
           </>
         )}
       </main>
-    </div>
+      {showBoard && activeView === 'planner' && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 sm:items-center sm:p-4"
+          onClick={() => setShowBoard(false)}
+        >
+          <div
+            className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-t-2xl bg-[#0B111E] sm:rounded-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              aria-label="关闭"
+              onClick={() => setShowBoard(false)}
+              className="sticky top-2 z-10 float-right mr-2 mt-2 flex h-8 w-8 items-center justify-center rounded-full border border-slate-600 bg-slate-900 text-slate-200 hover:border-[#C8AA6E]"
+            >
+              ✕
+            </button>
+            {boardEl}
+          </div>
+        </div>
+      )}    </div>
   );
 }
+
+
+
+
+
+

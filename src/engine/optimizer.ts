@@ -928,7 +928,7 @@ function buildKeepOnBench(params: {
       push(
         c,
         m.length > 0 ? `10级联动·${m[0]}` : '10级5费补强',
-        m.length > 0 ? `与当前阵容联动【${m.join('/')}】，上10直接补强` : '上10高费补强候选，先2星可替补',
+        m.length > 0 ? `联动【${m.join('/')}】` : '10级补强',
         'must',
         5
       );

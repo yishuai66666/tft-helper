@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import {
   ChevronDown,
   ChevronUp,
@@ -107,118 +107,82 @@ export function CollabSelector({
 
   return (
     <section className="gold-panel rounded-xl overflow-hidden">
-      {/* Compact Header Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => setExpanded((v) => !v)}
-            className="flex items-center gap-1.5 rounded-lg border border-[#C8AA6E]/45 bg-[#C8AA6E]/10 px-2.5 py-1.5 text-xs font-bold text-[#F0E6D2] hover:bg-[#C8AA6E]/20 transition"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-fuchsia-400" />
-            本局合奏弈子 ({selectedIds.length}/6)
-            {expanded ? (
-              <ChevronUp className="h-3.5 w-3.5" />
-            ) : (
-              <ChevronDown className="h-3.5 w-3.5" />
-            )}
-          </button>
-
-          {/* Fixed Sona slot */}
-          <div
-            className="flex items-center gap-1.5 rounded-full p-[1.5px] prismatic-border"
-            title="娑娜（7费）每局固定自带【合奏】羁绊"
-          >
-            <div className="flex items-center gap-1.5 rounded-full bg-[#0D1322] py-0.5 pl-0.5 pr-2">
-              <img
-                src={SONA.avatarUrl}
-                alt={SONA.name}
-                className="h-6 w-6 rounded-full object-cover"
-              />
-              <span className="text-[11px] font-bold text-pink-200">娑娜</span>
-              <span className="text-[9px] text-cyan-300">固定</span>
-            </div>
-          </div>
-
-          {/* Selected collab slots */}
-          <div className="flex flex-wrap items-center gap-1.5">
+      {/* One-line summary: tap to expand */}
+      <button
+        type="button"
+        onClick={() => setExpanded((v) => !v)}
+        aria-expanded={expanded}
+        className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition hover:bg-white/[0.02] sm:px-4"
+      >
+        <Sparkles className="h-4 w-4 shrink-0 text-fuchsia-400" />
+        <span className="shrink-0 text-[13px] font-bold text-[#F0E6D2]">
+          合奏 <span className="text-[#C8AA6E]">{selectedIds.length}/6</span>
+        </span>
+        <span className="flex min-w-0 flex-1 items-center -space-x-1.5 overflow-hidden">
+          <img
+            src={SONA.avatarUrl}
+            alt={SONA.name}
+            className="h-7 w-7 shrink-0 rounded-full border-2 border-pink-400 object-cover"
+          />
+          {selectedChamps.map((champ) => (
+            <img
+              key={champ.id}
+              src={champ.avatarUrl}
+              alt={champ.name}
+              className={`h-7 w-7 shrink-0 rounded-full border-2 object-cover ${getCostBorderClass(
+                champ.cost
+              )}`}
+            />
+          ))}
+          {selectedIds.length === 0 && (
+            <span className="pl-3 text-[12px] text-slate-500">点击选择合奏牌</span>
+          )}
+        </span>
+        <span
+          className={`shrink-0 rounded-full border px-2 py-0.5 text-[12px] font-semibold ${paceBadgeClass}`}
+        >
+          {diagnosis.paceLabel}
+        </span>
+        <span className="flex shrink-0 items-center gap-0.5 text-[12px] text-slate-400">
+          {expanded ? '收起' : '修改'}
+          {expanded ? (
+            <ChevronUp className="h-4 w-4" />
+          ) : (
+            <ChevronDown className="h-4 w-4" />
+          )}
+        </span>
+      </button>
+      {/* Expanded Team Planner Style Picker */}
+      {expanded && (
+        <div className="border-t border-[#C8AA6E]/20 bg-[#0B111F]/95 p-4">
+          <div className="mb-3 flex flex-wrap items-center gap-1.5">
+            <span className="flex items-center gap-1 rounded-full border border-pink-400/60 bg-[#0D1322] py-0.5 pl-0.5 pr-2 text-[12px] font-bold text-pink-200">
+              <img src={SONA.avatarUrl} alt="" className="h-6 w-6 rounded-full object-cover" />
+              娑娜
+              <span className="text-[10px] font-normal text-cyan-300">固定</span>
+            </span>
             {selectedChamps.map((champ) => (
               <button
                 key={champ.id}
                 type="button"
                 onClick={() => toggleChampion(champ.id)}
-                className={`group flex items-center gap-1.5 rounded-full border ${getCostBorderClass(
+                title={`移除 ${champ.name}`}
+                className={`group flex items-center gap-1 rounded-full border ${getCostBorderClass(
                   champ.cost
-                )} bg-slate-900/90 py-0.5 pl-0.5 pr-2 text-xs transition hover:bg-rose-950/50`}
-                title={`点击移除 ${champ.name}（${champ.cost}费 · ${champ.traits.join('/')}）`}
+                )} bg-slate-900/90 py-0.5 pl-0.5 pr-2 text-[12px] font-medium text-slate-100 transition hover:bg-rose-950/50`}
               >
-                <img
-                  src={champ.avatarUrl}
-                  alt={champ.name}
-                  className="h-6 w-6 rounded-full object-cover"
-                />
-                <span className="text-[11px] font-medium text-slate-100">
-                  {champ.name}
-                </span>
+                <img src={champ.avatarUrl} alt="" className="h-6 w-6 rounded-full object-cover" />
+                {champ.name}
                 <X className="h-3 w-3 text-slate-500 group-hover:text-rose-400" />
               </button>
             ))}
-            {selectedIds.length < 6 && (
-              <button
-                type="button"
-                onClick={() => setExpanded(true)}
-                className="rounded-full border border-dashed border-slate-600 px-2.5 py-1 text-[11px] text-slate-400 hover:border-[#C8AA6E]/60 hover:text-[#F0E6D2] transition"
-              >
-                + 选择合奏牌
-              </button>
-            )}
           </div>
-        </div>
-
-        {/* Diagnosis Pill + Quick Actions */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span
-            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${paceBadgeClass}`}
-          >
-            {diagnosis.paceLabel}
-          </span>
-          <span className="text-[11px] text-slate-400 hidden xl:inline">
-            最快3合奏：<b className="text-slate-200">{diagnosis.earliestCollab3}</b> ·
-            前排 {diagnosis.frontlineCount} / 后排 {diagnosis.backlineCount}
-          </span>
-          <button
-            type="button"
-            onClick={() => setExpanded((v) => !v)}
-            className="rounded-md border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:border-[#C8AA6E]/60 transition"
-          >
-            {expanded ? '收起选择器' : '修改合奏 / 预设'}
-          </button>
-        </div>
-      </div>
-
-      {/* Expandable Diagnosis summary bar when collapsed */}
-      {!expanded && (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-slate-800/80 bg-[#0B111E]/70 px-4 py-1.5 text-[11px] text-slate-400">
-          <span className="text-slate-300">{diagnosis.summary}</span>
-          {diagnosis.sharedTraits.length > 0 && (
-            <span className="text-amber-300/90">
-              天然羁绊重叠：
-              {diagnosis.sharedTraits.map((s) => `${s.name}(${s.count})`).join('、')}
-            </span>
-          )}
           {diagnosis.unlockableInPool.length > 0 && (
-            <span className="flex items-center gap-1 text-purple-300">
+            <p className="mb-3 flex items-center gap-1 text-[12px] text-purple-300">
               <Lock className="h-3 w-3" />
-              合奏内解锁卡：
-              {diagnosis.unlockableInPool.map((u) => u.champion.name).join('、')}
-            </span>
+              含解锁卡：{diagnosis.unlockableInPool.map((u) => u.champion.name).join('、')}
+            </p>
           )}
-        </div>
-      )}
-
-      {/* Expanded Team Planner Style Picker */}
-      {expanded && (
-        <div className="border-t border-[#C8AA6E]/20 bg-[#0B111F]/95 p-4">
           {/* Presets + Search + Actions */}
           <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible">
@@ -368,3 +332,4 @@ export function CollabSelector({
     </section>
   );
 }
+

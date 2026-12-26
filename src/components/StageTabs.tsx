@@ -1,3 +1,4 @@
+﻿import { useEffect, useRef } from 'react';
 import { CheckCircle2, Crown, Crosshair, LockOpen } from 'lucide-react';
 import { CHAMPION_BY_NAME } from '../data/dataset';
 import { PIVOT_84_CARRIES } from '../data/s19Meta';
@@ -24,6 +25,10 @@ export function StageTabs({
   pivotCarryId = null,
   onChangePivotCarryId,
 }: StageTabsProps) {
+  const activeBtnRef = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    activeBtnRef.current?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }, [activeStageKey]);
   const activeStage = stages.find((s) => s.key === activeStageKey) || stages[0];
   const activeVariant = activeStage.variants[activeVariantIndex] || activeStage.variants[0];
   const showPivotCarryBar =
@@ -32,7 +37,7 @@ export function StageTabs({
   return (
     <div className="flex flex-col gap-2">
       {/* Main 6-stage timeline (horizontal scroll on mobile, 6-col grid on desktop) */}
-      <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 snap-x sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-6">
+      <div data-no-swipe className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 snap-x sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-6">
         {stages.map((stage, idx) => {
           const isActive = stage.key === activeStageKey;
           const isSmeechUnlock = stage.key === 'lv9_unlock';
@@ -43,7 +48,7 @@ export function StageTabs({
               key={stage.key}
               type="button"
               onClick={() => onSelectStage(stage.key)}
-              className={`group relative flex shrink-0 w-[108px] snap-start flex-col items-start rounded-lg border px-2.5 py-1.5 sm:w-auto sm:px-3 sm:py-2 text-left transition ${
+              className={`group relative flex shrink-0 w-[128px] snap-start flex-col items-start rounded-lg border px-2.5 py-1.5 sm:w-auto sm:px-3 sm:py-2 text-left transition ${
                 isActive
                   ? isCap
                     ? 'border-pink-400/80 bg-gradient-to-br from-fuchsia-950/70 via-slate-900 to-cyan-950/60 shadow-[0_0_20px_rgba(232,121,249,0.22)]'
@@ -81,7 +86,7 @@ export function StageTabs({
       </div>
 
       {/* Sub-variant switcher + Stage subtitle */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-0.5 sm:px-1">
+      <div data-no-swipe className="flex flex-wrap items-center justify-between gap-2 px-0.5 sm:px-1">
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible">
           {activeStage.variants.map((v, i) => {
             const active = i === activeVariantIndex;
@@ -117,7 +122,8 @@ export function StageTabs({
             </span>
           )}
         </div>
-        <span className="text-xs text-slate-400">{activeStage.subtitle}</span>
+        
+        <span className="w-full text-center text-[12px] text-slate-500 sm:hidden">← 左右滑动切换等级 →</span>
       </div>
 
       {/* Pivot-84 Carry Selector */}
@@ -179,3 +185,6 @@ export function StageTabs({
     </div>
   );
 }
+
+
+

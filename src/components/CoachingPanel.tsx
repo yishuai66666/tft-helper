@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Coins,
@@ -205,10 +205,7 @@ export function CoachingPanel({
                 </span>
                 <span className="text-[9.5px] text-pink-200/70">限5乐队</span>
               </div>
-              <p className="mb-1.5 text-[9.5px] text-slate-400">
-                仅可选：心之钢 / K/DA / 五杀乐队 / 真实伤害 / 离子火花
-              </p>
-              <div className="space-y-1.5">
+<div className="space-y-1.5">
                 {evaluation.sonaProducerSuggestions.map((s) => {
                   const trait = TRAIT_BY_NAME.get(s.traitName);
                   return (
@@ -251,10 +248,7 @@ export function CoachingPanel({
                           </span>
                         </span>
                       </div>
-                      <p className="mt-0.5 text-[10px] leading-snug text-slate-300">
-                        {s.reason}
-                      </p>
-                    </div>
+</div>
                   );
                 })}
               </div>
@@ -278,7 +272,7 @@ export function CoachingPanel({
                 本阶段运营要点
               </div>
               <ul className="space-y-1">
-                {variant.coachingTips.map((tip, i) => (
+                {variant.coachingTips.slice(0, 2).map((tip, i) => (
                   <li
                     key={i}
                     className="flex items-start gap-1.5 text-[10.5px] leading-relaxed text-slate-300"
@@ -461,3 +455,4 @@ export function CoachingPanel({
     </aside>
   );
 }
+

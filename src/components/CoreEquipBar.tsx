@@ -148,7 +148,7 @@ export function CoreEquipBar({
   };
 
   const slotsGrid = (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:gap-1.5">
+    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-1.5">
       {slots.map((slot) => {
         const stat = slot.champion ? metaIndex.unitStatMap.get(slot.champion.id) : undefined;
         return (
@@ -159,41 +159,41 @@ export function CoreEquipBar({
               setEditingSlot({ kind: slot.kind, index: slot.index, label: slot.label });
               setQuery('');
             }}
-            className={`flex items-center gap-2 rounded-lg border px-2.5 py-2 text-left transition hover:brightness-110 active:scale-[0.98] lg:px-2 lg:py-1.5 ${slot.accentClass}`}
+            className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition hover:brightness-110 active:scale-[0.98] lg:gap-2 lg:rounded-lg lg:px-2 lg:py-1.5 ${slot.accentClass}`}
           >
             <div className="relative shrink-0">
               {slot.champion ? (
                 <img
                   src={slot.champion.avatarUrl}
                   alt={slot.champion.name}
-                  className={`h-11 w-11 rounded-md border object-cover lg:h-8 lg:w-8 ${getCostBorderClass(
+                  className={`h-14 w-14 rounded-lg border-2 object-cover lg:h-8 lg:w-8 lg:rounded-md lg:border ${getCostBorderClass(
                     slot.champion.cost
                   )}`}
                 />
               ) : (
-                <div className="flex h-11 w-11 items-center justify-center rounded-md border border-dashed border-slate-600 bg-slate-900/60 text-base text-slate-500 lg:h-8 lg:w-8 lg:text-[10px]">
+                <div className="flex h-14 w-14 items-center justify-center rounded-lg border border-dashed border-slate-600 bg-slate-900/60 text-[26px] text-slate-500 lg:h-8 lg:w-8 lg:rounded-md lg:text-[10px]">
                   +
                 </div>
               )}
               {slot.isPinned && (
-                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#C8AA6E] text-slate-950 shadow lg:h-3.5 lg:w-3.5">
-                  <Lock className="h-2.5 w-2.5 lg:h-2 lg:w-2" />
+                <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#C8AA6E] text-slate-950 shadow lg:h-3.5 lg:w-3.5">
+                  <Lock className="h-3 w-3 lg:h-2 lg:w-2" />
                 </span>
               )}
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-1">
-                <span className="text-sm font-bold opacity-90 lg:text-[9.5px]">{slot.shortLabel}</span>
-                <span className="text-sm text-slate-400 lg:text-[9px]">
+              <div className="flex items-center justify-between gap-2 lg:gap-1">
+                <span className="text-[20px] font-bold opacity-90 lg:text-[9.5px]">{slot.shortLabel}</span>
+                <span className="text-[20px] text-slate-400 lg:text-[9px]">
                   {slot.isPinned ? '已锁定' : '自动'}
                 </span>
               </div>
-              <div className="truncate text-lg font-bold leading-tight text-white lg:text-[11px]">
+              <div className="truncate text-[28px] font-bold leading-tight text-white lg:text-[11px]">
                 {slot.champion ? slot.champion.name : '点击选择'}
               </div>
               {slot.champion && (
-                <div className="mt-0.5 truncate text-sm leading-tight text-slate-300 lg:text-[9px] lg:text-slate-400">
+                <div className="mt-0.5 truncate text-[22px] leading-tight text-slate-300 lg:text-[9px] lg:text-slate-400">
                   <span className={getCostTextColor(slot.champion.cost)}>
                     {slot.champion.cost}G
                   </span>
@@ -209,44 +209,46 @@ export function CoreEquipBar({
 
   return (
     <>
-      <section className="gold-panel rounded-xl px-3 py-2.5">
-        {/* Mobile collapsible 1-line summary bar */}
+      <section className="gold-panel rounded-xl px-3 py-3 lg:py-2.5">
+        {/* Mobile collapsible 2-row summary bar */}
         <button
           type="button"
           onClick={() => setMobileExpanded((v) => !v)}
           aria-expanded={mobileExpanded}
-          className="flex w-full items-center justify-between gap-2 text-left lg:hidden"
+          className="flex w-full flex-col gap-2 text-left lg:hidden"
         >
-          <span className="flex shrink-0 items-center gap-1.5 text-lg font-bold text-[#F0E6D2]">
-            <Swords className="h-4 w-4 text-fuchsia-300" />
-            核心定阵
-          </span>
-          <span className="flex min-w-0 flex-1 items-center -space-x-1.5 overflow-hidden px-1">
+          <div className="flex w-full items-center justify-between gap-2">
+            <span className="flex shrink-0 items-center gap-2 text-[26px] font-bold leading-tight text-[#F0E6D2]">
+              <Swords className="h-6 w-6 text-fuchsia-300" />
+              核心定阵
+            </span>
+            <span className="flex shrink-0 items-center gap-1 text-[24px] text-slate-300">
+              {mobileExpanded ? '收起' : '展开'}
+              {mobileExpanded ? (
+                <ChevronUp className="h-6 w-6" />
+              ) : (
+                <ChevronDown className="h-6 w-6" />
+              )}
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
             {slots.map((s) =>
               s.champion ? (
                 <img
                   key={`${s.kind}-${s.index}`}
                   src={s.champion.avatarUrl}
                   alt={s.champion.name}
-                  className={`h-8 w-8 shrink-0 rounded-full border-2 object-cover ${getCostBorderClass(
+                  className={`h-12 w-12 shrink-0 rounded-full border-2 object-cover ${getCostBorderClass(
                     s.champion.cost
                   )}`}
                 />
               ) : null
             )}
-          </span>
-          <span className="flex shrink-0 items-center gap-1 text-base text-slate-300">
-            {mobileExpanded ? '收起' : '展开'}
-            {mobileExpanded ? (
-              <ChevronUp className="h-5 w-5" />
-            ) : (
-              <ChevronDown className="h-5 w-5" />
-            )}
-          </span>
+          </div>
         </button>
 
         {/* Desktop header (always visible) */}
-        <div className="mb-2 hidden lg:flex flex-wrap items-center justify-between gap-1.5">
+        <div className="mb-2 hidden flex-wrap items-center justify-between gap-1.5 lg:flex">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="flex items-center gap-1 text-[11px] font-bold text-[#F0E6D2]">
               <Swords className="h-3.5 w-3.5 text-fuchsia-300" />
@@ -274,7 +276,7 @@ export function CoreEquipBar({
                 onChangeCoreCarryIds([]);
                 onChangeCoreTankIds([]);
               }}
-              className="flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800/80 px-2 py-0.5 text-[10px] text-slate-300 hover:border-amber-400/60 hover:text-amber-200 transition"
+              className="flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800/80 px-2 py-0.5 text-[10px] text-slate-300 transition hover:border-amber-400/60 hover:text-amber-200"
             >
               <RotateCcw className="h-3 w-3" />
               重置自动
@@ -287,7 +289,7 @@ export function CoreEquipBar({
 
         {/* Mobile slots (only when expanded) */}
         {mobileExpanded && (
-          <div className="mt-2.5 space-y-2 lg:hidden">
+          <div className="mt-3 space-y-2.5 lg:hidden">
             {hasPinned && (
               <div className="flex justify-end">
                 <button
@@ -296,9 +298,9 @@ export function CoreEquipBar({
                     onChangeCoreCarryIds([]);
                     onChangeCoreTankIds([]);
                   }}
-                  className="flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-base text-slate-200 hover:border-amber-400/60"
+                  className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-4 py-2 text-[22px] text-slate-200 hover:border-amber-400/60"
                 >
-                  <RotateCcw className="h-4 w-4" />
+                  <RotateCcw className="h-5 w-5" />
                   重置自动
                 </button>
               </div>
@@ -308,7 +310,7 @@ export function CoreEquipBar({
         )}
 
         {hasFiveCostPinnedAtLv8 && (
-          <p className="mt-2 text-sm text-amber-300/90 lg:mt-1.5 lg:text-[10px]">
+          <p className="mt-2 text-[20px] text-amber-300/90 lg:mt-1.5 lg:text-[10px]">
             提示：已锁定的 5 费核心卡将在 9/10 级阶段自动锁定生效，8 级仍严格遵循商店概率不硬塞 5 费。
           </p>
         )}
@@ -320,41 +322,41 @@ export function CoreEquipBar({
           onClick={() => setEditingSlot(null)}
         >
           <div
-            className="gold-panel flex max-h-[85vh] w-full max-w-xl flex-col rounded-t-2xl p-4 sm:rounded-xl"
+            className="gold-panel flex max-h-[88vh] w-full max-w-xl flex-col rounded-t-2xl p-4 sm:rounded-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-start justify-between gap-2 lg:mb-2.5">
               <div>
-                <h3 className="text-xl font-bold text-[#F0E6D2] lg:text-sm">
+                <h3 className="text-[28px] font-bold leading-snug text-[#F0E6D2] lg:text-sm">
                   锁定 {editingSlot.label}（围绕核心搭配羁绊）
                 </h3>
-                <p className="mt-0.5 text-base text-slate-400 lg:text-[11px]">
+                <p className="mt-0.5 text-[22px] text-slate-400 lg:text-[11px]">
                   按当前版本 MetaTFT 平均排名排序，优先推荐 4/5 费强势卡
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingSlot(null)}
-                className="rounded-lg border border-slate-700 p-2 text-slate-400 hover:text-white lg:p-1.5"
+                className="shrink-0 rounded-lg border border-slate-700 p-2.5 text-slate-400 hover:text-white lg:p-1.5"
               >
-                <X className="h-5 w-5 lg:h-4 lg:w-4" />
+                <X className="h-6 w-6 lg:h-4 lg:w-4" />
               </button>
             </div>
 
-            <div className="mb-3 flex items-center gap-2 lg:mb-2.5">
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 lg:h-3.5 lg:w-3.5" />
+            <div className="mb-3 flex flex-wrap items-center gap-2 lg:mb-2.5 lg:flex-nowrap">
+              <div className="relative min-w-[200px] flex-1">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500 lg:left-2.5 lg:h-3.5 lg:w-3.5" />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="搜索英雄/拼音/羁绊..."
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 py-2 pl-9 pr-3 text-base text-slate-100 focus:border-[#C8AA6E] focus:outline-none lg:py-1.5 lg:pl-8 lg:text-xs"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-900 py-2.5 pl-10 pr-3 text-[24px] text-slate-100 focus:border-[#C8AA6E] focus:outline-none lg:py-1.5 lg:pl-8 lg:text-xs"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => applyPick(null)}
-                className="shrink-0 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-2 text-base text-slate-200 hover:border-rose-400/60 hover:text-rose-200 lg:px-2.5 lg:py-1.5 lg:text-xs"
+                className="shrink-0 rounded-lg border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-[24px] text-slate-200 hover:border-rose-400/60 hover:text-rose-200 lg:px-2.5 lg:py-1.5 lg:text-xs"
               >
                 设为自动
               </button>
@@ -368,27 +370,27 @@ export function CoreEquipBar({
                     key={cand.id}
                     type="button"
                     onClick={() => applyPick(cand)}
-                    className={`flex items-center gap-2.5 rounded-lg border bg-slate-900/80 p-2 text-left transition hover:bg-slate-800 lg:gap-2 lg:p-1.5 ${getCostBorderClass(
+                    className={`flex items-center gap-3 rounded-xl border bg-slate-900/80 p-2.5 text-left transition hover:bg-slate-800 lg:gap-2 lg:rounded-lg lg:p-1.5 ${getCostBorderClass(
                       cand.cost
                     )}`}
                   >
                     <img
                       src={cand.avatarUrl}
                       alt={cand.name}
-                      className="h-12 w-12 shrink-0 rounded object-cover lg:h-9 lg:w-9"
+                      className="h-14 w-14 shrink-0 rounded-lg object-cover lg:h-9 lg:w-9 lg:rounded"
                     />
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-1">
-                        <span className="truncate text-base font-semibold text-white lg:text-xs">
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="truncate text-[26px] font-semibold text-white lg:text-xs">
                           {cand.name}
                         </span>
                         {st && (
-                          <span className="shrink-0 text-sm font-bold text-cyan-300 lg:text-[9.5px]">
+                          <span className="shrink-0 text-[20px] font-bold text-cyan-300 lg:text-[9.5px]">
                             {st.avgPlace.toFixed(2)}
                           </span>
                         )}
                       </div>
-                      <div className="truncate text-sm text-slate-400 lg:text-[10px]">
+                      <div className="truncate text-[20px] text-slate-400 lg:text-[10px]">
                         {cand.cost}G · {cand.traits.slice(0, 2).join('/')}
                       </div>
                     </div>

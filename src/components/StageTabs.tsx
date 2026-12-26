@@ -26,18 +26,25 @@ export function StageTabs({
   onChangePivotCarryId,
 }: StageTabsProps) {
   const activeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const activeVariantRef = useRef<HTMLButtonElement | null>(null);
   useEffect(() => {
     activeBtnRef.current?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   }, [activeStageKey]);
+  useEffect(() => {
+    activeVariantRef.current?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }, [activeStageKey, activeVariantIndex]);
   const activeStage = stages.find((s) => s.key === activeStageKey) || stages[0];
   const activeVariant = activeStage.variants[activeVariantIndex] || activeStage.variants[0];
   const showPivotCarryBar =
     activeStageKey === 'lv8' && activeVariant?.key === 'lv8_pivot_84' && Boolean(onChangePivotCarryId);
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2.5 lg:gap-2">
       {/* Main 6-stage timeline (horizontal scroll on mobile, 6-col grid on desktop) */}
-      <div data-no-swipe className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 snap-x sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-6">
+      <div
+        data-no-swipe
+        className="flex gap-2 overflow-x-auto no-scrollbar pb-1 snap-x sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-6 lg:gap-1.5 lg:pb-0.5"
+      >
         {stages.map((stage, idx) => {
           const isActive = stage.key === activeStageKey;
           const isSmeechUnlock = stage.key === 'lv9_unlock';
@@ -46,9 +53,10 @@ export function StageTabs({
           return (
             <button
               key={stage.key}
+              ref={isActive ? activeBtnRef : null}
               type="button"
               onClick={() => onSelectStage(stage.key)}
-              className={`group relative flex shrink-0 w-[128px] snap-start flex-col items-start rounded-lg border px-2.5 py-1.5 sm:w-auto sm:px-3 sm:py-2 text-left transition ${
+              className={`group relative flex w-[180px] shrink-0 snap-start flex-col items-start rounded-lg border px-3.5 py-2.5 text-left transition sm:w-auto lg:px-3 lg:py-2 ${
                 isActive
                   ? isCap
                     ? 'border-pink-400/80 bg-gradient-to-br from-fuchsia-950/70 via-slate-900 to-cyan-950/60 shadow-[0_0_20px_rgba(232,121,249,0.22)]'
@@ -58,26 +66,26 @@ export function StageTabs({
                   : 'border-slate-800 bg-[#0E1525]/85 hover:border-slate-600'
               }`}
             >
-              <div className="flex w-full items-center justify-between text-[10px]">
-                <span className={isActive ? 'text-[#F0E6D2] font-semibold' : 'text-slate-500'}>
+              <div className="flex w-full items-center justify-between text-sm lg:text-[10px]">
+                <span className={isActive ? 'text-[#F0E6D2] font-semibold' : 'text-slate-400 lg:text-slate-500'}>
                   STEP {idx + 1} · {stage.roundHint}
                 </span>
                 {isSmeechUnlock && (
-                  <LockOpen className="h-3 w-3 text-amber-400" />
+                  <LockOpen className="h-4 w-4 text-amber-400 lg:h-3 lg:w-3" />
                 )}
-                {isCap && <Crown className="h-3 w-3 text-pink-300" />}
+                {isCap && <Crown className="h-4 w-4 text-pink-300 lg:h-3 lg:w-3" />}
                 {isActive && !isSmeechUnlock && !isCap && (
-                  <CheckCircle2 className="h-3 w-3 text-[#C8AA6E]" />
+                  <CheckCircle2 className="h-4 w-4 text-[#C8AA6E] lg:h-3 lg:w-3" />
                 )}
               </div>
               <div
-                className={`mt-0.5 text-xs font-bold ${
-                  isActive ? 'text-white' : 'text-slate-300 group-hover:text-white'
+                className={`mt-1 text-lg font-bold lg:mt-0.5 lg:text-xs ${
+                  isActive ? 'text-white' : 'text-slate-200 group-hover:text-white lg:text-slate-300'
                 }`}
               >
                 {stage.shortTitle}
               </div>
-              <div className="mt-0.5 truncate w-full text-[10px] text-slate-400">
+              <div className="mt-0.5 w-full truncate text-sm text-slate-300 lg:text-[10px] lg:text-slate-400">
                 {stage.title}
               </div>
             </button>
@@ -86,16 +94,17 @@ export function StageTabs({
       </div>
 
       {/* Sub-variant switcher + Stage subtitle */}
-      <div data-no-swipe className="flex flex-wrap items-center justify-between gap-2 px-0.5 sm:px-1">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible">
+      <div data-no-swipe className="flex w-full min-w-0 flex-wrap items-center justify-between gap-2 px-0.5 sm:px-1">
+        <div className="flex w-full min-w-0 flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar snap-x pb-0.5 sm:flex-wrap sm:overflow-visible lg:gap-1.5">
           {activeStage.variants.map((v, i) => {
             const active = i === activeVariantIndex;
             return (
               <button
                 key={v.key}
+                ref={active ? activeVariantRef : null}
                 type="button"
                 onClick={() => onSelectVariant(i)}
-                className={`flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] sm:px-3 sm:text-xs font-semibold transition ${
+                className={`flex shrink-0 snap-start items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-2 text-base font-semibold transition lg:gap-1 lg:px-3 lg:py-1 lg:text-xs ${
                   active
                     ? 'border-[#C8AA6E] bg-[#C8AA6E] text-slate-950'
                     : 'border-slate-700 bg-[#10182A] text-slate-300 hover:border-[#C8AA6E]/60'
@@ -104,7 +113,7 @@ export function StageTabs({
                 {v.label}
                 {v.badge && (
                   <span
-                    className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
+                    className={`rounded-full px-2 py-0.5 text-sm font-bold lg:px-1.5 lg:py-0 lg:text-[10px] ${
                       active
                         ? 'bg-slate-950/20 text-slate-950'
                         : 'bg-cyan-500/15 text-cyan-300'
@@ -117,26 +126,28 @@ export function StageTabs({
             );
           })}
           {hasCustomOverride && (
-            <span className="rounded-full border border-fuchsia-400/60 bg-fuchsia-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-fuchsia-200">
+            <span className="shrink-0 whitespace-nowrap rounded-full border border-fuchsia-400/60 bg-fuchsia-500/15 px-3 py-1 text-base font-semibold text-fuchsia-200 lg:px-2.5 lg:py-0.5 lg:text-[11px]">
               自定义微调中
             </span>
           )}
         </div>
-        
-        <span className="w-full text-center text-[12px] text-slate-500 sm:hidden">← 左右滑动切换等级 →</span>
+
+        <span className="w-full text-center text-sm text-slate-400 sm:hidden">
+          ← 左右滑动切换等级 →
+        </span>
       </div>
 
       {/* Pivot-84 Carry Selector */}
       {showPivotCarryBar && (
-        <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-orange-500/35 bg-orange-950/20 px-2.5 py-1.5">
-          <span className="flex items-center gap-1 text-[11px] font-semibold text-orange-200 mr-1">
-            <Crosshair className="h-3.5 w-3.5 text-orange-400" />
+        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-orange-500/35 bg-orange-950/20 px-3 py-2.5 lg:gap-1.5 lg:px-2.5 lg:py-1.5">
+          <span className="mr-1 flex items-center gap-1.5 text-base font-semibold text-orange-200 lg:gap-1 lg:text-[11px]">
+            <Crosshair className="h-4 w-4 text-orange-400 lg:h-3.5 lg:w-3.5" />
             迫降 84 指定主 C（按自然来牌选）：
           </span>
           <button
             type="button"
             onClick={() => onChangePivotCarryId?.(null)}
-            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition ${
+            className={`rounded-full border px-3 py-1.5 text-base font-semibold transition lg:px-2.5 lg:py-0.5 lg:text-[11px] ${
               !pivotCarryId
                 ? 'border-orange-400 bg-orange-400 text-slate-950'
                 : 'border-slate-700 bg-slate-900/80 text-slate-300 hover:border-orange-400/60'
@@ -153,7 +164,7 @@ export function StageTabs({
                 key={champ.id}
                 type="button"
                 onClick={() => onChangePivotCarryId?.(selected ? null : champ.id)}
-                className={`flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium transition ${
+                className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-base font-medium transition lg:gap-1 lg:px-2 lg:py-0.5 lg:text-[11px] ${
                   selected
                     ? 'border-[#C8AA6E] bg-[#C8AA6E] text-slate-950 font-bold'
                     : 'border-slate-700 bg-slate-900/80 text-slate-200 hover:border-[#C8AA6E]/70'
@@ -163,11 +174,11 @@ export function StageTabs({
                 <img
                   src={champ.avatarUrl}
                   alt={name}
-                  className="h-4 w-4 rounded-full object-cover"
+                  className="h-6 w-6 rounded-full object-cover lg:h-4 lg:w-4"
                 />
                 <span>{name}</span>
                 <span
-                  className={`rounded px-1 py-0 text-[9px] font-bold ${
+                  className={`rounded px-1.5 py-0.5 text-sm font-bold lg:px-1 lg:py-0 lg:text-[9px] ${
                     selected
                       ? 'bg-slate-950/20 text-slate-950'
                       : dmg === 'ad'
@@ -185,6 +196,3 @@ export function StageTabs({
     </div>
   );
 }
-
-
-

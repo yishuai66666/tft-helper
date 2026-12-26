@@ -99,37 +99,25 @@ export function getRoleBadge(role?: PlacedUnit['itemHolderRole']): {
 } | null {
   if (role === 'main_carry') {
     return {
-      label: '主C装',
+      label: '主C',
       className: 'bg-fuchsia-500/90 text-white border-fuchsia-200/80',
     };
   }
   if (role === 'sub_carry') {
     return {
-      label: '副C装',
+      label: '副C',
       className: 'bg-sky-500/90 text-slate-950 border-sky-200/80',
-    };
-  }
-  if (role === 'sona') {
-    return {
-      label: '琴女装',
-      className: 'bg-cyan-500/90 text-slate-950 border-cyan-200/80',
-    };
-  }
-  if (role === 'smeech') {
-    return {
-      label: '史密奇装',
-      className: 'bg-rose-500/90 text-white border-rose-200/80',
     };
   }
   if (role === 'tank' || role === 'main_tank') {
     return {
-      label: '主坦装',
+      label: '主坦',
       className: 'bg-amber-400/95 text-slate-950 border-amber-100/80',
     };
   }
   if (role === 'sub_tank') {
     return {
-      label: '副坦装',
+      label: '副坦',
       className: 'bg-orange-500/90 text-white border-orange-200/80',
     };
   }

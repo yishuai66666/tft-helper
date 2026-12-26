@@ -96,12 +96,12 @@ export function HexBoard({
   };
 
   return (
-    <section className="gold-panel flex flex-col gap-2.5 rounded-xl p-2.5 sm:gap-3 sm:p-4">
+    <section className="gold-panel flex flex-col gap-3 rounded-xl p-3 sm:p-4">
       {/* Board Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 pr-10 lg:pr-0">
         <div>
-          <p className="text-[11px] sm:text-xs font-medium text-[#F0E6D2]">{stageDescription}</p>
-          <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10.5px] sm:text-[11px] text-slate-400">
+          <p className="text-base font-medium text-[#F0E6D2] lg:text-xs">{stageDescription}</p>
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-slate-300 lg:mt-0.5 lg:text-[11px] lg:text-slate-400">
             <span>
               人口：<b className="text-slate-100">{placedUnits.length}</b>/{targetLevel}
             </span>
@@ -114,7 +114,7 @@ export function HexBoard({
             </span>
             {coreSummary &&
               (coreSummary.coreTanks.length > 0 || coreSummary.coreCarries.length > 0) && (
-                <span className="rounded border border-slate-700/80 bg-slate-900/70 px-1.5 py-0.5 text-[10px] sm:text-[10.5px] text-slate-300">
+                <span className="rounded border border-slate-700/80 bg-slate-900/70 px-2 py-0.5 text-sm text-slate-200 lg:px-1.5 lg:text-[10.5px] lg:text-slate-300">
                   双坦：
                   <b className="text-amber-300">
                     {coreSummary.coreTanks.map((c) => c.name).join('/') || '待补'}
@@ -141,247 +141,250 @@ export function HexBoard({
           <button
             type="button"
             onClick={onResetCustom}
-            className="flex items-center gap-1 rounded-lg border border-fuchsia-400/50 bg-fuchsia-500/15 px-2.5 py-1 text-xs font-semibold text-fuchsia-200 hover:bg-fuchsia-500/25 transition"
+            className="flex items-center gap-1.5 rounded-lg border border-fuchsia-400/50 bg-fuchsia-500/15 px-3 py-1.5 text-base font-semibold text-fuchsia-200 hover:bg-fuchsia-500/25 transition lg:px-2.5 lg:py-1 lg:text-xs"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
             恢复引擎推荐
           </button>
         )}
       </div>
 
-      {/* 4x7 Hex Grid (fits 360px phone cleanly without horizontal scroll) */}
-      <div className="relative overflow-hidden rounded-xl border border-slate-800/90 bg-[#080C15]/90 px-1 py-2.5 sm:p-5">
-        {/* Subtle arena labels */}
-        <div className="mb-1.5 sm:mb-2 flex items-center justify-between text-[9px] sm:text-[10px] tracking-widest uppercase text-slate-600 px-1 sm:px-2">
-          <span>↑ 敌方 / 前排承伤线</span>
-          <span className="text-[#C8AA6E]/60">HEX BOARD</span>
-        </div>
+      <p className="text-center text-sm text-slate-400 sm:hidden">
+        ← 可左右滑动查看完整站位 →
+      </p>
 
-        <div className="mx-auto flex flex-col gap-1 sm:gap-1.5 w-fit">
-          {ROWS.map((row) => {
-            const isOffset = row % 2 === 1;
-            return (
-              <div
-                key={row}
-                className={`flex items-center gap-1 sm:gap-2 ${
-                  isOffset ? 'pl-[23px] min-[390px]:pl-[25px] sm:pl-[44px]' : ''
-                }`}
-              >
-                {COLS.map((col) => {
-                  const placed = byCoord.get(`${row},${col}`);
-                  const isSelected =
-                    selectedHex?.row === row && selectedHex?.col === col;
-                  const roleBadge = placed
-                    ? getRoleBadge(placed.itemHolderRole)
-                    : null;
-                  const unlock = placed
-                    ? UNLOCK_CONDITIONS[placed.champion.name]
-                    : undefined;
+      {/* 4x7 Hex Grid (horizontally scrollable on small phones so hexes stay readable) */}
+      <div className="relative overflow-x-auto rounded-xl border border-slate-800/90 bg-[#080C15]/90 px-2 py-3 sm:p-5">
+        <div className="mx-auto w-fit">
+          {/* Subtle arena labels */}
+          <div className="mb-2 flex items-center justify-between px-1 text-xs uppercase tracking-widest text-slate-500 sm:px-2 sm:text-[10px] sm:text-slate-600">
+            <span>↑ 敌方 / 前排承伤线</span>
+            <span className="text-[#C8AA6E]/70">HEX BOARD</span>
+          </div>
 
-                  return (
-                    <button
-                      key={`${row},${col}`}
-                      type="button"
-                      onClick={() => handleHexClick({ row, col })}
-                      className={`group relative h-[48px] w-[42px] min-[390px]:h-[52px] min-[390px]:w-[46px] sm:h-[86px] sm:w-[78px] shrink-0 focus:outline-none transition-transform duration-150 ${
-                        placed ? 'hover:-translate-y-0.5 cursor-pointer' : 'cursor-pointer'
-                      } ${isSelected ? 'scale-105 z-20' : ''}`}
-                      title={
-                        placed
-                          ? `${placed.champion.name}（${placed.champion.cost}费）\n羁绊：${placed.champion.traits.join(
-                              ' / '
-                            )}${placed.isCollab ? ' · 合奏' : ''}\n定位：${
-                              placed.champion.role
-                            }`
-                          : selectedHex
-                          ? '点击移动至空格'
-                          : ''
-                      }
-                    >
-                      {/* Outer hex border */}
-                      <div
-                        className={`hex-clip absolute inset-0 transition-colors ${
-                          isSelected
-                            ? 'prismatic-border'
-                            : placed?.isCollab
-                            ? 'bg-gradient-to-br from-fuchsia-400 via-purple-500 to-cyan-400'
-                            : placed
-                            ? ''
-                            : 'bg-slate-800/80 group-hover:bg-[#C8AA6E]/40'
-                        }`}
-                        style={
-                          placed && !isSelected && !placed.isCollab
-                            ? { backgroundColor: getCostHexStroke(placed.champion.cost) }
-                            : undefined
+          <div className="flex flex-col gap-1.5">
+            {ROWS.map((row) => {
+              const isOffset = row % 2 === 1;
+              return (
+                <div
+                  key={row}
+                  className={`flex items-center gap-1.5 sm:gap-2 ${
+                    isOffset ? 'pl-[36px] sm:pl-[44px]' : ''
+                  }`}
+                >
+                  {COLS.map((col) => {
+                    const placed = byCoord.get(`${row},${col}`);
+                    const isSelected =
+                      selectedHex?.row === row && selectedHex?.col === col;
+                    const roleBadge = placed
+                      ? getRoleBadge(placed.itemHolderRole)
+                      : null;
+                    const unlock = placed
+                      ? UNLOCK_CONDITIONS[placed.champion.name]
+                      : undefined;
+
+                    return (
+                      <button
+                        key={`${row},${col}`}
+                        type="button"
+                        onClick={() => handleHexClick({ row, col })}
+                        className={`group relative h-[72px] w-[66px] shrink-0 transition-transform duration-150 focus:outline-none sm:h-[86px] sm:w-[78px] ${
+                          placed ? 'hover:-translate-y-0.5 cursor-pointer' : 'cursor-pointer'
+                        } ${isSelected ? 'scale-105 z-20' : ''}`}
+                        title={
+                          placed
+                            ? `${placed.champion.name}（${placed.champion.cost}费）\n羁绊：${placed.champion.traits.join(
+                                ' / '
+                              )}${placed.isCollab ? ' · 合奏' : ''}\n定位：${
+                                placed.champion.role
+                              }`
+                            : selectedHex
+                            ? '点击移动至空格'
+                            : ''
                         }
-                      />
+                      >
+                        {/* Outer hex border */}
+                        <div
+                          className={`hex-clip absolute inset-0 transition-colors ${
+                            isSelected
+                              ? 'prismatic-border'
+                              : placed?.isCollab
+                              ? 'bg-gradient-to-br from-fuchsia-400 via-purple-500 to-cyan-400'
+                              : placed
+                              ? ''
+                              : 'bg-slate-800/80 group-hover:bg-[#C8AA6E]/40'
+                          }`}
+                          style={
+                            placed && !isSelected && !placed.isCollab
+                              ? { backgroundColor: getCostHexStroke(placed.champion.cost) }
+                              : undefined
+                          }
+                        />
 
-                      {/* Inner hex fill */}
-                      <div className="hex-clip absolute inset-[2px] sm:inset-[2.5px] bg-[#0F1729] overflow-hidden flex items-center justify-center">
-                        {placed ? (
-                          <>
-                            <img
-                              src={placed.champion.avatarUrl}
-                              alt={placed.champion.name}
-                              className="h-full w-full object-cover scale-105"
-                            />
-                            <div className="absolute inset-x-0 bottom-0 h-5 sm:h-8 bg-gradient-to-t from-black/95 via-black/65 to-transparent" />
-                            <span className="absolute bottom-1 sm:bottom-2.5 inset-x-0.5 sm:inset-x-1 truncate text-center text-[8px] min-[390px]:text-[8.5px] sm:text-[10px] font-bold text-white drop-shadow leading-tight">
-                              {placed.champion.name}
-                            </span>
-                          </>
-                        ) : (
-                          <span className="text-[8px] sm:text-[9px] text-slate-700 group-hover:text-slate-400">
-                            {selectedHex ? '放' : ''}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Top badges on occupied hex */}
-                      {placed && (
-                        <>
-                          {/* Cost pill */}
-                          <span
-                            className="absolute -top-0.5 sm:top-0.5 left-1/2 -translate-x-1/2 rounded-full border border-black/40 px-1 sm:px-1.5 py-0 text-[7px] sm:text-[9px] font-extrabold text-white shadow leading-tight"
-                            style={{
-                              backgroundColor: getCostHexStroke(placed.champion.cost),
-                            }}
-                          >
-                            {placed.champion.cost}G
-                          </span>
-                          {/* Collab sparkle */}
-                          {placed.isCollab && (
-                            <span
-                              className="absolute top-1.5 right-0 sm:top-2.5 sm:right-0.5 flex h-3 w-3 sm:h-4 sm:w-4 items-center justify-center rounded-full bg-fuchsia-600 text-white shadow"
-                              title="本局合奏弈子"
-                            >
-                              <Sparkles className="h-2 w-2 sm:h-2.5 sm:w-2.5" />
+                        {/* Inner hex fill */}
+                        <div className="hex-clip absolute inset-[2.5px] flex items-center justify-center overflow-hidden bg-[#0F1729]">
+                          {placed ? (
+                            <>
+                              <img
+                                src={placed.champion.avatarUrl}
+                                alt={placed.champion.name}
+                                className="h-full w-full scale-105 object-cover"
+                              />
+                              <div className="absolute inset-x-0 bottom-0 h-7 bg-gradient-to-t from-black/95 via-black/65 to-transparent sm:h-8" />
+                              <span className="absolute inset-x-0.5 bottom-2 truncate text-center text-sm font-bold leading-tight text-white drop-shadow sm:inset-x-1 sm:bottom-2.5 sm:text-[10px]">
+                                {placed.champion.name}
+                              </span>
+                            </>
+                          ) : (
+                            <span className="text-xs text-slate-600 group-hover:text-slate-300 sm:text-[9px] sm:text-slate-700">
+                              {selectedHex ? '放' : ''}
                             </span>
                           )}
-                          {/* Unlock lock */}
-                          {unlock &&
-                            placed.champion.name !== '史密奇' &&
-                            placed.champion.name !== '娑娜' && (
+                        </div>
+
+                        {/* Top badges on occupied hex */}
+                        {placed && (
+                          <>
+                            {/* Cost pill */}
+                            <span
+                              className="absolute top-0 left-1/2 -translate-x-1/2 rounded-full border border-black/40 px-1.5 py-0 text-xs font-extrabold leading-tight text-white shadow sm:top-0.5 sm:text-[9px]"
+                              style={{
+                                backgroundColor: getCostHexStroke(placed.champion.cost),
+                              }}
+                            >
+                              {placed.champion.cost}G
+                            </span>
+                            {/* Collab sparkle */}
+                            {placed.isCollab && (
                               <span
-                                className="absolute top-1.5 left-0 sm:top-2.5 sm:left-0.5 flex h-3 w-3 sm:h-4 sm:w-4 items-center justify-center rounded-full bg-purple-700 text-white shadow"
-                                title={`需解锁：${unlock.condition}`}
+                                className="absolute top-2 right-0 flex h-4 w-4 items-center justify-center rounded-full bg-fuchsia-600 text-white shadow sm:top-2.5 sm:right-0.5"
+                                title="本局合奏弈子"
                               >
-                                <Lock className="h-1.5 w-1.5 sm:h-2.5 sm:w-2.5" />
+                                <Sparkles className="h-2.5 w-2.5" />
                               </span>
                             )}
-                          {/* Item holder role badge */}
-                          {roleBadge && (
-                            <span
-                              className={`absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded border px-0.5 sm:px-1 py-0 text-[7px] sm:text-[8.5px] font-bold shadow leading-tight ${roleBadge.className}`}
-                            >
-                              <span className="sm:hidden">
-                                {roleBadge.label.replace('装', '')}
+                            {/* Unlock lock */}
+                            {unlock &&
+                              placed.champion.name !== '史密奇' &&
+                              placed.champion.name !== '娑娜' && (
+                                <span
+                                  className="absolute top-2 left-0 flex h-4 w-4 items-center justify-center rounded-full bg-purple-700 text-white shadow sm:top-2.5 sm:left-0.5"
+                                  title={`需解锁：${unlock.condition}`}
+                                >
+                                  <Lock className="h-2.5 w-2.5" />
+                                </span>
+                              )}
+                            {/* Role badge */}
+                            {roleBadge && (
+                              <span
+                                className={`absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded border px-1.5 py-0 text-xs font-bold leading-tight shadow sm:px-1 sm:text-[8.5px] ${roleBadge.className}`}
+                              >
+                                {roleBadge.label}
                               </span>
-                              <span className="hidden sm:inline">{roleBadge.label}</span>
-                            </span>
-                          )}
-                        </>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            );
-          })}
-        </div>
+                            )}
+                          </>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              );
+            })}
+          </div>
 
-        <div className="mt-2 sm:mt-2.5 flex items-center justify-between text-[9px] sm:text-[10px] tracking-widest uppercase text-slate-600 px-1 sm:px-2">
-          <span>↓ 己方 / 后排输出保护线</span>
-          <span className="flex items-center gap-2 sm:gap-3 normal-case tracking-normal text-slate-500">
-            <span className="flex items-center gap-1">
-              <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-fuchsia-500" />
-              合奏
+          <div className="mt-2.5 flex items-center justify-between px-1 text-xs uppercase tracking-widest text-slate-500 sm:px-2 sm:text-[10px] sm:text-slate-600">
+            <span>↓ 己方 / 后排输出保护线</span>
+            <span className="flex items-center gap-3 normal-case tracking-normal text-slate-400 sm:text-slate-500">
+              <span className="flex items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-full bg-fuchsia-500" />
+                合奏
+              </span>
+              <span className="flex items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-full bg-purple-600" />
+                需解锁
+              </span>
             </span>
-            <span className="flex items-center gap-1">
-              <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-purple-600" />
-              需解锁
-            </span>
-          </span>
+          </div>
         </div>
       </div>
 
       {/* Selected Champion Inspector */}
       {activeUnit ? (
-        <div className="flex flex-col gap-2 rounded-lg border border-[#C8AA6E]/35 bg-[#0D1526] p-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-lg border border-[#C8AA6E]/35 bg-[#0D1526] p-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-3">
             <img
               src={activeUnit.champion.avatarUrl}
               alt={activeUnit.champion.name}
-              className={`h-14 w-14 shrink-0 rounded-lg border-2 object-cover ${getCostBorderClass(
+              className={`h-16 w-16 shrink-0 rounded-lg border-2 object-cover sm:h-14 sm:w-14 ${getCostBorderClass(
                 activeUnit.champion.cost
               )}`}
             />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-sm font-bold text-white">
+                <h3 className="text-lg font-bold text-white lg:text-sm">
                   {activeUnit.champion.name}
                 </h3>
-                <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+                <span className="rounded bg-slate-800 px-2 py-0.5 text-sm font-semibold text-amber-300 lg:px-1.5 lg:text-[10px]">
                   {activeUnit.champion.cost}费
                 </span>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-base text-slate-300 lg:text-[11px] lg:text-slate-400">
                   {activeUnit.champion.role} · 射程 {activeUnit.champion.attackRange}
                 </span>
                 {activeUnit.isCollab && (
-                  <span className="rounded-full bg-fuchsia-500/20 px-2 py-0.5 text-[10px] font-bold text-fuchsia-300 border border-fuchsia-400/40">
+                  <span className="rounded-full border border-fuchsia-400/40 bg-fuchsia-500/20 px-2 py-0.5 text-sm font-bold text-fuchsia-300 lg:text-[10px]">
                     合奏
                   </span>
                 )}
               </div>
-              <div className="mt-1 flex flex-wrap gap-1">
+              <div className="mt-1.5 flex flex-wrap gap-1.5 lg:mt-1 lg:gap-1">
                 {activeUnit.champion.traits.map((t) => (
                   <span
                     key={t}
-                    className="rounded border border-slate-700 bg-slate-800/80 px-1.5 py-0.5 text-[10px] text-slate-200"
+                    className="rounded border border-slate-700 bg-slate-800/80 px-2 py-0.5 text-sm text-slate-200 lg:px-1.5 lg:text-[10px]"
                   >
                     {t}
                   </span>
                 ))}
               </div>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300 line-clamp-3">
+              <p className="mt-2 text-base leading-relaxed text-slate-300 line-clamp-3 lg:mt-1.5 lg:text-[11px]">
                 <b className="text-[#F0E6D2]">{activeUnit.champion.skillName}：</b>
                 {activeUnit.champion.skillDesc}
               </p>
               {UNLOCK_CONDITIONS[activeUnit.champion.name] && (
-                <p className="mt-1 text-[11px] text-purple-300">
-                  <Lock className="inline h-3 w-3 mr-1" />
+                <p className="mt-1.5 text-base text-purple-300 lg:mt-1 lg:text-[11px]">
+                  <Lock className="mr-1 inline h-4 w-4 lg:h-3 lg:w-3" />
                   解锁条件：{UNLOCK_CONDITIONS[activeUnit.champion.name].condition}
                 </p>
               )}
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:flex-col">
+          <div className="flex shrink-0 items-center gap-2 sm:flex-col">
             <button
               type="button"
               onClick={() => {
                 setReplacingUnit(activeUnit.champion);
                 setReplaceQuery('');
               }}
-              className="flex items-center gap-1 rounded-lg border border-cyan-500/50 bg-cyan-500/15 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/25 transition"
+              className="flex items-center gap-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/15 px-3 py-2 text-base font-semibold text-cyan-200 hover:bg-cyan-500/25 transition lg:gap-1 lg:px-2.5 lg:py-1.5 lg:text-xs"
             >
-              <RefreshCw className="h-3.5 w-3.5" />
+              <RefreshCw className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
               替换此棋子
             </button>
             <button
               type="button"
               onClick={() => setSelectedHex(null)}
-              className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-xs text-slate-400 hover:text-white"
+              className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-2 text-base text-slate-300 hover:text-white lg:gap-1 lg:px-2.5 lg:py-1.5 lg:text-xs lg:text-slate-400"
             >
-              <ArrowLeftRight className="h-3.5 w-3.5" />
+              <ArrowLeftRight className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
               取消选中
             </button>
           </div>
         </div>
       ) : (
         /* Compact Team Roster Bar (Team Planner strip) */
-        <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-800 bg-[#0B111E] px-3 py-2">
-          <span className="text-[11px] font-semibold text-slate-400 mr-1">
+        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-800 bg-[#0B111E] px-3 py-2.5 lg:gap-1.5 lg:py-2">
+          <span className="mr-1 text-base font-semibold text-slate-300 lg:text-[11px] lg:text-slate-400">
             当前阵容：
           </span>
           {placedUnits
@@ -392,14 +395,14 @@ export function HexBoard({
                 key={p.champion.id}
                 type="button"
                 onClick={() => setSelectedHex(p.coord)}
-                className={`flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] transition hover:bg-slate-800 ${getCostBorderClass(
+                className={`flex items-center gap-1.5 rounded-md border px-2 py-1 text-base transition hover:bg-slate-800 lg:gap-1 lg:px-1.5 lg:py-0.5 lg:text-[11px] ${getCostBorderClass(
                   p.champion.cost
                 )} ${p.isCollab ? 'bg-fuchsia-950/30' : 'bg-slate-900/80'}`}
               >
                 <img
                   src={p.champion.avatarUrl}
                   alt={p.champion.name}
-                  className="h-4 w-4 rounded-sm object-cover"
+                  className="h-6 w-6 rounded-sm object-cover lg:h-4 lg:w-4"
                 />
                 <span className="text-slate-100">{p.champion.name}</span>
               </button>
@@ -410,23 +413,23 @@ export function HexBoard({
       {/* Replace Champion Modal */}
       {replacingUnit && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-4"
           onClick={() => setReplacingUnit(null)}
         >
           <div
             className="gold-panel w-full max-w-xl rounded-xl p-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-[#F0E6D2]">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <h3 className="text-lg font-bold text-[#F0E6D2] lg:text-sm">
                 替换【{replacingUnit.name}】为其他弈子（实时重算羁绊）
               </h3>
               <button
                 type="button"
                 onClick={() => setReplacingUnit(null)}
-                className="rounded border border-slate-700 p-1 text-slate-400 hover:text-white"
+                className="rounded border border-slate-700 p-2 text-slate-400 hover:text-white lg:p-1"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5 lg:h-4 lg:w-4" />
               </button>
             </div>
             <div className="relative mb-3">
@@ -436,10 +439,10 @@ export function HexBoard({
                 value={replaceQuery}
                 onChange={(e) => setReplaceQuery(e.target.value)}
                 placeholder="输入英雄名、拼音或羁绊..."
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 py-1.5 pl-8 pr-3 text-xs text-slate-100 focus:border-[#C8AA6E] focus:outline-none"
+                className="w-full rounded-lg border border-slate-700 bg-slate-900 py-2 pl-9 pr-3 text-base text-slate-100 focus:border-[#C8AA6E] focus:outline-none lg:py-1.5 lg:pl-8 lg:text-xs"
               />
             </div>
-            <div className="grid max-h-[50vh] grid-cols-2 gap-1.5 overflow-y-auto sm:grid-cols-3">
+            <div className="grid max-h-[55vh] grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3 lg:gap-1.5">
               {replaceCandidates.map((cand) => (
                 <button
                   key={cand.id}
@@ -449,20 +452,20 @@ export function HexBoard({
                     setReplacingUnit(null);
                     setSelectedHex(null);
                   }}
-                  className={`flex items-center gap-2 rounded-lg border p-1.5 text-left transition hover:bg-slate-800 ${getCostBorderClass(
+                  className={`flex items-center gap-2.5 rounded-lg border bg-slate-900/70 p-2 text-left transition hover:bg-slate-800 lg:gap-2 lg:p-1.5 ${getCostBorderClass(
                     cand.cost
-                  )} bg-slate-900/70`}
+                  )}`}
                 >
                   <img
                     src={cand.avatarUrl}
                     alt={cand.name}
-                    className="h-8 w-8 rounded object-cover"
+                    className="h-11 w-11 rounded object-cover lg:h-8 lg:w-8"
                   />
                   <div className="min-w-0">
-                    <div className="truncate text-xs font-semibold text-white">
+                    <div className="truncate text-base font-semibold text-white lg:text-xs">
                       {cand.name}
                     </div>
-                    <div className="truncate text-[10px] text-slate-400">
+                    <div className="truncate text-sm text-slate-400 lg:text-[10px]">
                       {cand.cost}费 · {cand.traits.join('/')}
                     </div>
                   </div>

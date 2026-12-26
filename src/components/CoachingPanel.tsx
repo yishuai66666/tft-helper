@@ -1,22 +1,19 @@
 ﻿import { useMemo, useState } from 'react';
 import {
-  AlertTriangle,
   Coins,
   Dice5,
   Lightbulb,
-  Music2,
   Shield,
   Swords,
 } from 'lucide-react';
-import { ITEM_BY_NAME, TRAIT_BY_NAME } from '../data/dataset';
+import { ITEM_BY_NAME } from '../data/dataset';
 import { buildMetaStrengthIndex } from '../data/metaStatsService';
 import { AUGMENT_TIPS, ITEM_BUILDS } from '../data/s19Meta';
-import type { BoardEvaluation, Champion, MetaStatsSnapshot, StageVariant } from '../engine/types';
+import type { Champion, MetaStatsSnapshot, StageVariant } from '../engine/types';
 import { getCostBorderClass } from './uiUtils';
 
 interface CoachingPanelProps {
   variant: StageVariant;
-  evaluation: BoardEvaluation;
   metaStats?: MetaStatsSnapshot;
   initialTab?: 'guide' | 'items' | 'augments';
   hideTabs?: boolean;
@@ -63,7 +60,6 @@ function getVerdictStyle(verdict: StageVariant['rollAdvice']['verdict']): {
 
 export function CoachingPanel({
   variant,
-  evaluation,
   metaStats,
   initialTab = 'guide',
   hideTabs = false,
@@ -124,10 +120,10 @@ export function CoachingPanel({
   }, [variant.coreSummary, metaIndex]);
 
   return (
-    <aside className="gold-panel flex flex-col gap-2.5 rounded-xl p-3 h-fit">
+    <aside className="gold-panel flex h-fit flex-col gap-3 rounded-xl p-3.5 lg:gap-2.5 lg:p-3">
       {/* Tabs */}
       {!hideTabs && (
-        <div className="grid grid-cols-3 gap-1 rounded-lg border border-slate-800 bg-[#0A101D] p-1">
+        <div className="grid grid-cols-3 gap-1.5 rounded-lg border border-slate-800 bg-[#0A101D] p-1 lg:gap-1">
           {[
             { key: 'guide', label: '运营指挥', icon: Lightbulb },
             { key: 'items', label: '装备分配', icon: Swords },
@@ -139,13 +135,13 @@ export function CoachingPanel({
                 key={key}
                 type="button"
                 onClick={() => setTab(key as typeof tab)}
-                className={`flex items-center justify-center gap-1 rounded-md py-1.5 text-[11px] font-semibold transition ${
+                className={`flex items-center justify-center gap-1.5 rounded-md py-2.5 text-base font-semibold transition lg:gap-1 lg:py-1.5 lg:text-[11px] ${
                   active
                     ? 'bg-[#C8AA6E] text-slate-950'
                     : 'text-slate-400 hover:text-slate-100'
                 }`}
               >
-                <Icon className="h-3.5 w-3.5" />
+                <Icon className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
                 {label}
               </button>
             );
@@ -154,26 +150,26 @@ export function CoachingPanel({
       )}
 
       {effectiveTab === 'guide' && (
-        <div className="space-y-2.5">
+        <div className="space-y-3 lg:space-y-2.5">
           {/* 1. Roll Decision Card */}
-          <div className={`rounded-lg border p-2.5 ${verdictStyle.box}`}>
-            <div className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1 text-[11px] font-bold text-[#F0E6D2]">
-                <Dice5 className="h-3.5 w-3.5 text-amber-300" />
+          <div className={`rounded-lg border p-3 lg:p-2.5 ${verdictStyle.box}`}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="flex items-center gap-1.5 text-base font-bold text-[#F0E6D2] lg:gap-1 lg:text-[11px]">
+                <Dice5 className="h-5 w-5 text-amber-300 lg:h-3.5 lg:w-3.5" />
                 主动 D 牌决策
               </span>
-              <span className="text-[10px] text-slate-300">
+              <span className="text-sm text-slate-300 lg:text-[10px]">
                 {variant.rollAdvice.targetGold}
               </span>
             </div>
-            <div className="mt-1.5">
+            <div className="mt-2 lg:mt-1.5">
               <span
-                className={`inline-block rounded-md border px-2 py-0.5 text-[11px] font-bold ${verdictStyle.badge}`}
+                className={`inline-block rounded-md border px-2.5 py-1 text-base font-bold lg:px-2 lg:py-0.5 lg:text-[11px] ${verdictStyle.badge}`}
               >
                 {variant.rollAdvice.verdictLabel}
               </span>
             </div>
-            <div className="mt-2 space-y-1.5 text-[10.5px] leading-relaxed">
+            <div className="mt-2.5 space-y-2 text-base leading-relaxed lg:mt-2 lg:space-y-1.5 lg:text-[10.5px]">
               {variant.rollAdvice.whenToRoll.map((t, i) => (
                 <div
                   key={`r-${i}`}
@@ -195,170 +191,95 @@ export function CoachingPanel({
             </div>
           </div>
 
-          {/* 2. Sona Producer Trait Suggestions (strictly 5 official bands) */}
-          {evaluation.sonaProducerSuggestions.length > 0 && (
-            <div className="rounded-lg border border-pink-400/45 bg-fuchsia-950/25 p-2.5">
-              <div className="mb-0.5 flex items-center justify-between gap-1">
-                <span className="flex items-center gap-1.5 text-[11px] font-bold text-pink-200">
-                  <Music2 className="h-3.5 w-3.5 text-cyan-300" />
-                  娑娜【音乐总监】客串推荐
-                </span>
-                <span className="text-[9.5px] text-pink-200/70">限5乐队</span>
-              </div>
-<div className="space-y-1.5">
-                {evaluation.sonaProducerSuggestions.map((s) => {
-                  const trait = TRAIT_BY_NAME.get(s.traitName);
-                  return (
-                    <div
-                      key={s.traitName}
-                      className={`rounded-md border px-2 py-1.5 ${
-                        s.isTopPick
-                          ? 'border-[#C8AA6E]/70 bg-[#C8AA6E]/10'
-                          : 'border-slate-800 bg-slate-900/70'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-1 text-[11px]">
-                        <span className="flex items-center gap-1.5 font-semibold text-white">
-                          {trait && (
-                            <img
-                              src={trait.iconUrl}
-                              alt={s.traitName}
-                              className="h-4 w-4 object-contain"
-                            />
-                          )}
-                          {s.traitName}
-                          {s.isTopPick && (
-                            <span className="rounded bg-[#C8AA6E] px-1 py-0 text-[9px] font-bold text-slate-950">
-                              最佳推荐
-                            </span>
-                          )}
-                        </span>
-                        <span className="flex shrink-0 items-center gap-1 text-[10px]">
-                          {s.addsJazzTrait && (
-                            <span className="rounded bg-cyan-500/20 px-1 py-0 text-[9px] font-semibold text-cyan-300">
-                              爵士+1
-                            </span>
-                          )}
-                          <span className="font-medium text-amber-300">
-                            {s.effect === 'activate'
-                              ? `激活 ${s.toBreakpoint}`
-                              : s.effect === 'upgrade'
-                              ? `升档 ${s.toBreakpoint}`
-                              : '团队光环'}
-                          </span>
-                        </span>
-                      </div>
-</div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* 3. Merged Economy & Coaching Bullets */}
-          <div className="rounded-lg border border-slate-800 bg-[#0C1322] p-2.5 space-y-2">
-            <div className="rounded-md border border-cyan-500/25 bg-cyan-950/20 px-2 py-1.5">
-              <div className="mb-0.5 flex items-center gap-1 text-[10.5px] font-bold text-cyan-300">
-                <Coins className="h-3 w-3" />
+          {/* 2. Merged Economy & Coaching Bullets */}
+          <div className="space-y-2.5 rounded-lg border border-slate-800 bg-[#0C1322] p-3 lg:space-y-2 lg:p-2.5">
+            <div className="rounded-md border border-cyan-500/25 bg-cyan-950/20 px-3 py-2 lg:px-2 lg:py-1.5">
+              <div className="mb-1 flex items-center gap-1.5 text-base font-bold text-cyan-300 lg:mb-0.5 lg:gap-1 lg:text-[10.5px]">
+                <Coins className="h-4 w-4 lg:h-3 lg:w-3" />
                 经济与拉人口节奏
               </div>
-              <p className="text-[10.5px] leading-relaxed text-slate-200">
+              <p className="text-base leading-relaxed text-slate-200 lg:text-[10.5px]">
                 {variant.economyTip}
               </p>
             </div>
             <div>
-              <div className="mb-1 flex items-center gap-1 text-[10.5px] font-bold text-[#F0E6D2]">
-                <Lightbulb className="h-3 w-3 text-amber-300" />
+              <div className="mb-1.5 flex items-center gap-1.5 text-base font-bold text-[#F0E6D2] lg:mb-1 lg:gap-1 lg:text-[10.5px]">
+                <Lightbulb className="h-4 w-4 text-amber-300 lg:h-3 lg:w-3" />
                 本阶段运营要点
               </div>
-              <ul className="space-y-1">
+              <ul className="space-y-1.5 lg:space-y-1">
                 {variant.coachingTips.slice(0, 2).map((tip, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-1.5 text-[10.5px] leading-relaxed text-slate-300"
+                    className="flex items-start gap-2 text-base leading-relaxed text-slate-300 lg:gap-1.5 lg:text-[10.5px]"
                   >
-                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#C8AA6E]" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C8AA6E] lg:mt-1.5 lg:h-1 lg:w-1" />
                     <span>{tip}</span>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-
-          {/* 4. Unlock warnings inside current board */}
-          {variant.unlockWarning && variant.unlockWarning.length > 0 && (
-            <div className="rounded-lg border border-purple-500/35 bg-purple-950/20 p-2.5">
-              <div className="mb-1 flex items-center gap-1 text-[10.5px] font-bold text-purple-300">
-                <AlertTriangle className="h-3.5 w-3.5" />
-                当前阵容含解锁弈子
-              </div>
-              <ul className="space-y-1 text-[10px] leading-relaxed text-purple-100/85">
-                {variant.unlockWarning.map((w, i) => (
-                  <li key={i}>• {w}</li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
       )}
 
       {effectiveTab === 'items' && (
-        <div className="space-y-2.5">
+        <div className="space-y-3 lg:space-y-2.5">
           {dynamicEquipCards.length > 0 && (
-            <div className="rounded-lg border border-[#C8AA6E]/35 bg-[#0C1322] p-2.5 space-y-2">
-              <div className="flex items-center justify-between">
-                <h4 className="text-xs font-bold text-[#F0E6D2]">
+            <div className="space-y-2.5 rounded-lg border border-[#C8AA6E]/35 bg-[#0C1322] p-3 lg:space-y-2 lg:p-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <h4 className="text-lg font-bold text-[#F0E6D2] lg:text-xs">
                   当前双C + 双坦（3~4 套装备）
                 </h4>
-                <span className="text-[9.5px] text-cyan-300">
+                <span className="text-sm text-cyan-300 lg:text-[9.5px]">
                   {metaIndex ? 'MetaTFT BIS' : '定位推荐'}
                 </span>
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2 lg:space-y-1.5">
                 {dynamicEquipCards.map((card) => (
                   <div
                     key={`${card.label}-${card.champ.id}`}
-                    className="rounded-md border border-slate-800 bg-slate-900/75 p-2"
+                    className="rounded-md border border-slate-800 bg-slate-900/75 p-2.5 lg:p-2"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
+                      <div className="flex min-w-0 items-center gap-2.5 lg:gap-2">
                         <img
                           src={card.champ.avatarUrl}
                           alt={card.champ.name}
-                          className={`h-7 w-7 shrink-0 rounded border object-cover ${getCostBorderClass(
+                          className={`h-11 w-11 shrink-0 rounded border object-cover lg:h-7 lg:w-7 ${getCostBorderClass(
                             card.champ.cost
                           )}`}
                         />
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
                             <span
-                              className={`rounded border px-1 py-0 text-[9px] font-bold ${card.badgeClass}`}
+                              className={`rounded border px-1.5 py-0.5 text-sm font-bold lg:px-1 lg:py-0 lg:text-[9px] ${card.badgeClass}`}
                             >
                               {card.label}
                             </span>
-                            <span className="truncate text-[11px] font-bold text-white">
+                            <span className="truncate text-lg font-bold text-white lg:text-[11px]">
                               {card.champ.name}
                             </span>
                           </div>
-                          <div className="truncate text-[9px] text-slate-400">
+                          <div className="truncate text-sm text-slate-400 lg:text-[9px]">
                             {card.champ.traits.join(' / ')}
                           </div>
                         </div>
                       </div>
                     </div>
-                    <div className="mt-1.5 flex flex-wrap gap-1">
+                    <div className="mt-2 flex flex-wrap gap-1.5 lg:mt-1.5 lg:gap-1">
                       {card.items.map((name) => {
                         const item = ITEM_BY_NAME.get(name);
                         return (
                           <div
                             key={name}
-                            className="flex items-center gap-1 rounded border border-slate-700/80 bg-[#0A101D] px-1.5 py-0.5 text-[9.5px] text-slate-200"
+                            className="flex items-center gap-1.5 rounded border border-slate-700/80 bg-[#0A101D] px-2 py-1 text-sm text-slate-200 lg:gap-1 lg:px-1.5 lg:py-0.5 lg:text-[9.5px]"
                           >
                             {item && (
                               <img
                                 src={item.iconUrl}
                                 alt={name}
-                                className="h-3.5 w-3.5 rounded-sm"
+                                className="h-5 w-5 rounded-sm lg:h-3.5 lg:w-3.5"
                               />
                             )}
                             {name}
@@ -372,35 +293,35 @@ export function CoachingPanel({
             </div>
           )}
 
-          <div className="text-[10.5px] font-semibold text-slate-400 px-0.5">
+          <div className="px-0.5 text-base font-semibold text-slate-400 lg:text-[10.5px]">
             经典参考（琴女 / 史密奇 / 通用前排）
           </div>
           {ITEM_BUILDS.map((build) => (
             <div
               key={build.role}
-              className="rounded-lg border border-slate-800 bg-[#0C1322] p-2.5"
+              className="rounded-lg border border-slate-800 bg-[#0C1322] p-3 lg:p-2.5"
             >
-              <div className="flex items-center justify-between">
-                <h4 className="text-xs font-bold text-[#F0E6D2]">
+              <div className="flex flex-wrap items-center justify-between gap-1">
+                <h4 className="text-lg font-bold text-[#F0E6D2] lg:text-xs">
                   {build.title}
                 </h4>
-                <span className="text-[10px] text-slate-400">
+                <span className="text-sm text-slate-400 lg:text-[10px]">
                   {build.subtitle}
                 </span>
               </div>
-              <div className="mt-2 flex flex-wrap gap-1.5">
+              <div className="mt-2 flex flex-wrap gap-2 lg:gap-1.5">
                 {build.coreItems.map((name) => {
                   const item = ITEM_BY_NAME.get(name);
                   return (
                     <div
                       key={name}
-                      className="flex items-center gap-1 rounded-md border border-[#C8AA6E]/40 bg-slate-900 px-1.5 py-1 text-[10px] font-medium text-slate-100"
+                      className="flex items-center gap-1.5 rounded-md border border-[#C8AA6E]/40 bg-slate-900 px-2 py-1.5 text-sm font-medium text-slate-100 lg:gap-1 lg:px-1.5 lg:py-1 lg:text-[10px]"
                     >
                       {item && (
                         <img
                           src={item.iconUrl}
                           alt={name}
-                          className="h-4 w-4 rounded-sm"
+                          className="h-5 w-5 rounded-sm lg:h-4 lg:w-4"
                         />
                       )}
                       {name}
@@ -408,18 +329,18 @@ export function CoachingPanel({
                   );
                 })}
               </div>
-              <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[10px] text-slate-400">
+              <div className="mt-2 flex flex-wrap items-center gap-1.5 text-sm text-slate-400 lg:mt-1.5 lg:gap-1 lg:text-[10px]">
                 <span>替代：</span>
                 {build.altItems.map((name) => (
                   <span
                     key={name}
-                    className="rounded bg-slate-800/80 px-1.5 py-0.5 text-slate-300"
+                    className="rounded bg-slate-800/80 px-2 py-0.5 text-slate-300 lg:px-1.5"
                   >
                     {name}
                   </span>
                 ))}
               </div>
-              <p className="mt-1.5 text-[10px] leading-relaxed text-slate-400">
+              <p className="mt-2 text-sm leading-relaxed text-slate-400 lg:mt-1.5 lg:text-[10px]">
                 {build.note}
               </p>
             </div>
@@ -428,26 +349,26 @@ export function CoachingPanel({
       )}
 
       {effectiveTab === 'augments' && (
-        <div className="space-y-2.5">
+        <div className="space-y-3 lg:space-y-2.5">
           {AUGMENT_TIPS.map((a) => (
             <div
               key={a.category}
-              className="rounded-lg border border-slate-800 bg-[#0C1322] p-2.5"
+              className="rounded-lg border border-slate-800 bg-[#0C1322] p-3 lg:p-2.5"
             >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#F0E6D2]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-lg font-bold text-[#F0E6D2] lg:text-xs">
                   {a.category}
                 </span>
-                <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                <span className="rounded bg-amber-500/20 px-2 py-0.5 text-sm font-bold text-amber-300 lg:px-1.5 lg:text-[10px]">
                   {a.priority}
                 </span>
               </div>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
+              <p className="mt-2 text-base leading-relaxed text-slate-300 lg:mt-1.5 lg:text-[11px]">
                 {a.examples}
               </p>
             </div>
           ))}
-          <div className="rounded-lg border border-emerald-500/25 bg-emerald-950/15 p-2.5 text-[11px] leading-relaxed text-emerald-100/90">
+          <div className="rounded-lg border border-emerald-500/25 bg-emerald-950/15 p-3 text-base leading-relaxed text-emerald-100/90 lg:p-2.5 lg:text-[11px]">
             <b>核心原则：</b>这套【合奏 107】属于顶级运营九五，前两个海克斯至少拿 1 个经济/经验类，否则 5 阶段很难顺利上 10 级解锁琴女！
           </div>
         </div>
@@ -455,4 +376,3 @@ export function CoachingPanel({
     </aside>
   );
 }
-

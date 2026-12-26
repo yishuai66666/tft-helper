@@ -1,4 +1,5 @@
 ﻿import { useEffect, useMemo, useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { BoardActionDock } from './components/BoardActionDock';
 import { CoachingPanel } from './components/CoachingPanel';
 import { CollabSelector } from './components/CollabSelector';
@@ -68,7 +69,8 @@ export function App() {
   const [showBoard, setShowBoard] = useState(false);
   const [slideDir, setSlideDir] = useState<'left' | 'right' | null>(null);
   const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null);
-  const [mobilePanel, setMobilePanel] = useState<'guide' | 'traits' | 'dock' | 'items'>('guide');
+  const [mobilePanel, setMobilePanel] = useState<'dock' | 'traits'>('dock');
+  const [showReferenceDrawer, setShowReferenceDrawer] = useState(false);
 
   // Per-variant custom override (swap position or replace champion)
   const [customOverrides, setCustomOverrides] = useState<
@@ -303,6 +305,11 @@ export function App() {
     activeStage.key === 'lv9_smeech' ||
     activeStage.key === 'lv10_cap';
 
+  const hasDockContent =
+    Boolean(activeVariant.temporaryUnlockUnits && activeVariant.temporaryUnlockUnits.length > 0) ||
+    activeVariant.keepOnBench.length > 0 ||
+    activeVariant.flexAlternatives.length > 0;
+
   const rosterEl = (
     <UnitRoster
       variant={activeVariant}
@@ -348,7 +355,7 @@ export function App() {
         computeMs={matchPlan.computeMs}
       />
 
-      <main className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-2.5 sm:gap-3 px-2.5 py-2.5 sm:px-4 sm:py-3">
+      <main className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-3 px-2.5 py-2.5 sm:px-4 sm:py-3">
         {activeView === 'rankings' ? (
           <MetaRankingsView
             metaStats={metaStats}
@@ -369,134 +376,148 @@ export function App() {
               onApplyHistory={setSelectedCollabIds}
             />
 
-            <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} className="flex flex-col gap-2.5 sm:gap-3">
-            <StageTabs
-              stages={matchPlan.stages}
-              activeStageKey={activeStage.key}
-              activeVariantIndex={safeVariantIndex}
-              onSelectStage={handleSelectStage}
-              onSelectVariant={setActiveVariantIndex}
-              hasCustomOverride={Boolean(customPlaced)}
-              pivotCarryId={pivotCarryId}
-              onChangePivotCarryId={setPivotCarryId}
-            />
-
-            <div className="hidden lg:block">
-{showCoreEquipBar && (
-              <CoreEquipBar
-                stageKey={activeStage.key}
-                coreSummary={activeVariant.coreSummary}
-                coreCarryIds={coreCarryIds}
-                coreTankIds={coreTankIds}
-                metaStats={metaStats}
-                onChangeCoreCarryIds={setCoreCarryIds}
-                onChangeCoreTankIds={setCoreTankIds}
-              />
-            )}
-            </div>
-
-            {/* Desktop 3-Column Team Planner Workspace */}
-            <div className="hidden lg:grid gap-3 lg:grid-cols-[255px_minmax(0,1fr)_330px]">
-              <TraitPanel
-                evaluation={displayedEvaluation}
-                unitCount={displayedPlacedUnits.length}
-                targetLevel={activeVariant.level}
+            <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} className="flex flex-col gap-3">
+              <StageTabs
+                stages={matchPlan.stages}
+                activeStageKey={activeStage.key}
+                activeVariantIndex={safeVariantIndex}
+                onSelectStage={handleSelectStage}
+                onSelectVariant={setActiveVariantIndex}
+                hasCustomOverride={Boolean(customPlaced)}
+                pivotCarryId={pivotCarryId}
+                onChangePivotCarryId={setPivotCarryId}
               />
 
-              <div className="flex min-w-0 flex-col gap-3">
-                {rosterEl}
-                <BoardActionDock
-                  variant={activeVariant}
-                  onQuickSwapAlt={handleQuickSwapAlt}
-                />
+              <div className="hidden lg:block">
+                {showCoreEquipBar && (
+                  <CoreEquipBar
+                    stageKey={activeStage.key}
+                    coreSummary={activeVariant.coreSummary}
+                    coreCarryIds={coreCarryIds}
+                    coreTankIds={coreTankIds}
+                    metaStats={metaStats}
+                    onChangeCoreCarryIds={setCoreCarryIds}
+                    onChangeCoreTankIds={setCoreTankIds}
+                  />
+                )}
               </div>
 
-              <CoachingPanel
-                variant={activeVariant}
-                evaluation={displayedEvaluation}
-                metaStats={metaStats}
-              />
-            </div>
-
-            {/* Mobile: roster first, details below */}
-            <div key={activeStage.key} className={`flex flex-col gap-3 lg:hidden ${slideDir ? `stage-slide-${slideDir}` : ""}`}>
-              {rosterEl}
-
-{showCoreEquipBar && (
-                <CoreEquipBar
-                  stageKey={activeStage.key}
-                  coreSummary={activeVariant.coreSummary}
-                  coreCarryIds={coreCarryIds}
-                  coreTankIds={coreTankIds}
-                  metaStats={metaStats}
-                  onChangeCoreCarryIds={setCoreCarryIds}
-                  onChangeCoreTankIds={setCoreTankIds}
-                />
-              )}
-
-              <div
-                data-no-swipe
-                className="grid grid-cols-4 gap-1 rounded-xl border border-slate-800 bg-[#0B111E] p-1"
-              >
-                {[
-                  { key: 'guide', label: '运营指挥' },
-                  { key: 'dock', label: '留牌备选' },
-                  { key: 'items', label: '装备分配' },
-                  {
-                    key: 'traits',
-                    label: `羁绊 ${displayedEvaluation.activeNonUniqueCount}/9`,
-                  },
-                ].map((t) => {
-                  const active = mobilePanel === t.key;
-                  return (
-                    <button
-                      key={t.key}
-                      type="button"
-                      onClick={() => setMobilePanel(t.key as typeof mobilePanel)}
-                      className={`rounded-lg py-2.5 text-[13px] font-bold transition ${
-                        active
-                          ? 'bg-[#C8AA6E] text-slate-950'
-                          : 'text-slate-400 hover:text-slate-100'
-                      }`}
-                    >
-                      {t.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {mobilePanel === 'guide' && (
-                <CoachingPanel
-                  variant={activeVariant}
-                  evaluation={displayedEvaluation}
-                  metaStats={metaStats}
-                  initialTab="guide"
-                  hideTabs
-                />
-              )}
-              {mobilePanel === 'traits' && (
+              {/* Desktop 3-Column Team Planner Workspace */}
+              <div className="hidden lg:grid gap-3 lg:grid-cols-[260px_minmax(0,1fr)_330px]">
                 <TraitPanel
                   evaluation={displayedEvaluation}
                   unitCount={displayedPlacedUnits.length}
                   targetLevel={activeVariant.level}
                 />
-              )}
-              {mobilePanel === 'dock' && (
-                <BoardActionDock
-                  variant={activeVariant}
-                  onQuickSwapAlt={handleQuickSwapAlt}
-                />
-              )}
-              {mobilePanel === 'items' && (
-                <CoachingPanel
-                  variant={activeVariant}
-                  evaluation={displayedEvaluation}
-                  metaStats={metaStats}
-                  initialTab="items"
-                  hideTabs
-                />
-              )}
-            </div>
+
+                <div className="flex min-w-0 flex-col gap-3">
+                  {rosterEl}
+                </div>
+
+                <div className="flex min-w-0 flex-col gap-3">
+                  {hasDockContent ? (
+                    <BoardActionDock
+                      variant={activeVariant}
+                      onQuickSwapAlt={handleQuickSwapAlt}
+                    />
+                  ) : (
+                    <div className="gold-panel rounded-xl px-4 py-5 text-center text-xs text-slate-400">
+                      当前阶段暂无额外留牌与备选建议
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Mobile: roster first, details below */}
+              <div key={activeStage.key} className={`flex flex-col gap-3 lg:hidden ${slideDir ? `stage-slide-${slideDir}` : ''}`}>
+                {rosterEl}
+
+                {showCoreEquipBar && (
+                  <CoreEquipBar
+                    stageKey={activeStage.key}
+                    coreSummary={activeVariant.coreSummary}
+                    coreCarryIds={coreCarryIds}
+                    coreTankIds={coreTankIds}
+                    metaStats={metaStats}
+                    onChangeCoreCarryIds={setCoreCarryIds}
+                    onChangeCoreTankIds={setCoreTankIds}
+                  />
+                )}
+
+                <div
+                  data-no-swipe
+                  className="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-800 bg-[#0B111E] p-1.5"
+                >
+                  {[
+                    { key: 'dock', label: '留牌备选' },
+                    {
+                      key: 'traits',
+                      label: `羁绊 ${displayedEvaluation.activeNonUniqueCount}/9`,
+                    },
+                  ].map((t) => {
+                    const active = mobilePanel === t.key;
+                    return (
+                      <button
+                        key={t.key}
+                        type="button"
+                        onClick={() => setMobilePanel(t.key as typeof mobilePanel)}
+                        className={`rounded-lg py-3 text-lg font-bold transition ${
+                          active
+                            ? 'bg-[#C8AA6E] text-slate-950'
+                            : 'text-slate-400 hover:text-slate-100'
+                        }`}
+                      >
+                        {t.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {mobilePanel === 'dock' &&
+                  (hasDockContent ? (
+                    <BoardActionDock
+                      variant={activeVariant}
+                      onQuickSwapAlt={handleQuickSwapAlt}
+                    />
+                  ) : (
+                    <div className="gold-panel rounded-xl px-4 py-5 text-center text-base text-slate-400">
+                      当前阶段暂无额外留牌与备选建议
+                    </div>
+                  ))}
+                {mobilePanel === 'traits' && (
+                  <TraitPanel
+                    evaluation={displayedEvaluation}
+                    unitCount={displayedPlacedUnits.length}
+                    targetLevel={activeVariant.level}
+                  />
+                )}
+              </div>
+
+              {/* Low-priority collapsed reference drawer */}
+              <div className="mt-1 flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowReferenceDrawer((v) => !v)}
+                  aria-expanded={showReferenceDrawer}
+                  className="flex w-full items-center justify-between gap-2 rounded-xl border border-slate-800/80 bg-[#0B111E]/70 px-4 py-3 text-base font-medium text-slate-400 transition hover:border-slate-700 hover:text-slate-200 lg:py-2 lg:text-xs"
+                >
+                  <span>参考附录（运营节奏 / 装备 / 海克斯）</span>
+                  <span className="flex shrink-0 items-center gap-1">
+                    {showReferenceDrawer ? '收起' : '展开'}
+                    {showReferenceDrawer ? (
+                      <ChevronUp className="h-5 w-5 lg:h-3.5 lg:w-3.5" />
+                    ) : (
+                      <ChevronDown className="h-5 w-5 lg:h-3.5 lg:w-3.5" />
+                    )}
+                  </span>
+                </button>
+                {showReferenceDrawer && (
+                  <CoachingPanel
+                    variant={activeVariant}
+                    metaStats={metaStats}
+                  />
+                )}
+              </div>
             </div>
           </>
         )}
@@ -514,19 +535,14 @@ export function App() {
               type="button"
               aria-label="关闭"
               onClick={() => setShowBoard(false)}
-              className="sticky top-2 z-10 float-right mr-2 mt-2 flex h-8 w-8 items-center justify-center rounded-full border border-slate-600 bg-slate-900 text-slate-200 hover:border-[#C8AA6E]"
+              className="sticky top-2 z-10 float-right mr-2 mt-2 flex h-10 w-10 items-center justify-center rounded-full border border-slate-600 bg-slate-900 text-lg text-slate-200 hover:border-[#C8AA6E] lg:h-8 lg:w-8 lg:text-sm"
             >
               ✕
             </button>
             {boardEl}
           </div>
         </div>
-      )}    </div>
+      )}
+    </div>
   );
 }
-
-
-
-
-
-

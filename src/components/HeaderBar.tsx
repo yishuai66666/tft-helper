@@ -61,72 +61,72 @@ export function HeaderBar({
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#C8AA6E]/25 bg-[#090D16]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1600px] flex-col gap-2 px-3 py-2 sm:px-4 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-3 md:py-2.5">
+      <header className="lg:sticky top-0 z-40 border-b border-[#C8AA6E]/25 bg-[#090D16]/92 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1600px] flex-col gap-2.5 px-3 py-2.5 sm:px-4 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-3">
           {/* Row 1 on mobile: Brand + View Switcher */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <div className="relative flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg p-[1.5px] prismatic-border shadow-lg">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg p-[1.5px] prismatic-border shadow-lg">
                 <div className="flex h-full w-full items-center justify-center rounded-[6.5px] bg-[#0B1120]">
-                  <Music2 className="h-4 w-4 sm:h-5 sm:w-5 text-[#F0E6D2]" />
+                  <Music2 className="h-5 w-5 text-[#F0E6D2]" />
                 </div>
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <h1 className="truncate text-sm font-bold tracking-wide prismatic-text sm:text-lg">
+                  <h1 className="truncate text-xl font-bold tracking-wide prismatic-text lg:text-lg">
                     云顶 S19 助手
                   </h1>
-                  <span className="hidden sm:inline rounded border border-[#C8AA6E]/40 bg-[#C8AA6E]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#F0E6D2]">
+                  <span className="hidden sm:inline rounded border border-[#C8AA6E]/40 bg-[#C8AA6E]/10 px-1.5 py-0.5 text-xs font-semibold text-[#F0E6D2] lg:text-[10px]">
                     {S19_DATA.season} · v{S19_DATA.version}
                   </span>
                 </div>
-                <p className="hidden md:block text-[11px] text-slate-400">
+                <p className="hidden md:block text-xs text-slate-400 lg:text-[11px]">
                   合奏 107 · 双C双坦核心定阵 · 版本强度校准（计算 {computeMs}ms）
                 </p>
               </div>
             </div>
 
             {/* Primary View Switcher */}
-            <div className="flex shrink-0 items-center gap-1 rounded-lg border border-slate-700/80 bg-[#0D1526] p-0.5">
+            <div className="flex shrink-0 items-center gap-1 rounded-lg border border-slate-700/80 bg-[#0D1526] p-1 lg:p-0.5">
               <button
                 type="button"
                 onClick={() => onChangeActiveView('planner')}
-                className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-bold transition ${
+                className={`flex items-center gap-1.5 rounded-md px-3 py-2 text-base font-bold transition lg:gap-1 lg:px-2.5 lg:py-1 lg:text-[11px] ${
                   activeView === 'planner'
                     ? 'bg-[#C8AA6E] text-slate-950'
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
-                <Sparkles className="h-3 w-3" />
+                <Sparkles className="h-4 w-4 lg:h-3 lg:w-3" />
                 合奏规划
               </button>
               <button
                 type="button"
                 onClick={() => onChangeActiveView('rankings')}
-                className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-bold transition ${
+                className={`flex items-center gap-1.5 rounded-md px-3 py-2 text-base font-bold transition lg:gap-1 lg:px-2.5 lg:py-1 lg:text-[11px] ${
                   activeView === 'rankings'
                     ? 'bg-[#C8AA6E] text-slate-950'
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
-                <TrendingUp className="h-3 w-3" />
+                <TrendingUp className="h-4 w-4 lg:h-3 lg:w-3" />
                 版本强度榜
               </button>
             </div>
           </div>
 
-          {/* Inspiration Progress Tracker (compact on mobile, only in planner mode) */}
+          {/* Inspiration Progress Tracker */}
           {activeView === 'planner' && (
-            <div className="flex flex-1 min-w-0 md:min-w-[260px] md:max-w-[430px] flex-col gap-1 rounded-lg border border-cyan-500/25 bg-[#0E1729]/90 px-2.5 py-1 sm:px-3 sm:py-1.5">
-              <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs">
-                <span className="flex items-center gap-1 font-semibold text-cyan-300">
-                  <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            <div className="flex flex-1 min-w-0 md:min-w-[260px] md:max-w-[430px] flex-col gap-1.5 rounded-lg border border-cyan-500/25 bg-[#0E1729]/90 px-3 py-2 lg:gap-1 lg:py-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-base lg:text-xs">
+                <span className="flex items-center gap-1.5 font-semibold text-cyan-300 lg:gap-1">
+                  <Sparkles className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
                   灵光
                   <span className="rounded bg-cyan-500/15 px-1.5 py-0 font-mono text-cyan-200">
                     {inspirationCount}/20
                   </span>
                 </span>
-                <span className="truncate text-[10px] sm:text-[11px] text-slate-400">
+                <span className="truncate text-sm text-slate-300 lg:text-[11px] lg:text-slate-400">
                   {sonaReady ? (
                     <span className="font-semibold text-emerald-400">
                       已满20 · 高费实战
@@ -138,8 +138,8 @@ export function HeaderBar({
                   )}
                 </span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="relative h-1.5 sm:h-2 flex-1 overflow-hidden rounded-full bg-slate-800">
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="relative h-2.5 min-w-[100px] flex-1 overflow-hidden rounded-full bg-slate-800 lg:h-2">
                   <div
                     className="h-full rounded-full transition-all duration-300"
                     style={{
@@ -152,13 +152,13 @@ export function HeaderBar({
                   <span className="absolute top-0 bottom-0 left-[35%] w-[1px] bg-white/30" />
                   <span className="absolute top-0 bottom-0 left-[70%] w-[1px] bg-white/30" />
                 </div>
-                <div className="flex shrink-0 items-center gap-1">
+                <div className="flex shrink-0 items-center gap-1.5 lg:gap-1">
                   {[1, 3, 5].map((n) => (
                     <button
                       key={n}
                       type="button"
                       onClick={() => onChangeInspiration(Math.min(40, inspirationCount + n))}
-                      className="rounded border border-cyan-500/35 bg-cyan-500/10 px-1.5 py-0.5 text-[10px] font-bold text-cyan-200 hover:bg-cyan-500/25 transition"
+                      className="rounded border border-cyan-500/35 bg-cyan-500/10 px-2.5 py-1.5 text-base font-bold text-cyan-200 hover:bg-cyan-500/25 transition lg:px-1.5 lg:py-0.5 lg:text-[10px]"
                       title={`增加 ${n} 次灵光一闪`}
                     >
                       +{n}
@@ -167,7 +167,7 @@ export function HeaderBar({
                   <button
                     type="button"
                     onClick={() => onChangeInspiration(sonaReady ? 0 : 20)}
-                    className={`rounded border px-1.5 py-0.5 text-[10px] font-bold transition ${
+                    className={`rounded border px-2.5 py-1.5 text-base font-bold transition lg:px-1.5 lg:py-0.5 lg:text-[10px] ${
                       sonaReady
                         ? 'border-emerald-400/70 bg-emerald-500/25 text-emerald-200'
                         : 'border-amber-400/50 bg-amber-500/15 text-amber-200 hover:bg-amber-500/30'
@@ -178,10 +178,10 @@ export function HeaderBar({
                   <button
                     type="button"
                     onClick={() => onChangeInspiration(0)}
-                    className="rounded border border-slate-700 bg-slate-800/80 p-1 text-slate-400 hover:text-white transition"
+                    className="rounded border border-slate-700 bg-slate-800/80 p-2 text-slate-300 hover:text-white transition lg:p-1 lg:text-slate-400"
                     title="重置灵光进度"
                   >
-                    <RotateCcw className="h-3 w-3" />
+                    <RotateCcw className="h-4 w-4 lg:h-3 lg:w-3" />
                   </button>
                 </div>
               </div>
@@ -189,34 +189,34 @@ export function HeaderBar({
           )}
 
           {/* Right controls */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <div className="flex flex-wrap items-center gap-2 lg:gap-1.5">
             <button
               type="button"
               onClick={onToggleUseMetaStrength}
-              className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2 text-base font-medium transition lg:gap-1 lg:px-2 lg:py-1 lg:text-[11px] ${
                 useMetaStrength
                   ? 'border-cyan-500/50 bg-cyan-500/10 text-cyan-200'
                   : 'border-slate-700 bg-[#131C2E] text-slate-400 hover:text-slate-200'
               }`}
               title="开启时会将 MetaTFT 当前版本单卡/羁绊强度作为校准加权融入配阵"
             >
-              <TrendingUp className="h-3.5 w-3.5" />
+              <TrendingUp className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
               {useMetaStrength ? '强度校准' : '无校准'}
             </button>
 
             <button
               type="button"
               onClick={() => setShowEmblemModal(true)}
-              className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2 text-base font-medium transition lg:gap-1 lg:px-2 lg:py-1 lg:text-[11px] ${
                 totalEmblems > 0
                   ? 'border-[#C8AA6E] bg-[#C8AA6E]/15 text-[#F0E6D2]'
                   : 'border-slate-700 bg-[#131C2E] text-slate-300 hover:border-[#C8AA6E]/60'
               }`}
             >
-              <Plus className="h-3.5 w-3.5 text-[#C8AA6E]" />
+              <Plus className="h-4 w-4 text-[#C8AA6E] lg:h-3.5 lg:w-3.5" />
               纹章
               {totalEmblems > 0 && (
-                <span className="rounded-full bg-[#C8AA6E] px-1.5 py-0 text-[9.5px] font-bold text-slate-950">
+                <span className="rounded-full bg-[#C8AA6E] px-2 py-0 text-sm font-bold text-slate-950 lg:px-1.5 lg:text-[9.5px]">
                   {totalEmblems}
                 </span>
               )}
@@ -225,7 +225,7 @@ export function HeaderBar({
             <button
               type="button"
               onClick={onToggleExcludeHardUnlocks}
-              className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2 text-base font-medium transition lg:gap-1 lg:px-2 lg:py-1 lg:text-[11px] ${
                 excludeHardUnlocks
                   ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-300'
                   : 'border-amber-500/50 bg-amber-500/10 text-amber-300'
@@ -233,15 +233,12 @@ export function HeaderBar({
               title="开启时自动避开难解锁弈子"
             >
               {excludeHardUnlocks ? (
-                <ShieldCheck className="h-3.5 w-3.5" />
+                <ShieldCheck className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
               ) : (
-                <ShieldOff className="h-3.5 w-3.5" />
+                <ShieldOff className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
               )}
-              <span className="hidden sm:inline">
+              <span>
                 {excludeHardUnlocks ? '已排除难解锁' : '含高难解锁'}
-              </span>
-              <span className="sm:hidden">
-                {excludeHardUnlocks ? '排难' : '全卡'}
               </span>
             </button>
           </div>
@@ -251,74 +248,74 @@ export function HeaderBar({
       {/* Emblem Modal */}
       {showEmblemModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm sm:p-4"
           onClick={() => setShowEmblemModal(false)}
         >
           <div
-            className="gold-panel w-full max-w-2xl rounded-xl p-5"
+            className="gold-panel w-full max-w-2xl rounded-xl p-4 sm:p-5"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-3 flex items-start justify-between gap-2">
               <div>
-                <h2 className="text-base font-bold text-[#F0E6D2]">
+                <h2 className="text-xl font-bold text-[#F0E6D2] lg:text-base">
                   配置当局已有非单人羁绊纹章
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="mt-1 text-base text-slate-400 lg:mt-0 lg:text-xs">
                   纹章会实时计入所有阶段的羁绊激活数与 9 级解锁史密奇的 9 羁绊判定（合奏无纹章）
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowEmblemModal(false)}
-                className="rounded-lg border border-slate-700 p-1.5 text-slate-400 hover:text-white"
+                className="rounded-lg border border-slate-700 p-2 text-slate-400 hover:text-white lg:p-1.5"
               >
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5 lg:h-4 lg:w-4" />
               </button>
             </div>
 
-            <div className="grid max-h-[58vh] grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3">
+            <div className="grid max-h-[58vh] grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
               {adjustableTraits.map((trait) => {
                 const qty = emblems[trait.name] || 0;
                 return (
                   <div
                     key={trait.id}
-                    className={`flex items-center justify-between rounded-lg border px-2.5 py-2 transition ${
+                    className={`flex items-center justify-between rounded-lg border px-3 py-2.5 transition lg:px-2.5 lg:py-2 ${
                       qty > 0
                         ? 'border-[#C8AA6E]/70 bg-[#C8AA6E]/10'
                         : 'border-slate-800 bg-slate-900/60'
                     }`}
                   >
-                    <div className="flex min-w-0 items-center gap-2">
+                    <div className="flex min-w-0 items-center gap-2.5 lg:gap-2">
                       <img
                         src={trait.iconUrl}
                         alt={trait.name}
-                        className="h-5 w-5 shrink-0 opacity-90"
+                        className="h-7 w-7 shrink-0 opacity-90 lg:h-5 lg:w-5"
                       />
                       <div className="min-w-0">
-                        <div className="truncate text-xs font-medium text-slate-100">
+                        <div className="truncate text-base font-medium text-slate-100 lg:text-xs">
                           {trait.name}
                         </div>
-                        <div className="text-[10px] text-slate-400">
+                        <div className="text-sm text-slate-400 lg:text-[10px]">
                           {trait.breakpoints.join('/')}
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-2 lg:gap-1">
                       <button
                         type="button"
                         onClick={() => updateEmblem(trait.name, -1)}
                         disabled={qty === 0}
-                        className="h-5 w-5 rounded border border-slate-700 text-xs text-slate-300 disabled:opacity-30 hover:bg-slate-800"
+                        className="h-9 w-9 rounded border border-slate-700 text-lg text-slate-300 disabled:opacity-30 hover:bg-slate-800 lg:h-5 lg:w-5 lg:text-xs"
                       >
                         -
                       </button>
-                      <span className="w-4 text-center text-xs font-bold text-[#F0E6D2]">
+                      <span className="w-6 text-center text-lg font-bold text-[#F0E6D2] lg:w-4 lg:text-xs">
                         {qty}
                       </span>
                       <button
                         type="button"
                         onClick={() => updateEmblem(trait.name, 1)}
-                        className="h-5 w-5 rounded border border-[#C8AA6E]/50 bg-[#C8AA6E]/15 text-xs text-[#F0E6D2] hover:bg-[#C8AA6E]/30"
+                        className="h-9 w-9 rounded border border-[#C8AA6E]/50 bg-[#C8AA6E]/15 text-lg text-[#F0E6D2] hover:bg-[#C8AA6E]/30 lg:h-5 lg:w-5 lg:text-xs"
                       >
                         +
                       </button>
@@ -328,18 +325,18 @@ export function HeaderBar({
               })}
             </div>
 
-            <div className="mt-4 flex items-center justify-between">
+            <div className="mt-4 flex items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => onChangeEmblems({})}
-                className="text-xs text-slate-400 hover:text-rose-400 transition"
+                className="text-base text-slate-400 hover:text-rose-400 transition lg:text-xs"
               >
                 清空所有纹章
               </button>
               <button
                 type="button"
                 onClick={() => setShowEmblemModal(false)}
-                className="rounded-lg bg-[#C8AA6E] px-4 py-1.5 text-xs font-bold text-slate-950 hover:bg-[#F0E6D2] transition"
+                className="rounded-lg bg-[#C8AA6E] px-5 py-2.5 text-base font-bold text-slate-950 hover:bg-[#F0E6D2] transition lg:px-4 lg:py-1.5 lg:text-xs"
               >
                 完成并重算路线
               </button>

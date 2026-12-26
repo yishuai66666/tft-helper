@@ -1,0 +1,6849 @@
+{
+  "updatedAt": "2026-12-26T10:03:59.604Z",
+  "season": "2026.S19",
+  "patch": "16.24",
+  "source": "MetaTFT (钻石+大师+宗师+王者)",
+  "totalSampleGames": 41560467,
+  "lookups": {
+    "traitApiToMeta": {
+      "DA_Akali_TrueDamage19_UniqueTrait": {
+        "name": "说唱女王",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Alistar19_UniqueTrait": {
+        "name": "乡村音乐",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Amumu19_UniqueTrait": {
+        "name": "EMO",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_BaronNashor19_UniqueTrait": {
+        "name": "一只怪乐团",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_DrMundo19_UniqueTrait": {
+        "name": "唱片大亨",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Garen19_UniqueTrait": {
+        "name": "合成器浪潮",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Gwen19_UniqueTrait": {
+        "name": "灵罗吉他",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Janna19_UniqueTrait": {
+        "name": "乐风仙子",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Malzahar19_UniqueTrait": {
+        "name": "作曲家",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_MissFortune19_UniqueTrait": {
+        "name": "8比特音乐",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Nidalee19_UniqueTrait": {
+        "name": "马里亚奇",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Nunu19_UniqueTrait": {
+        "name": "迪斯科",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Rakan19_UniqueTrait": {
+        "name": "幻翎BOYS",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Rell19_UniqueTrait": {
+        "name": "节奏大师",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Seraphine19_IndieTrait": {
+        "name": "独立音乐人",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Seraphine19_RisingStarTrait": {
+        "name": "明日新星",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Seraphine19_SuperstarTrait": {
+        "name": "超级巨星",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Sona19_UniqueTrait": {
+        "name": "音乐总监",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Teemo19_UniqueTrait": {
+        "name": "气氛大王",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_TwistedFate19_UniqueTrait": {
+        "name": "探戈",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Zeri19_UniqueTrait": {
+        "name": "哥特",
+        "breakpoints": [
+          1
+        ]
+      },
+      "DA_Arcanist19": {
+        "name": "法师",
+        "breakpoints": [
+          2,
+          4,
+          6
+        ]
+      },
+      "DA_Bodyguard19": {
+        "name": "护卫",
+        "breakpoints": [
+          2,
+          4,
+          6
+        ]
+      },
+      "DA_Choreographer19": {
+        "name": "编舞师",
+        "breakpoints": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "DA_Collab19": {
+        "name": "合奏",
+        "breakpoints": [
+          3,
+          5
+        ]
+      },
+      "DA_DemonVision19": {
+        "name": "摇滚恶魔",
+        "breakpoints": [
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "DA_EDM19": {
+        "name": "电子舞曲",
+        "breakpoints": [
+          2
+        ]
+      },
+      "DA_Encore19": {
+        "name": "安可",
+        "breakpoints": [
+          2,
+          4
+        ]
+      },
+      "DA_Frontman19": {
+        "name": "主唱",
+        "breakpoints": [
+          2,
+          4,
+          6
+        ]
+      },
+      "DA_GlitterBomb19": {
+        "name": "高能流行",
+        "breakpoints": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "DA_Heartsteel19": {
+        "name": "心之钢",
+        "breakpoints": [
+          1,
+          3,
+          5,
+          7,
+          7
+        ]
+      },
+      "DA_Heavenscale19": {
+        "name": "国风",
+        "breakpoints": [
+          2,
+          3,
+          4
+        ]
+      },
+      "DA_Hitmaker19": {
+        "name": "音乐制作人",
+        "breakpoints": [
+          2,
+          4
+        ]
+      },
+      "DA_Illbeats19": {
+        "name": "大触打击乐",
+        "breakpoints": [
+          2,
+          3,
+          4
+        ]
+      },
+      "DA_IonicSpark19": {
+        "name": "离子火花",
+        "breakpoints": [
+          3,
+          5,
+          7,
+          10
+        ]
+      },
+      "DA_Jazz19": {
+        "name": "爵士乐",
+        "breakpoints": [
+          2,
+          3,
+          4
+        ]
+      },
+      "DA_Juggernaut19": {
+        "name": "主宰",
+        "breakpoints": [
+          2,
+          4,
+          6
+        ]
+      },
+      "DA_KDA19": {
+        "name": "K/DA",
+        "breakpoints": [
+          3,
+          5,
+          7,
+          10,
+          13,
+          15,
+          21
+        ]
+      },
+      "DA_Manager19": {
+        "name": "经纪人",
+        "breakpoints": [
+          2,
+          3,
+          4
+        ]
+      },
+      "DA_Mosher19": {
+        "name": "舞者",
+        "breakpoints": [
+          2,
+          4,
+          6
+        ]
+      },
+      "DA_MysticInstrument19": {
+        "name": "神秘乐器",
+        "breakpoints": []
+      },
+      "DA_OceanSong19": {
+        "name": "海之歌",
+        "breakpoints": []
+      },
+      "DA_Pentakill19": {
+        "name": "五杀乐队",
+        "breakpoints": [
+          3,
+          5,
+          7,
+          7
+        ]
+      },
+      "DA_Prodigy19": {
+        "name": "天才",
+        "breakpoints": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "DA_Renegade19": {
+        "name": "非主流",
+        "breakpoints": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "DA_RnB19": {
+        "name": "R&B",
+        "breakpoints": [
+          1,
+          2
+        ]
+      },
+      "DA_Swiftstriker19": {
+        "name": "迅击鼓手",
+        "breakpoints": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "DA_Trickshot19": {
+        "name": "花式射手",
+        "breakpoints": [
+          2,
+          3,
+          4
+        ]
+      },
+      "DA_TrueDamage19": {
+        "name": "真实伤害",
+        "breakpoints": [
+          3,
+          3,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "DA_Virtuosos19": {
+        "name": "古典乐",
+        "breakpoints": [
+          2,
+          4,
+          6
+        ]
+      }
+    },
+    "itemApiToName": {
+      "DA_ChaliceOfPower": "能量圣杯",
+      "DA_RanduinsOmen": "兰顿之兆",
+      "DA_ZekesHerald": "基克的先驱",
+      "DA_ZZRotPortal": "兹若特传送门",
+      "DA_AdaptiveHelm": "适应性头盔",
+      "DA_AdaptiveHelm_Radiant": "光明版适应性头盔",
+      "DA_ArchangelsStaff": "大天使之杖",
+      "DA_ArchangelsStaffRadiant": "光明版大天使之杖",
+      "DA_Artifact_AegisOfDawn": "黎明圣盾",
+      "DA_Artifact_AegisOfDusk": "黄昏圣盾",
+      "DA_Artifact_BlightingJewel": "枯萎珠宝",
+      "DA_Artifact_CappaJuice": "帽子饮品",
+      "DA_Artifact_Dawncore": "黎明核心",
+      "DA_Artifact_DeathsDefiance": "死亡蔑视",
+      "DA_Artifact_EternalPact": "永恒契约",
+      "DA_Artifact_Fishbones": "鱼骨头",
+      "DA_Artifact_ForbiddenIdol": "禁忌雕像",
+      "DA_Artifact_GamblersBlade": "投机者之刃",
+      "DA_Artifact_GoldCollector": "金币收集者",
+      "DA_Artifact_HellfireHatchet": "恶火小斧",
+      "DA_Artifact_HorizonFocus": "视界专注",
+      "DA_Artifact_Hullcrusher": "碎舰者",
+      "DA_Artifact_InfinityForce": "三相之力",
+      "DA_Artifact_LichBane": "巫妖之祸",
+      "DA_Artifact_LightshieldCrest": "光盾徽章",
+      "DA_Artifact_LudensTempest": "卢登的激荡",
+      "DA_Artifact_Manazane": "魔蕴",
+      "DA_Artifact_Mittens": "连指手套",
+      "DA_Artifact_MogulsMail": "大亨之铠",
+      "DA_Artifact_NavoriFlickerblade": "纳沃利烁刃",
+      "DA_Artifact_RapidFireCannon": "疾射火炮",
+      "DA_Artifact_SeekersArmguard": "探索者的护臂",
+      "DA_Artifact_SilvermereDawn": "密银黎明",
+      "DA_Artifact_SnipersFocus": "狙击手的专注",
+      "DA_Artifact_StatikkShiv": "斯塔缇克电刃",
+      "DA_Item_Artifact_TalismanOfAscension": "飞升护符",
+      "DA_Artifact_TheIndomitable": "顽强不屈",
+      "DA_Artifact_TitanicHydra": "巨型九头蛇",
+      "DA_Artifact_VoidGauntlet": "虚空护手",
+      "DA_Artifact_WitsEnd": "智慧末刃",
+      "DA_Artifact_ZhonyasParadox": "中娅悖论",
+      "DA_Bloodthirster": "饮血剑",
+      "DA_BloodthirsterRadiant": "光明版饮血剑",
+      "DA_BlueBuff": "蓝霸符",
+      "DA_BlueBuffRadiant": "光明版蓝霸符",
+      "DA_BrambleVest": "棘刺背心",
+      "DA_BrambleVestRadiant": "光明版棘刺背心",
+      "DA_Component_BFSword": "暴风大剑",
+      "DA_Component_ChainVest": "锁子甲",
+      "DA_Component_FryingPan": "金锅锅",
+      "DA_Component_GiantsBelt": "巨人腰带",
+      "DA_Component_NeedlesslyLargeRod": "无用大棒",
+      "DA_Component_NegatronCloak": "负极斗篷",
+      "DA_Component_RecurveBow": "反曲之弓",
+      "DA_Component_SparringGloves": "拳套",
+      "DA_Component_Spatula": "金铲铲",
+      "DA_Component_TearOfTheGoddess": "女神之泪",
+      "DA_Crownguard": "冕卫",
+      "DA_CrownguardRadiant": "光明版冕卫",
+      "DA_Deathblade": "死亡之刃",
+      "DA_DeathbladeRadiant": "光明版死亡之刃",
+      "DA_DragonsClaw": "巨龙之爪",
+      "DA_DragonsClawRadiant": "光明版巨龙之爪",
+      "DA_EdgeOfNight": "夜之锋刃",
+      "DA_EdgeOfNightRadiant": "光明版夜之锋刃",
+      "DA_Evenshroud": "薄暮法袍",
+      "DA_EvenshroudRadiant": "光明版薄暮法袍",
+      "DA_GargoyleStoneplate": "石像鬼石板甲",
+      "DA_GargoyleStoneplate_Radiant": "光明版石像鬼石板甲",
+      "DA_GiantSlayer": "巨人杀手",
+      "DA_GiantSlayer_Radiant": "光明版巨人杀手",
+      "DA_GuinsoosRageblade": "鬼索的狂暴之刃",
+      "DA_GuinsoosRagebladeRadiant": "光明版鬼索的狂暴之刃",
+      "DA_HandOfJustice": "正义之手",
+      "DA_HandOfJusticeRadiant": "光明版正义之手",
+      "DA_HextechGunblade": "海克斯科技枪刃",
+      "DA_HextechGunbladeRadiant": "光明版海克斯科技枪刃",
+      "DA_InfinityEdge": "无尽之刃",
+      "DA_InfinityEdgeRadiant": "光明版无尽之刃",
+      "DA_IonicSpark": "离子火花",
+      "DA_IonicSparkRadiant": "光明版离子火花",
+      "DA_JeweledGauntlet": "珠光护手",
+      "DA_JeweledGauntletRadiant": "光明版珠光护手",
+      "DA_KrakensFury": "海妖之怒",
+      "DA_KrakensFury_Radiant": "光明版海妖之怒",
+      "DA_LastWhisper": "最后的轻语",
+      "DA_LastWhisperRadiant": "光明版最后的轻语",
+      "DA_LuckyItemChest": "幸运装备宝箱",
+      "DA_RadiantLuckyItemChest": "光明版幸运装备宝箱",
+      "DA_MasterworkUpgrade": "杰作升级",
+      "DA_Morellonomicon": "莫雷洛秘典",
+      "DA_MorellonomiconRadiant": "光明版莫雷洛秘典",
+      "DA_NashorsTooth": "纳什之牙",
+      "DA_NashorsToothRadiant": "光明版纳什之牙",
+      "DA_ProtectorsVow": "圣盾使的誓约",
+      "DA_ProtectorsVowRadiant": "光明版圣盾使的誓约",
+      "DA_Quicksilver": "水银",
+      "DA_QuicksilverRadiant": "光明版水银",
+      "DA_RabadonsDeathcap": "灭世者的死亡之帽",
+      "DA_RabadonsDeathcap_Radiant": "光明版灭世者的死亡之帽",
+      "DA_RedBuff": "红霸符",
+      "DA_RedBuffRadiant": "光明版红霸符",
+      "DA_ScissorSalvager": "打捞术",
+      "DA_SpearOfShojin": "朔极之矛",
+      "DA_SpearOfShojinRadiant": "光明版朔极之矛",
+      "DA_SpiritVisage": "振奋盔甲",
+      "DA_SpiritVisage_Radiant": "光明版振奋盔甲",
+      "DA_SteadfastHeart": "坚定之心",
+      "DA_SteadfastHeartRadiant": "光明版坚定之心",
+      "DA_SteraksGage": "斯特拉克的挑战护手",
+      "DA_SteraksGageRadiant": "光明版斯特拉克的挑战护手",
+      "DA_StrikersFlail": "强袭者的链枷",
+      "DA_StrikersFlailRadiant": "光明版强袭者的链枷",
+      "DA_SunfireCape_Radiant": "光明版日炎斗篷",
+      "DA_SunfireCape": "日炎斗篷",
+      "DA_TacticiansCape": "金锅铲冠冕",
+      "DA_TacticiansCrown": "金铲铲冠冕",
+      "DA_TacticiansShield": "金锅锅冠冕",
+      "DA_ThiefsGloves": "窃贼手套",
+      "DA_ThiefsGlovesRadiant": "光明版窃贼手套",
+      "DA_TitansResolve": "泰坦的坚决",
+      "DA_TitansResolve_Radiant": "光明版泰坦的坚决",
+      "DA_VoidStaff": "虚空之杖",
+      "DA_VoidStaffRadiant": "光明版虚空之杖",
+      "DA_WarmogsArmor": "狂徒铠甲",
+      "DA_WarmogsArmorRadiant": "光明版狂徒铠甲",
+      "DA_Bard19_UniqueItem": "巴德的旅者号角",
+      "TFT19_MundoUnique_Contract": "蒙多医生的唱片合约",
+      "DA_Arcanist19_Emblem": "法师纹章",
+      "DA_Bodyguard19_Emblem": "护卫纹章",
+      "DA_Choreographer19_Emblem": "编舞师纹章",
+      "DA_DemonVision19_Emblem": "摇滚恶魔纹章",
+      "DA_Frontman19_Emblem": "主唱纹章",
+      "DA_GlitterBomb19_Emblem": "高能流行纹章",
+      "DA_Heartsteel19_Emblem": "心之钢纹章",
+      "DA_Heartsteel19_PrismaticQuestItem": "【心之钢】棱彩任务",
+      "TFT19_Heartsteel19_Selector1": "本命选择器#1",
+      "TFT19_Heartsteel19_Selector2": "本命选择器#2",
+      "DA_Heavenscale19_DangerousItem": "异兽绘卷",
+      "DA_Heavenscale19_HeavenlyPrayer": "天祈绘卷",
+      "DA_Hitmaker19_Emblem": "音乐制作人纹章",
+      "DA_IllBeats19_Emblem": "大触打击乐纹章",
+      "DA_IonicSpark19_Emblem": "离子火花纹章",
+      "DA_IonicSpark19_PrismaticQuestItem": "【离子火花】棱彩任务",
+      "DA_Jazz19_Emblem": "爵士乐纹章",
+      "DA_Juggernaut19_Emblem": "主宰纹章",
+      "DA_KDA19_Emblem": "K/DA纹章",
+      "DA_KDA19_PrismaticQuestItem": "【KDA】棱彩任务",
+      "DA_Manager19_Emblem": "经纪人纹章",
+      "DA_Mosher19_Emblem": "舞者纹章",
+      "DA_Oceansong19_Emblem": "海之歌纹章",
+      "DA_Pentakill19_Emblem": "五杀乐队纹章",
+      "DA_Pentakill19_PrismaticQuestItem": "【五杀乐队】棱彩任务",
+      "TFT_Emblem_CHANGEME": "天才纹章",
+      "DA_Renegade19_Emblem": "非主流纹章",
+      "DA_Swiftstriker19_Emblem": "迅击鼓手纹章",
+      "DA_TrueDamage19_Emblem": "真实伤害纹章",
+      "DA_TrueDamage19_PrismaticQuestItem": "【真实伤害】棱彩任务",
+      "DA_Virtuosos19_Emblem": "古典乐纹章"
+    }
+  },
+  "traitStats": [
+    {
+      "traitApi": "DA_Rakan19_UniqueTrait_1",
+      "traitName": "幻翎BOYS",
+      "breakpoint": 1,
+      "avgPlace": 2.19,
+      "smoothedAvg": 2.209,
+      "top4Rate": 0.9284,
+      "winRate": 0.4073,
+      "games": 34140,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_Sona19_UniqueTrait_1",
+      "traitName": "音乐总监",
+      "breakpoint": 1,
+      "avgPlace": 2.68,
+      "smoothedAvg": 2.714,
+      "top4Rate": 0.7939,
+      "winRate": 0.4625,
+      "games": 17723,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_Renegade19_4",
+      "traitName": "非主流",
+      "breakpoint": 5,
+      "avgPlace": 2.84,
+      "smoothedAvg": 2.884,
+      "top4Rate": 0.8139,
+      "winRate": 0.2931,
+      "games": 11697,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_BaronNashor19_UniqueTrait_1",
+      "traitName": "一只怪乐团",
+      "breakpoint": 1,
+      "avgPlace": 2.93,
+      "smoothedAvg": 3.031,
+      "top4Rate": 0.7877,
+      "winRate": 0.308,
+      "games": 4480,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_Choreographer19_4",
+      "traitName": "编舞师",
+      "breakpoint": 5,
+      "avgPlace": 3.09,
+      "smoothedAvg": 3.218,
+      "top4Rate": 0.7494,
+      "winRate": 0.3005,
+      "games": 3045,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_Jazz19_3",
+      "traitName": "爵士乐",
+      "breakpoint": 4,
+      "avgPlace": 3.27,
+      "smoothedAvg": 3.325,
+      "top4Rate": 0.7451,
+      "winRate": 0.2185,
+      "games": 5881,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_Jazz19_2",
+      "traitName": "爵士乐",
+      "breakpoint": 3,
+      "avgPlace": 3.33,
+      "smoothedAvg": 3.335,
+      "top4Rate": 0.7384,
+      "winRate": 0.2037,
+      "games": 90842,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_Trickshot19_3",
+      "traitName": "花式射手",
+      "breakpoint": 4,
+      "avgPlace": 3.37,
+      "smoothedAvg": 3.382,
+      "top4Rate": 0.7169,
+      "winRate": 0.23,
+      "games": 44364,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_Akali_TrueDamage19_UniqueTrait_1",
+      "traitName": "说唱女王",
+      "breakpoint": 1,
+      "avgPlace": 3.39,
+      "smoothedAvg": 3.405,
+      "top4Rate": 0.7118,
+      "winRate": 0.2444,
+      "games": 19095,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_KDA19_3",
+      "traitName": "K/DA",
+      "breakpoint": 7,
+      "avgPlace": 3.43,
+      "smoothedAvg": 3.454,
+      "top4Rate": 0.7091,
+      "winRate": 0.2137,
+      "games": 15375,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_EDM19_1",
+      "traitName": "电子舞曲",
+      "breakpoint": 2,
+      "avgPlace": 3.45,
+      "smoothedAvg": 3.459,
+      "top4Rate": 0.6872,
+      "winRate": 0.275,
+      "games": 38206,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_Choreographer19_3",
+      "traitName": "编舞师",
+      "breakpoint": 4,
+      "avgPlace": 3.49,
+      "smoothedAvg": 3.519,
+      "top4Rate": 0.6808,
+      "winRate": 0.2428,
+      "games": 11618,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_KDA19_2",
+      "traitName": "K/DA",
+      "breakpoint": 5,
+      "avgPlace": 3.62,
+      "smoothedAvg": 3.622,
+      "top4Rate": 0.6597,
+      "winRate": 0.2305,
+      "games": 50868,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_Heavenscale19_3",
+      "traitName": "国风",
+      "breakpoint": 4,
+      "avgPlace": 3.62,
+      "smoothedAvg": 3.635,
+      "top4Rate": 0.6502,
+      "winRate": 0.2193,
+      "games": 15041,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_Bodyguard19_3",
+      "traitName": "护卫",
+      "breakpoint": 6,
+      "avgPlace": 3.66,
+      "smoothedAvg": 3.668,
+      "top4Rate": 0.6503,
+      "winRate": 0.2296,
+      "games": 39859,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_Renegade19_3",
+      "traitName": "非主流",
+      "breakpoint": 4,
+      "avgPlace": 3.66,
+      "smoothedAvg": 3.67,
+      "top4Rate": 0.6874,
+      "winRate": 0.1455,
+      "games": 17664,
+      "tier": "S",
+      "strengthScore": 80
+    },
+    {
+      "traitApi": "DA_Nidalee19_UniqueTrait_1",
+      "traitName": "马里亚奇",
+      "breakpoint": 1,
+      "avgPlace": 3.76,
+      "smoothedAvg": 3.766,
+      "top4Rate": 0.6321,
+      "winRate": 0.2108,
+      "games": 46585,
+      "tier": "S",
+      "strengthScore": 73.4
+    },
+    {
+      "traitApi": "DA_Rell19_UniqueTrait_1",
+      "traitName": "节奏大师",
+      "breakpoint": 1,
+      "avgPlace": 3.78,
+      "smoothedAvg": 3.786,
+      "top4Rate": 0.6305,
+      "winRate": 0.2076,
+      "games": 80104,
+      "tier": "S",
+      "strengthScore": 71.4
+    },
+    {
+      "traitApi": "DA_Swiftstriker19_4",
+      "traitName": "迅击鼓手",
+      "breakpoint": 5,
+      "avgPlace": 3.76,
+      "smoothedAvg": 3.798,
+      "top4Rate": 0.6638,
+      "winRate": 0.1258,
+      "games": 5509,
+      "tier": "S",
+      "strengthScore": 70.2
+    },
+    {
+      "traitApi": "DA_Illbeats19_3",
+      "traitName": "大触打击乐",
+      "breakpoint": 4,
+      "avgPlace": 3.79,
+      "smoothedAvg": 3.799,
+      "top4Rate": 0.6192,
+      "winRate": 0.2261,
+      "games": 21604,
+      "tier": "A",
+      "strengthScore": 70.1
+    },
+    {
+      "traitApi": "DA_Manager19_3",
+      "traitName": "经纪人",
+      "breakpoint": 4,
+      "avgPlace": 3.77,
+      "smoothedAvg": 3.832,
+      "top4Rate": 0.6187,
+      "winRate": 0.2578,
+      "games": 3289,
+      "tier": "A",
+      "strengthScore": 66.8
+    },
+    {
+      "traitApi": "DA_Zeri19_UniqueTrait_1",
+      "traitName": "哥特",
+      "breakpoint": 1,
+      "avgPlace": 3.85,
+      "smoothedAvg": 3.854,
+      "top4Rate": 0.6208,
+      "winRate": 0.2084,
+      "games": 29072,
+      "tier": "A",
+      "strengthScore": 64.6
+    },
+    {
+      "traitApi": "DA_TwistedFate19_UniqueTrait_1",
+      "traitName": "探戈",
+      "breakpoint": 1,
+      "avgPlace": 3.86,
+      "smoothedAvg": 3.861,
+      "top4Rate": 0.6238,
+      "winRate": 0.1827,
+      "games": 100004,
+      "tier": "A",
+      "strengthScore": 63.9
+    },
+    {
+      "traitApi": "DA_Juggernaut19_3",
+      "traitName": "主宰",
+      "breakpoint": 6,
+      "avgPlace": 3.86,
+      "smoothedAvg": 3.885,
+      "top4Rate": 0.6253,
+      "winRate": 0.1694,
+      "games": 8345,
+      "tier": "A",
+      "strengthScore": 61.5
+    },
+    {
+      "traitApi": "DA_Nunu19_UniqueTrait_1",
+      "traitName": "迪斯科",
+      "breakpoint": 1,
+      "avgPlace": 3.88,
+      "smoothedAvg": 3.888,
+      "top4Rate": 0.6064,
+      "winRate": 0.2039,
+      "games": 53276,
+      "tier": "A",
+      "strengthScore": 61.2
+    },
+    {
+      "traitApi": "DA_Seraphine19_SuperstarTrait_1",
+      "traitName": "超级巨星",
+      "breakpoint": 1,
+      "avgPlace": 3.97,
+      "smoothedAvg": 3.973,
+      "top4Rate": 0.5899,
+      "winRate": 0.203,
+      "games": 53598,
+      "tier": "A",
+      "strengthScore": 52.7
+    },
+    {
+      "traitApi": "DA_RnB19_2",
+      "traitName": "R&B",
+      "breakpoint": 2,
+      "avgPlace": 3.99,
+      "smoothedAvg": 3.995,
+      "top4Rate": 0.6021,
+      "winRate": 0.1604,
+      "games": 25416,
+      "tier": "A",
+      "strengthScore": 50.5
+    },
+    {
+      "traitApi": "DA_Mosher19_1",
+      "traitName": "舞者",
+      "breakpoint": 2,
+      "avgPlace": 4.02,
+      "smoothedAvg": 4.026,
+      "top4Rate": 0.5857,
+      "winRate": 0.1833,
+      "games": 93524,
+      "tier": "A",
+      "strengthScore": 47.4
+    },
+    {
+      "traitApi": "DA_IonicSpark19_2",
+      "traitName": "离子火花",
+      "breakpoint": 5,
+      "avgPlace": 4.02,
+      "smoothedAvg": 4.031,
+      "top4Rate": 0.589,
+      "winRate": 0.1578,
+      "games": 10233,
+      "tier": "A",
+      "strengthScore": 46.9
+    },
+    {
+      "traitApi": "DA_MissFortune19_UniqueTrait_1",
+      "traitName": "8比特音乐",
+      "breakpoint": 1,
+      "avgPlace": 4.03,
+      "smoothedAvg": 4.034,
+      "top4Rate": 0.5779,
+      "winRate": 0.1945,
+      "games": 51371,
+      "tier": "A",
+      "strengthScore": 46.6
+    },
+    {
+      "traitApi": "DA_OceanSong19_2",
+      "traitName": "海之歌",
+      "breakpoint": 2,
+      "avgPlace": 4.02,
+      "smoothedAvg": 4.039,
+      "top4Rate": 0.6135,
+      "winRate": 0.1095,
+      "games": 5935,
+      "tier": "A",
+      "strengthScore": 46.1
+    },
+    {
+      "traitApi": "DA_Frontman19_3",
+      "traitName": "主唱",
+      "breakpoint": 6,
+      "avgPlace": 4,
+      "smoothedAvg": 4.05,
+      "top4Rate": 0.5895,
+      "winRate": 0.1821,
+      "games": 2911,
+      "tier": "A",
+      "strengthScore": 45
+    },
+    {
+      "traitApi": "DA_Choreographer19_2",
+      "traitName": "编舞师",
+      "breakpoint": 3,
+      "avgPlace": 4.07,
+      "smoothedAvg": 4.072,
+      "top4Rate": 0.5754,
+      "winRate": 0.1739,
+      "games": 42224,
+      "tier": "A",
+      "strengthScore": 42.8
+    },
+    {
+      "traitApi": "DA_TrueDamage19_2",
+      "traitName": "真实伤害",
+      "breakpoint": 3,
+      "avgPlace": 4.07,
+      "smoothedAvg": 4.076,
+      "top4Rate": 0.5764,
+      "winRate": 0.1955,
+      "games": 16918,
+      "tier": "A",
+      "strengthScore": 42.4
+    },
+    {
+      "traitApi": "DA_KDA19_6",
+      "traitName": "K/DA",
+      "breakpoint": 15,
+      "avgPlace": 4.06,
+      "smoothedAvg": 4.098,
+      "top4Rate": 0.5806,
+      "winRate": 0.1733,
+      "games": 3381,
+      "tier": "A",
+      "strengthScore": 40.2
+    },
+    {
+      "traitApi": "DA_Manager19_2",
+      "traitName": "经纪人",
+      "breakpoint": 3,
+      "avgPlace": 4.11,
+      "smoothedAvg": 4.112,
+      "top4Rate": 0.5673,
+      "winRate": 0.1716,
+      "games": 40023,
+      "tier": "A",
+      "strengthScore": 38.8
+    },
+    {
+      "traitApi": "DA_Janna19_UniqueTrait_1",
+      "traitName": "乐风仙子",
+      "breakpoint": 1,
+      "avgPlace": 4.12,
+      "smoothedAvg": 4.121,
+      "top4Rate": 0.5605,
+      "winRate": 0.1852,
+      "games": 20075,
+      "tier": "A",
+      "strengthScore": 37.9
+    },
+    {
+      "traitApi": "DA_Virtuosos19_1",
+      "traitName": "古典乐",
+      "breakpoint": 2,
+      "avgPlace": 4.17,
+      "smoothedAvg": 4.17,
+      "top4Rate": 0.5564,
+      "winRate": 0.2101,
+      "games": 23168,
+      "tier": "A",
+      "strengthScore": 33
+    },
+    {
+      "traitApi": "DA_TrueDamage19_1",
+      "traitName": "真实伤害",
+      "breakpoint": 3,
+      "avgPlace": 4.17,
+      "smoothedAvg": 4.172,
+      "top4Rate": 0.5691,
+      "winRate": 0.1383,
+      "games": 45008,
+      "tier": "A",
+      "strengthScore": 32.8
+    },
+    {
+      "traitApi": "DA_DrMundo19_UniqueTrait_1",
+      "traitName": "唱片大亨",
+      "breakpoint": 1,
+      "avgPlace": 4.18,
+      "smoothedAvg": 4.178,
+      "top4Rate": 0.551,
+      "winRate": 0.1838,
+      "games": 87780,
+      "tier": "A",
+      "strengthScore": 32.2
+    },
+    {
+      "traitApi": "DA_DemonVision19_2",
+      "traitName": "摇滚恶魔",
+      "breakpoint": 4,
+      "avgPlace": 4.19,
+      "smoothedAvg": 4.202,
+      "top4Rate": 0.566,
+      "winRate": 0.1266,
+      "games": 6588,
+      "tier": "A",
+      "strengthScore": 29.8
+    },
+    {
+      "traitApi": "DA_Collab19_1",
+      "traitName": "合奏",
+      "breakpoint": 3,
+      "avgPlace": 4.22,
+      "smoothedAvg": 4.224,
+      "top4Rate": 0.5345,
+      "winRate": 0.2401,
+      "games": 16921,
+      "tier": "A",
+      "strengthScore": 27.6
+    },
+    {
+      "traitApi": "DA_Hitmaker19_1",
+      "traitName": "音乐制作人",
+      "breakpoint": 2,
+      "avgPlace": 4.23,
+      "smoothedAvg": 4.234,
+      "top4Rate": 0.546,
+      "winRate": 0.1522,
+      "games": 125812,
+      "tier": "A",
+      "strengthScore": 26.6
+    },
+    {
+      "traitApi": "DA_RnB19_1",
+      "traitName": "R&B",
+      "breakpoint": 1,
+      "avgPlace": 4.24,
+      "smoothedAvg": 4.244,
+      "top4Rate": 0.5468,
+      "winRate": 0.1444,
+      "games": 206876,
+      "tier": "A",
+      "strengthScore": 25.6
+    },
+    {
+      "traitApi": "DA_Gwen19_UniqueTrait_1",
+      "traitName": "灵罗吉他",
+      "breakpoint": 1,
+      "avgPlace": 4.25,
+      "smoothedAvg": 4.251,
+      "top4Rate": 0.5368,
+      "winRate": 0.1387,
+      "games": 33239,
+      "tier": "A",
+      "strengthScore": 24.9
+    },
+    {
+      "traitApi": "DA_DemonVision19_1",
+      "traitName": "摇滚恶魔",
+      "breakpoint": 3,
+      "avgPlace": 4.26,
+      "smoothedAvg": 4.259,
+      "top4Rate": 0.5543,
+      "winRate": 0.1171,
+      "games": 155498,
+      "tier": "A",
+      "strengthScore": 24.1
+    },
+    {
+      "traitApi": "DA_Pentakill19_1",
+      "traitName": "五杀乐队",
+      "breakpoint": 3,
+      "avgPlace": 4.31,
+      "smoothedAvg": 4.308,
+      "top4Rate": 0.5496,
+      "winRate": 0.0955,
+      "games": 97936,
+      "tier": "A",
+      "strengthScore": 19.2
+    },
+    {
+      "traitApi": "DA_KDA19_4",
+      "traitName": "K/DA",
+      "breakpoint": 10,
+      "avgPlace": 4.29,
+      "smoothedAvg": 4.311,
+      "top4Rate": 0.5413,
+      "winRate": 0.1722,
+      "games": 3037,
+      "tier": "A",
+      "strengthScore": 18.9
+    },
+    {
+      "traitApi": "DA_Pentakill19_3",
+      "traitName": "五杀乐队",
+      "breakpoint": 7,
+      "avgPlace": 4.32,
+      "smoothedAvg": 4.321,
+      "top4Rate": 0.5232,
+      "winRate": 0.1528,
+      "games": 13536,
+      "tier": "A",
+      "strengthScore": 17.9
+    },
+    {
+      "traitApi": "DA_GlitterBomb19_4",
+      "traitName": "高能流行",
+      "breakpoint": 5,
+      "avgPlace": 4.32,
+      "smoothedAvg": 4.328,
+      "top4Rate": 0.5138,
+      "winRate": 0.1664,
+      "games": 8602,
+      "tier": "A",
+      "strengthScore": 17.2
+    },
+    {
+      "traitApi": "DA_Teemo19_UniqueTrait_1",
+      "traitName": "气氛大王",
+      "breakpoint": 1,
+      "avgPlace": 4.32,
+      "smoothedAvg": 4.329,
+      "top4Rate": 0.5127,
+      "winRate": 0.1655,
+      "games": 8981,
+      "tier": "A",
+      "strengthScore": 17.1
+    },
+    {
+      "traitApi": "DA_Swiftstriker19_1",
+      "traitName": "迅击鼓手",
+      "breakpoint": 2,
+      "avgPlace": 4.34,
+      "smoothedAvg": 4.336,
+      "top4Rate": 0.5348,
+      "winRate": 0.1382,
+      "games": 81016,
+      "tier": "A",
+      "strengthScore": 16.4
+    },
+    {
+      "traitApi": "DA_Swiftstriker19_3",
+      "traitName": "迅击鼓手",
+      "breakpoint": 4,
+      "avgPlace": 4.33,
+      "smoothedAvg": 4.337,
+      "top4Rate": 0.5379,
+      "winRate": 0.0935,
+      "games": 12555,
+      "tier": "B",
+      "strengthScore": 16.3
+    },
+    {
+      "traitApi": "DA_Juggernaut19_2",
+      "traitName": "主宰",
+      "breakpoint": 4,
+      "avgPlace": 4.35,
+      "smoothedAvg": 4.352,
+      "top4Rate": 0.5435,
+      "winRate": 0.0955,
+      "games": 68569,
+      "tier": "B",
+      "strengthScore": 14.8
+    },
+    {
+      "traitApi": "DA_Hitmaker19_2",
+      "traitName": "音乐制作人",
+      "breakpoint": 4,
+      "avgPlace": 4.35,
+      "smoothedAvg": 4.359,
+      "top4Rate": 0.521,
+      "winRate": 0.1508,
+      "games": 5061,
+      "tier": "B",
+      "strengthScore": 14.1
+    },
+    {
+      "traitApi": "DA_Heartsteel19_1",
+      "traitName": "心之钢",
+      "breakpoint": 1,
+      "avgPlace": 4.38,
+      "smoothedAvg": 4.378,
+      "top4Rate": 0.5183,
+      "winRate": 0.1521,
+      "games": 271668,
+      "tier": "B",
+      "strengthScore": 12.2
+    },
+    {
+      "traitApi": "DA_OceanSong19_3",
+      "traitName": "海之歌",
+      "breakpoint": 3,
+      "avgPlace": 4.39,
+      "smoothedAvg": 4.392,
+      "top4Rate": 0.5201,
+      "winRate": 0.1057,
+      "games": 6395,
+      "tier": "B",
+      "strengthScore": 10.8
+    },
+    {
+      "traitApi": "DA_Juggernaut19_1",
+      "traitName": "主宰",
+      "breakpoint": 2,
+      "avgPlace": 4.4,
+      "smoothedAvg": 4.396,
+      "top4Rate": 0.5201,
+      "winRate": 0.1239,
+      "games": 252837,
+      "tier": "B",
+      "strengthScore": 10.4
+    },
+    {
+      "traitApi": "DA_Arcanist19_1",
+      "traitName": "法师",
+      "breakpoint": 2,
+      "avgPlace": 4.4,
+      "smoothedAvg": 4.403,
+      "top4Rate": 0.5209,
+      "winRate": 0.1171,
+      "games": 218071,
+      "tier": "B",
+      "strengthScore": 9.7
+    },
+    {
+      "traitApi": "DA_Prodigy19_1",
+      "traitName": "天才",
+      "breakpoint": 2,
+      "avgPlace": 4.4,
+      "smoothedAvg": 4.404,
+      "top4Rate": 0.5109,
+      "winRate": 0.1525,
+      "games": 36630,
+      "tier": "B",
+      "strengthScore": 9.6
+    },
+    {
+      "traitApi": "DA_KDA19_1",
+      "traitName": "K/DA",
+      "breakpoint": 3,
+      "avgPlace": 4.41,
+      "smoothedAvg": 4.407,
+      "top4Rate": 0.5112,
+      "winRate": 0.1419,
+      "games": 158413,
+      "tier": "B",
+      "strengthScore": 9.3
+    },
+    {
+      "traitApi": "DA_GlitterBomb19_1",
+      "traitName": "高能流行",
+      "breakpoint": 2,
+      "avgPlace": 4.41,
+      "smoothedAvg": 4.415,
+      "top4Rate": 0.5321,
+      "winRate": 0.0745,
+      "games": 16536,
+      "tier": "B",
+      "strengthScore": 8.5
+    },
+    {
+      "traitApi": "DA_Prodigy19_4",
+      "traitName": "天才",
+      "breakpoint": 5,
+      "avgPlace": 4.41,
+      "smoothedAvg": 4.418,
+      "top4Rate": 0.5134,
+      "winRate": 0.1344,
+      "games": 8212,
+      "tier": "B",
+      "strengthScore": 8.2
+    },
+    {
+      "traitApi": "DA_Frontman19_2",
+      "traitName": "主唱",
+      "breakpoint": 4,
+      "avgPlace": 4.44,
+      "smoothedAvg": 4.437,
+      "top4Rate": 0.5074,
+      "winRate": 0.1443,
+      "games": 11495,
+      "tier": "B",
+      "strengthScore": 6.3
+    },
+    {
+      "traitApi": "DA_Virtuosos19_3",
+      "traitName": "古典乐",
+      "breakpoint": 6,
+      "avgPlace": 4.45,
+      "smoothedAvg": 4.451,
+      "top4Rate": 0.4895,
+      "winRate": 0.1823,
+      "games": 5704,
+      "tier": "B",
+      "strengthScore": 4.9
+    },
+    {
+      "traitApi": "DA_Mosher19_3",
+      "traitName": "舞者",
+      "breakpoint": 6,
+      "avgPlace": 4.45,
+      "smoothedAvg": 4.452,
+      "top4Rate": 0.5087,
+      "winRate": 0.1078,
+      "games": 7317,
+      "tier": "B",
+      "strengthScore": 4.8
+    },
+    {
+      "traitApi": "DA_Virtuosos19_2",
+      "traitName": "古典乐",
+      "breakpoint": 4,
+      "avgPlace": 4.45,
+      "smoothedAvg": 4.452,
+      "top4Rate": 0.5016,
+      "winRate": 0.1287,
+      "games": 37174,
+      "tier": "B",
+      "strengthScore": 4.8
+    },
+    {
+      "traitApi": "DA_Frontman19_1",
+      "traitName": "主唱",
+      "breakpoint": 2,
+      "avgPlace": 4.46,
+      "smoothedAvg": 4.46,
+      "top4Rate": 0.5056,
+      "winRate": 0.1264,
+      "games": 367912,
+      "tier": "B",
+      "strengthScore": 4
+    },
+    {
+      "traitApi": "DA_Bodyguard19_1",
+      "traitName": "护卫",
+      "breakpoint": 2,
+      "avgPlace": 4.46,
+      "smoothedAvg": 4.464,
+      "top4Rate": 0.5009,
+      "winRate": 0.137,
+      "games": 277178,
+      "tier": "B",
+      "strengthScore": 3.6
+    },
+    {
+      "traitApi": "DA_Encore19_2",
+      "traitName": "安可",
+      "breakpoint": 4,
+      "avgPlace": 4.45,
+      "smoothedAvg": 4.468,
+      "top4Rate": 0.5074,
+      "winRate": 0.0956,
+      "games": 680,
+      "tier": "B",
+      "strengthScore": 3.2
+    },
+    {
+      "traitApi": "DA_Swiftstriker19_2",
+      "traitName": "迅击鼓手",
+      "breakpoint": 3,
+      "avgPlace": 4.48,
+      "smoothedAvg": 4.477,
+      "top4Rate": 0.511,
+      "winRate": 0.0918,
+      "games": 41492,
+      "tier": "B",
+      "strengthScore": 2.3
+    },
+    {
+      "traitApi": "DA_DemonVision19_3",
+      "traitName": "摇滚恶魔",
+      "breakpoint": 5,
+      "avgPlace": 4.48,
+      "smoothedAvg": 4.487,
+      "top4Rate": 0.5197,
+      "winRate": 0.1025,
+      "games": 1220,
+      "tier": "B",
+      "strengthScore": 1.3
+    },
+    {
+      "traitApi": "DA_Alistar19_UniqueTrait_1",
+      "traitName": "乡村音乐",
+      "breakpoint": 1,
+      "avgPlace": 4.5,
+      "smoothedAvg": 4.505,
+      "top4Rate": 0.5149,
+      "winRate": 0.102,
+      "games": 33469,
+      "tier": "B",
+      "strengthScore": -0.5
+    },
+    {
+      "traitApi": "DA_Garen19_UniqueTrait_1",
+      "traitName": "合成器浪潮",
+      "breakpoint": 1,
+      "avgPlace": 4.51,
+      "smoothedAvg": 4.506,
+      "top4Rate": 0.4923,
+      "winRate": 0.1372,
+      "games": 133203,
+      "tier": "B",
+      "strengthScore": -0.6
+    },
+    {
+      "traitApi": "DA_Encore19_1",
+      "traitName": "安可",
+      "breakpoint": 2,
+      "avgPlace": 4.51,
+      "smoothedAvg": 4.51,
+      "top4Rate": 0.494,
+      "winRate": 0.1208,
+      "games": 160992,
+      "tier": "B",
+      "strengthScore": -1
+    },
+    {
+      "traitApi": "DA_Manager19_1",
+      "traitName": "经纪人",
+      "breakpoint": 2,
+      "avgPlace": 4.51,
+      "smoothedAvg": 4.511,
+      "top4Rate": 0.4864,
+      "winRate": 0.1504,
+      "games": 82077,
+      "tier": "B",
+      "strengthScore": -1.1
+    },
+    {
+      "traitApi": "DA_Illbeats19_1",
+      "traitName": "大触打击乐",
+      "breakpoint": 2,
+      "avgPlace": 4.52,
+      "smoothedAvg": 4.52,
+      "top4Rate": 0.4948,
+      "winRate": 0.1169,
+      "games": 127921,
+      "tier": "B",
+      "strengthScore": -2
+    },
+    {
+      "traitApi": "DA_Amumu19_UniqueTrait_1",
+      "traitName": "EMO",
+      "breakpoint": 1,
+      "avgPlace": 4.52,
+      "smoothedAvg": 4.521,
+      "top4Rate": 0.4956,
+      "winRate": 0.1389,
+      "games": 34823,
+      "tier": "B",
+      "strengthScore": -2.1
+    },
+    {
+      "traitApi": "DA_OceanSong19_1",
+      "traitName": "海之歌",
+      "breakpoint": 1,
+      "avgPlace": 4.52,
+      "smoothedAvg": 4.523,
+      "top4Rate": 0.5086,
+      "winRate": 0.0834,
+      "games": 65200,
+      "tier": "B",
+      "strengthScore": -2.3
+    },
+    {
+      "traitApi": "DA_IonicSpark19_1",
+      "traitName": "离子火花",
+      "breakpoint": 3,
+      "avgPlace": 4.55,
+      "smoothedAvg": 4.55,
+      "top4Rate": 0.4943,
+      "winRate": 0.0891,
+      "games": 40561,
+      "tier": "B",
+      "strengthScore": -5
+    },
+    {
+      "traitApi": "DA_Illbeats19_2",
+      "traitName": "大触打击乐",
+      "breakpoint": 3,
+      "avgPlace": 4.56,
+      "smoothedAvg": 4.557,
+      "top4Rate": 0.4841,
+      "winRate": 0.1249,
+      "games": 38434,
+      "tier": "B",
+      "strengthScore": -5.7
+    },
+    {
+      "traitApi": "DA_Pentakill19_2",
+      "traitName": "五杀乐队",
+      "breakpoint": 5,
+      "avgPlace": 4.57,
+      "smoothedAvg": 4.567,
+      "top4Rate": 0.4807,
+      "winRate": 0.1177,
+      "games": 12793,
+      "tier": "B",
+      "strengthScore": -6.7
+    },
+    {
+      "traitApi": "DA_Renegade19_1",
+      "traitName": "非主流",
+      "breakpoint": 2,
+      "avgPlace": 4.57,
+      "smoothedAvg": 4.567,
+      "top4Rate": 0.4992,
+      "winRate": 0.0952,
+      "games": 79415,
+      "tier": "B",
+      "strengthScore": -6.7
+    },
+    {
+      "traitApi": "DA_Heartsteel19_4",
+      "traitName": "心之钢",
+      "breakpoint": 7,
+      "avgPlace": 4.58,
+      "smoothedAvg": 4.579,
+      "top4Rate": 0.4761,
+      "winRate": 0.1056,
+      "games": 34506,
+      "tier": "B",
+      "strengthScore": -7.9
+    },
+    {
+      "traitApi": "DA_Collab19_2",
+      "traitName": "合奏",
+      "breakpoint": 5,
+      "avgPlace": 4.61,
+      "smoothedAvg": 4.58,
+      "top4Rate": 0.4563,
+      "winRate": 0.2341,
+      "games": 756,
+      "tier": "B",
+      "strengthScore": -8
+    },
+    {
+      "traitApi": "DA_IonicSpark19_3",
+      "traitName": "离子火花",
+      "breakpoint": 7,
+      "avgPlace": 4.59,
+      "smoothedAvg": 4.593,
+      "top4Rate": 0.4723,
+      "winRate": 0.1163,
+      "games": 24413,
+      "tier": "C",
+      "strengthScore": -9.3
+    },
+    {
+      "traitApi": "DA_Renegade19_2",
+      "traitName": "非主流",
+      "breakpoint": 3,
+      "avgPlace": 4.61,
+      "smoothedAvg": 4.607,
+      "top4Rate": 0.4818,
+      "winRate": 0.0858,
+      "games": 28078,
+      "tier": "C",
+      "strengthScore": -10.7
+    },
+    {
+      "traitApi": "DA_Heartsteel19_2",
+      "traitName": "心之钢",
+      "breakpoint": 3,
+      "avgPlace": 4.64,
+      "smoothedAvg": 4.641,
+      "top4Rate": 0.4656,
+      "winRate": 0.1283,
+      "games": 28160,
+      "tier": "C",
+      "strengthScore": -14.1
+    },
+    {
+      "traitApi": "DA_Choreographer19_1",
+      "traitName": "编舞师",
+      "breakpoint": 2,
+      "avgPlace": 4.66,
+      "smoothedAvg": 4.661,
+      "top4Rate": 0.4657,
+      "winRate": 0.1162,
+      "games": 101730,
+      "tier": "C",
+      "strengthScore": -16.1
+    },
+    {
+      "traitApi": "DA_Malzahar19_UniqueTrait_1",
+      "traitName": "作曲家",
+      "breakpoint": 1,
+      "avgPlace": 4.67,
+      "smoothedAvg": 4.667,
+      "top4Rate": 0.4653,
+      "winRate": 0.1156,
+      "games": 26297,
+      "tier": "C",
+      "strengthScore": -16.7
+    },
+    {
+      "traitApi": "DA_Mosher19_2",
+      "traitName": "舞者",
+      "breakpoint": 4,
+      "avgPlace": 4.69,
+      "smoothedAvg": 4.669,
+      "top4Rate": 0.4652,
+      "winRate": 0.0941,
+      "games": 3072,
+      "tier": "C",
+      "strengthScore": -16.9
+    },
+    {
+      "traitApi": "DA_DemonVision19_4",
+      "traitName": "摇滚恶魔",
+      "breakpoint": 7,
+      "avgPlace": 4.79,
+      "smoothedAvg": 4.75,
+      "top4Rate": 0.441,
+      "winRate": 0.0503,
+      "games": 1730,
+      "tier": "C",
+      "strengthScore": -25
+    },
+    {
+      "traitApi": "DA_Prodigy19_3",
+      "traitName": "天才",
+      "breakpoint": 4,
+      "avgPlace": 4.8,
+      "smoothedAvg": 4.76,
+      "top4Rate": 0.4484,
+      "winRate": 0.0898,
+      "games": 1804,
+      "tier": "C",
+      "strengthScore": -26
+    },
+    {
+      "traitApi": "DA_Trickshot19_2",
+      "traitName": "花式射手",
+      "breakpoint": 3,
+      "avgPlace": 4.77,
+      "smoothedAvg": 4.771,
+      "top4Rate": 0.4535,
+      "winRate": 0.0694,
+      "games": 47428,
+      "tier": "C",
+      "strengthScore": -27.1
+    },
+    {
+      "traitApi": "DA_Arcanist19_2",
+      "traitName": "法师",
+      "breakpoint": 4,
+      "avgPlace": 4.82,
+      "smoothedAvg": 4.779,
+      "top4Rate": 0.4414,
+      "winRate": 0.089,
+      "games": 1978,
+      "tier": "C",
+      "strengthScore": -27.9
+    },
+    {
+      "traitApi": "DA_Prodigy19_2",
+      "traitName": "天才",
+      "breakpoint": 3,
+      "avgPlace": 4.87,
+      "smoothedAvg": 4.852,
+      "top4Rate": 0.4261,
+      "winRate": 0.1038,
+      "games": 5050,
+      "tier": "C",
+      "strengthScore": -35.2
+    },
+    {
+      "traitApi": "DA_GlitterBomb19_2",
+      "traitName": "高能流行",
+      "breakpoint": 3,
+      "avgPlace": 5.54,
+      "smoothedAvg": 5.071,
+      "top4Rate": 0.3269,
+      "winRate": 0.0385,
+      "games": 364,
+      "tier": "C",
+      "strengthScore": -57.1
+    },
+    {
+      "traitApi": "DA_Heavenscale19_1",
+      "traitName": "国风",
+      "breakpoint": 2,
+      "avgPlace": 5.14,
+      "smoothedAvg": 5.117,
+      "top4Rate": 0.3721,
+      "winRate": 0.0837,
+      "games": 7565,
+      "tier": "C",
+      "strengthScore": -60
+    },
+    {
+      "traitApi": "DA_Jazz19_1",
+      "traitName": "爵士乐",
+      "breakpoint": 2,
+      "avgPlace": 5.17,
+      "smoothedAvg": 5.169,
+      "top4Rate": 0.3627,
+      "winRate": 0.0676,
+      "games": 154519,
+      "tier": "C",
+      "strengthScore": -60
+    },
+    {
+      "traitApi": "DA_KDA19_5",
+      "traitName": "K/DA",
+      "breakpoint": 13,
+      "avgPlace": 5.3,
+      "smoothedAvg": 5.173,
+      "top4Rate": 0.3612,
+      "winRate": 0.0905,
+      "games": 1592,
+      "tier": "C",
+      "strengthScore": -60
+    },
+    {
+      "traitApi": "DA_Arcanist19_3",
+      "traitName": "法师",
+      "breakpoint": 6,
+      "avgPlace": 5.64,
+      "smoothedAvg": 5.264,
+      "top4Rate": 0.2825,
+      "winRate": 0.0276,
+      "games": 616,
+      "tier": "C",
+      "strengthScore": -60
+    },
+    {
+      "traitApi": "DA_Trickshot19_1",
+      "traitName": "花式射手",
+      "breakpoint": 2,
+      "avgPlace": 5.28,
+      "smoothedAvg": 5.276,
+      "top4Rate": 0.3446,
+      "winRate": 0.0724,
+      "games": 29317,
+      "tier": "C",
+      "strengthScore": -60
+    },
+    {
+      "traitApi": "DA_Heavenscale19_2",
+      "traitName": "国风",
+      "breakpoint": 3,
+      "avgPlace": 5.66,
+      "smoothedAvg": 5.597,
+      "top4Rate": 0.2791,
+      "winRate": 0.0682,
+      "games": 5062,
+      "tier": "C",
+      "strengthScore": -60
+    },
+    {
+      "traitApi": "DA_TrueDamage19_5",
+      "traitName": "真实伤害",
+      "breakpoint": 5,
+      "avgPlace": 6.02,
+      "smoothedAvg": 5.69,
+      "top4Rate": 0.2301,
+      "winRate": 0.0204,
+      "games": 1078,
+      "tier": "C",
+      "strengthScore": -60
+    },
+    {
+      "traitApi": "DA_Heartsteel19_3",
+      "traitName": "心之钢",
+      "breakpoint": 5,
+      "avgPlace": 5.77,
+      "smoothedAvg": 5.72,
+      "top4Rate": 0.2741,
+      "winRate": 0.0523,
+      "games": 6978,
+      "tier": "C",
+      "strengthScore": -60
+    },
+    {
+      "traitApi": "DA_TrueDamage19_4",
+      "traitName": "真实伤害",
+      "breakpoint": 5,
+      "avgPlace": 6.16,
+      "smoothedAvg": 5.912,
+      "top4Rate": 0.2115,
+      "winRate": 0.0217,
+      "games": 1707,
+      "tier": "C",
+      "strengthScore": -60
+    },
+    {
+      "traitApi": "DA_Bodyguard19_2",
+      "traitName": "护卫",
+      "breakpoint": 4,
+      "avgPlace": 6.43,
+      "smoothedAvg": 6.385,
+      "top4Rate": 0.1449,
+      "winRate": 0.0272,
+      "games": 12247,
+      "tier": "C",
+      "strengthScore": -60
+    },
+    {
+      "traitApi": "DA_GlitterBomb19_3",
+      "traitName": "高能流行",
+      "breakpoint": 4,
+      "avgPlace": 7.04,
+      "smoothedAvg": 6.675,
+      "top4Rate": 0.0863,
+      "winRate": 0.0262,
+      "games": 1797,
+      "tier": "C",
+      "strengthScore": -60
+    },
+    {
+      "traitApi": "DA_Seraphine19_IndieTrait_1",
+      "traitName": "独立音乐人",
+      "breakpoint": 1,
+      "avgPlace": 7.85,
+      "smoothedAvg": 6.75,
+      "top4Rate": 0.0016,
+      "winRate": 0,
+      "games": 616,
+      "tier": "C",
+      "strengthScore": -60
+    },
+    {
+      "traitApi": "DA_Seraphine19_RisingStarTrait_1",
+      "traitName": "明日新星",
+      "breakpoint": 1,
+      "avgPlace": 6.9,
+      "smoothedAvg": 6.826,
+      "top4Rate": 0.0827,
+      "winRate": 0.0073,
+      "games": 9314,
+      "tier": "C",
+      "strengthScore": -60
+    }
+  ],
+  "unitStats": [
+    {
+      "unitId": "DA_Rakan19",
+      "name": "洛",
+      "cost": 7,
+      "avgPlace": 2.19,
+      "smoothedAvg": 2.204,
+      "top4Rate": 0.9283,
+      "winRate": 0.4067,
+      "games": 41712,
+      "tier": "S",
+      "strengthScore": 80,
+      "bisItems": []
+    },
+    {
+      "unitId": "DA_Sona19",
+      "name": "娑娜",
+      "cost": 7,
+      "avgPlace": 2.7,
+      "smoothedAvg": 2.725,
+      "top4Rate": 0.7905,
+      "winRate": 0.4592,
+      "games": 22076,
+      "tier": "S",
+      "strengthScore": 80,
+      "bisItems": []
+    },
+    {
+      "unitId": "DA_BaronNashor19",
+      "name": "纳什男爵",
+      "cost": 7,
+      "avgPlace": 2.89,
+      "smoothedAvg": 2.967,
+      "top4Rate": 0.7936,
+      "winRate": 0.3183,
+      "games": 5828,
+      "tier": "S",
+      "strengthScore": 80,
+      "bisItems": [
+        "珠光护手",
+        "强袭者的链枷",
+        "天才纹章"
+      ]
+    },
+    {
+      "unitId": "DA_Smeech19",
+      "name": "史密奇",
+      "cost": 7,
+      "avgPlace": 3.12,
+      "smoothedAvg": 3.128,
+      "top4Rate": 0.7758,
+      "winRate": 0.2303,
+      "games": 118425,
+      "tier": "S",
+      "strengthScore": 80,
+      "bisItems": []
+    },
+    {
+      "unitId": "DA_Akali_TrueDamage19",
+      "name": "阿卡丽（真实伤害）",
+      "cost": 5,
+      "avgPlace": 3.39,
+      "smoothedAvg": 3.4,
+      "top4Rate": 0.7108,
+      "winRate": 0.246,
+      "games": 23513,
+      "tier": "S",
+      "strengthScore": 80,
+      "bisItems": [
+        "饮血剑",
+        "夜之锋刃",
+        "灭世者的死亡之帽"
+      ]
+    },
+    {
+      "unitId": "DA_Vi19",
+      "name": "蔚",
+      "cost": 5,
+      "avgPlace": 3.52,
+      "smoothedAvg": 3.527,
+      "top4Rate": 0.6775,
+      "winRate": 0.2545,
+      "games": 68165,
+      "tier": "S",
+      "strengthScore": 80,
+      "bisItems": [
+        "正义之手",
+        "斯特拉克的挑战护手",
+        "泰坦的坚决"
+      ]
+    },
+    {
+      "unitId": "DA_LeeSin19",
+      "name": "李青",
+      "cost": 5,
+      "avgPlace": 3.61,
+      "smoothedAvg": 3.623,
+      "top4Rate": 0.654,
+      "winRate": 0.2148,
+      "games": 20858,
+      "tier": "S",
+      "strengthScore": 80,
+      "bisItems": [
+        "饮血剑",
+        "夜之锋刃",
+        "斯特拉克的挑战护手"
+      ]
+    },
+    {
+      "unitId": "DA_Nidalee19",
+      "name": "奈德丽",
+      "cost": 5,
+      "avgPlace": 3.76,
+      "smoothedAvg": 3.762,
+      "top4Rate": 0.6328,
+      "winRate": 0.2103,
+      "games": 57202,
+      "tier": "S",
+      "strengthScore": 73.8,
+      "bisItems": [
+        "正义之手",
+        "珠光护手",
+        "五杀乐队纹章"
+      ]
+    },
+    {
+      "unitId": "DA_Rell19",
+      "name": "芮尔",
+      "cost": 5,
+      "avgPlace": 3.78,
+      "smoothedAvg": 3.787,
+      "top4Rate": 0.6299,
+      "winRate": 0.2071,
+      "games": 97981,
+      "tier": "S",
+      "strengthScore": 71.3,
+      "bisItems": [
+        "冕卫",
+        "石像鬼石板甲",
+        "振奋盔甲"
+      ]
+    },
+    {
+      "unitId": "DA_TwistedFate19",
+      "name": "崔斯特",
+      "cost": 5,
+      "avgPlace": 3.85,
+      "smoothedAvg": 3.852,
+      "top4Rate": 0.6261,
+      "winRate": 0.1827,
+      "games": 121582,
+      "tier": "S",
+      "strengthScore": 64.8,
+      "bisItems": [
+        "鬼索的狂暴之刃"
+      ]
+    },
+    {
+      "unitId": "DA_Zeri19",
+      "name": "泽丽",
+      "cost": 5,
+      "avgPlace": 3.86,
+      "smoothedAvg": 3.868,
+      "top4Rate": 0.6171,
+      "winRate": 0.2067,
+      "games": 35808,
+      "tier": "S",
+      "strengthScore": 63.2,
+      "bisItems": [
+        "无尽之刃",
+        "舞者纹章",
+        "朔极之矛"
+      ]
+    },
+    {
+      "unitId": "DA_Nunu19",
+      "name": "努努和威朗普",
+      "cost": 5,
+      "avgPlace": 3.89,
+      "smoothedAvg": 3.892,
+      "top4Rate": 0.6058,
+      "winRate": 0.2035,
+      "games": 65608,
+      "tier": "S",
+      "strengthScore": 60.8,
+      "bisItems": []
+    },
+    {
+      "unitId": "DA_MissFortune19",
+      "name": "厄运小姐",
+      "cost": 5,
+      "avgPlace": 4.03,
+      "smoothedAvg": 4.036,
+      "top4Rate": 0.5773,
+      "winRate": 0.1945,
+      "games": 62480,
+      "tier": "S",
+      "strengthScore": 46.4,
+      "bisItems": []
+    },
+    {
+      "unitId": "DA_Graves19",
+      "name": "格雷福斯",
+      "cost": 4,
+      "avgPlace": 4.09,
+      "smoothedAvg": 4.091,
+      "top4Rate": 0.5919,
+      "winRate": 0.1267,
+      "games": 108403,
+      "tier": "S",
+      "strengthScore": 40.9,
+      "bisItems": [
+        "正义之手",
+        "斯特拉克的挑战护手",
+        "强袭者的链枷"
+      ]
+    },
+    {
+      "unitId": "DA_Janna19",
+      "name": "迦娜",
+      "cost": 5,
+      "avgPlace": 4.12,
+      "smoothedAvg": 4.124,
+      "top4Rate": 0.5598,
+      "winRate": 0.1845,
+      "games": 24621,
+      "tier": "S",
+      "strengthScore": 37.6,
+      "bisItems": [
+        "天祈绘卷",
+        "莫雷洛秘典",
+        "朔极之矛"
+      ]
+    },
+    {
+      "unitId": "DA_Aurora19",
+      "name": "阿萝拉",
+      "cost": 4,
+      "avgPlace": 4.14,
+      "smoothedAvg": 4.145,
+      "top4Rate": 0.578,
+      "winRate": 0.1339,
+      "games": 104987,
+      "tier": "S",
+      "strengthScore": 35.5,
+      "bisItems": [
+        "蓝霸符",
+        "莫雷洛秘典",
+        "虚空之杖"
+      ]
+    },
+    {
+      "unitId": "DA_DrMundo19",
+      "name": "蒙多医生",
+      "cost": 5,
+      "avgPlace": 4.18,
+      "smoothedAvg": 4.18,
+      "top4Rate": 0.5502,
+      "winRate": 0.1834,
+      "games": 107494,
+      "tier": "A",
+      "strengthScore": 32,
+      "bisItems": [
+        "石像鬼石板甲",
+        "振奋盔甲",
+        "狂徒铠甲"
+      ]
+    },
+    {
+      "unitId": "DA_Evelynn19",
+      "name": "伊芙琳",
+      "cost": 3,
+      "avgPlace": 4.18,
+      "smoothedAvg": 4.183,
+      "top4Rate": 0.5656,
+      "winRate": 0.1431,
+      "games": 63941,
+      "tier": "A",
+      "strengthScore": 31.7,
+      "bisItems": [
+        "纳什之牙",
+        "灭世者的死亡之帽",
+        "强袭者的链枷"
+      ]
+    },
+    {
+      "unitId": "DA_Pyke19",
+      "name": "派克",
+      "cost": 5,
+      "avgPlace": 4.24,
+      "smoothedAvg": 4.242,
+      "top4Rate": 0.5619,
+      "winRate": 0.1233,
+      "games": 115146,
+      "tier": "A",
+      "strengthScore": 25.8,
+      "bisItems": [
+        "死亡之刃",
+        "夜之锋刃",
+        "正义之手"
+      ]
+    },
+    {
+      "unitId": "DA_Qiyana19",
+      "name": "奇亚娜",
+      "cost": 2,
+      "avgPlace": 4.24,
+      "smoothedAvg": 4.243,
+      "top4Rate": 0.5548,
+      "winRate": 0.1407,
+      "games": 64960,
+      "tier": "A",
+      "strengthScore": 25.7,
+      "bisItems": [
+        "夜之锋刃",
+        "正义之手",
+        "正义之手"
+      ]
+    },
+    {
+      "unitId": "DA_Gwen19",
+      "name": "格温",
+      "cost": 5,
+      "avgPlace": 4.25,
+      "smoothedAvg": 4.253,
+      "top4Rate": 0.5366,
+      "winRate": 0.1377,
+      "games": 39994,
+      "tier": "A",
+      "strengthScore": 24.7,
+      "bisItems": [
+        "正义之手",
+        "珠光护手",
+        "纳什之牙"
+      ]
+    },
+    {
+      "unitId": "DA_Vayne19",
+      "name": "薇恩",
+      "cost": 4,
+      "avgPlace": 4.26,
+      "smoothedAvg": 4.258,
+      "top4Rate": 0.551,
+      "winRate": 0.132,
+      "games": 129238,
+      "tier": "A",
+      "strengthScore": 24.2,
+      "bisItems": [
+        "鬼索的狂暴之刃",
+        "海妖之怒",
+        "最后的轻语"
+      ]
+    },
+    {
+      "unitId": "DA_Vladimir19",
+      "name": "弗拉基米尔",
+      "cost": 5,
+      "avgPlace": 4.28,
+      "smoothedAvg": 4.283,
+      "top4Rate": 0.5307,
+      "winRate": 0.1658,
+      "games": 72558,
+      "tier": "A",
+      "strengthScore": 21.7,
+      "bisItems": [
+        "蓝霸符",
+        "莫雷洛秘典",
+        "舞者纹章"
+      ]
+    },
+    {
+      "unitId": "DA_Teemo19",
+      "name": "提莫",
+      "cost": 5,
+      "avgPlace": 4.3,
+      "smoothedAvg": 4.302,
+      "top4Rate": 0.5178,
+      "winRate": 0.1678,
+      "games": 11032,
+      "tier": "A",
+      "strengthScore": 19.8,
+      "bisItems": [
+        "珠光护手",
+        "朔极之矛",
+        "强袭者的链枷"
+      ]
+    },
+    {
+      "unitId": "DA_AkaliKDA19",
+      "name": "阿卡丽",
+      "cost": 5,
+      "avgPlace": 4.32,
+      "smoothedAvg": 4.335,
+      "top4Rate": 0.5318,
+      "winRate": 0.1662,
+      "games": 4586,
+      "tier": "A",
+      "strengthScore": 16.5,
+      "bisItems": []
+    },
+    {
+      "unitId": "DA_Draven19",
+      "name": "德莱文",
+      "cost": 3,
+      "avgPlace": 4.34,
+      "smoothedAvg": 4.341,
+      "top4Rate": 0.524,
+      "winRate": 0.1509,
+      "games": 85732,
+      "tier": "A",
+      "strengthScore": 15.9,
+      "bisItems": [
+        "无尽之刃",
+        "朔极之矛",
+        "强袭者的链枷"
+      ]
+    },
+    {
+      "unitId": "DA_Tibbers19",
+      "name": "提伯斯",
+      "cost": 3,
+      "avgPlace": 4.34,
+      "smoothedAvg": 4.346,
+      "top4Rate": 0.5203,
+      "winRate": 0.1368,
+      "games": 36269,
+      "tier": "A",
+      "strengthScore": 15.4,
+      "bisItems": [
+        "石像鬼石板甲",
+        "振奋盔甲",
+        "狂徒铠甲"
+      ]
+    },
+    {
+      "unitId": "DA_Ekko19",
+      "name": "艾克",
+      "cost": 3,
+      "avgPlace": 4.36,
+      "smoothedAvg": 4.361,
+      "top4Rate": 0.5293,
+      "winRate": 0.1402,
+      "games": 106512,
+      "tier": "A",
+      "strengthScore": 13.9,
+      "bisItems": [
+        "薄暮法袍",
+        "离子火花",
+        "日炎斗篷"
+      ]
+    },
+    {
+      "unitId": "DA_Yorick19",
+      "name": "约里克",
+      "cost": 4,
+      "avgPlace": 4.36,
+      "smoothedAvg": 4.361,
+      "top4Rate": 0.5353,
+      "winRate": 0.103,
+      "games": 179242,
+      "tier": "A",
+      "strengthScore": 13.9,
+      "bisItems": [
+        "石像鬼石板甲",
+        "振奋盔甲",
+        "狂徒铠甲"
+      ]
+    },
+    {
+      "unitId": "DA_Kennen19",
+      "name": "凯南",
+      "cost": 1,
+      "avgPlace": 4.37,
+      "smoothedAvg": 4.368,
+      "top4Rate": 0.5266,
+      "winRate": 0.1521,
+      "games": 122361,
+      "tier": "A",
+      "strengthScore": 13.2,
+      "bisItems": [
+        "正义之手",
+        "正义之手",
+        "珠光护手"
+      ]
+    },
+    {
+      "unitId": "DA_Zac19",
+      "name": "扎克",
+      "cost": 4,
+      "avgPlace": 4.37,
+      "smoothedAvg": 4.368,
+      "top4Rate": 0.5398,
+      "winRate": 0.0942,
+      "games": 103063,
+      "tier": "A",
+      "strengthScore": 13.2,
+      "bisItems": [
+        "石像鬼石板甲",
+        "振奋盔甲",
+        "狂徒铠甲"
+      ]
+    },
+    {
+      "unitId": "DA_Taliyah19",
+      "name": "塔莉垭",
+      "cost": 5,
+      "avgPlace": 4.37,
+      "smoothedAvg": 4.37,
+      "top4Rate": 0.527,
+      "winRate": 0.1078,
+      "games": 15592,
+      "tier": "A",
+      "strengthScore": 13,
+      "bisItems": [
+        "珠光护手",
+        "灭世者的死亡之帽",
+        "朔极之矛"
+      ]
+    },
+    {
+      "unitId": "DA_Mordekaiser19",
+      "name": "莫德凯撒",
+      "cost": 5,
+      "avgPlace": 4.37,
+      "smoothedAvg": 4.372,
+      "top4Rate": 0.5147,
+      "winRate": 0.1376,
+      "games": 31891,
+      "tier": "A",
+      "strengthScore": 12.8,
+      "bisItems": [
+        "夜之锋刃",
+        "鬼索的狂暴之刃",
+        "舞者纹章"
+      ]
+    },
+    {
+      "unitId": "DA_Mel19",
+      "name": "梅尔",
+      "cost": 4,
+      "avgPlace": 4.38,
+      "smoothedAvg": 4.378,
+      "top4Rate": 0.5249,
+      "winRate": 0.1201,
+      "games": 216040,
+      "tier": "A",
+      "strengthScore": 12.2,
+      "bisItems": [
+        "莫雷洛秘典",
+        "朔极之矛",
+        "虚空之杖"
+      ]
+    },
+    {
+      "unitId": "DA_Gragas19",
+      "name": "古拉加斯",
+      "cost": 2,
+      "avgPlace": 4.38,
+      "smoothedAvg": 4.381,
+      "top4Rate": 0.527,
+      "winRate": 0.137,
+      "games": 81181,
+      "tier": "A",
+      "strengthScore": 11.9,
+      "bisItems": [
+        "薄暮法袍",
+        "离子火花",
+        "日炎斗篷"
+      ]
+    },
+    {
+      "unitId": "DA_Locke19",
+      "name": "洛克",
+      "cost": 4,
+      "avgPlace": 4.38,
+      "smoothedAvg": 4.381,
+      "top4Rate": 0.5346,
+      "winRate": 0.0951,
+      "games": 103455,
+      "tier": "A",
+      "strengthScore": 11.9,
+      "bisItems": [
+        "夜之锋刃",
+        "珠光护手",
+        "灭世者的死亡之帽"
+      ]
+    },
+    {
+      "unitId": "DA_Olaf19",
+      "name": "奥拉夫",
+      "cost": 1,
+      "avgPlace": 4.38,
+      "smoothedAvg": 4.382,
+      "top4Rate": 0.527,
+      "winRate": 0.1144,
+      "games": 215138,
+      "tier": "A",
+      "strengthScore": 11.8,
+      "bisItems": [
+        "巨人杀手",
+        "鬼索的狂暴之刃",
+        "海妖之怒"
+      ]
+    },
+    {
+      "unitId": "DA_Kayle19",
+      "name": "凯尔",
+      "cost": 4,
+      "avgPlace": 4.39,
+      "smoothedAvg": 4.393,
+      "top4Rate": 0.5283,
+      "winRate": 0.0958,
+      "games": 75381,
+      "tier": "A",
+      "strengthScore": 10.7,
+      "bisItems": [
+        "鬼索的狂暴之刃",
+        "珠光护手",
+        "舞者纹章"
+      ]
+    },
+    {
+      "unitId": "DA_Kaisa19",
+      "name": "卡莎",
+      "cost": 3,
+      "avgPlace": 4.4,
+      "smoothedAvg": 4.398,
+      "top4Rate": 0.5103,
+      "winRate": 0.1557,
+      "games": 72027,
+      "tier": "A",
+      "strengthScore": 10.2,
+      "bisItems": [
+        "巨人杀手",
+        "鬼索的狂暴之刃",
+        "海妖之怒"
+      ]
+    },
+    {
+      "unitId": "DA_Leona19",
+      "name": "蕾欧娜",
+      "cost": 4,
+      "avgPlace": 4.42,
+      "smoothedAvg": 4.418,
+      "top4Rate": 0.509,
+      "winRate": 0.1505,
+      "games": 289949,
+      "tier": "A",
+      "strengthScore": 8.2,
+      "bisItems": [
+        "冕卫",
+        "石像鬼石板甲",
+        "振奋盔甲"
+      ]
+    },
+    {
+      "unitId": "DA_Gnar19",
+      "name": "纳尔",
+      "cost": 1,
+      "avgPlace": 4.42,
+      "smoothedAvg": 4.419,
+      "top4Rate": 0.5328,
+      "winRate": 0.1013,
+      "games": 77314,
+      "tier": "A",
+      "strengthScore": 8.1,
+      "bisItems": []
+    },
+    {
+      "unitId": "DA_Lillia19",
+      "name": "莉莉娅",
+      "cost": 1,
+      "avgPlace": 4.44,
+      "smoothedAvg": 4.438,
+      "top4Rate": 0.5102,
+      "winRate": 0.1678,
+      "games": 74149,
+      "tier": "A",
+      "strengthScore": 6.2,
+      "bisItems": [
+        "负极斗篷"
+      ]
+    },
+    {
+      "unitId": "DA_Nasus19",
+      "name": "内瑟斯",
+      "cost": 2,
+      "avgPlace": 4.44,
+      "smoothedAvg": 4.441,
+      "top4Rate": 0.5063,
+      "winRate": 0.1559,
+      "games": 116201,
+      "tier": "A",
+      "strengthScore": 5.9,
+      "bisItems": [
+        "冕卫",
+        "振奋盔甲",
+        "泰坦的坚决"
+      ]
+    },
+    {
+      "unitId": "DA_Seraphine19_Indie",
+      "name": "萨勒芬妮",
+      "cost": 2,
+      "avgPlace": 4.45,
+      "smoothedAvg": 4.448,
+      "top4Rate": 0.5078,
+      "winRate": 0.171,
+      "games": 77305,
+      "tier": "A",
+      "strengthScore": 5.2,
+      "bisItems": [
+        "莫雷洛秘典",
+        "朔极之矛",
+        "虚空之杖"
+      ]
+    },
+    {
+      "unitId": "DA_Alistar19",
+      "name": "阿利斯塔",
+      "cost": 4,
+      "avgPlace": 4.46,
+      "smoothedAvg": 4.459,
+      "top4Rate": 0.5233,
+      "winRate": 0.1057,
+      "games": 42244,
+      "tier": "A",
+      "strengthScore": 4.1,
+      "bisItems": [
+        "圣盾使的誓约",
+        "圣盾使的誓约",
+        "圣盾使的誓约"
+      ]
+    },
+    {
+      "unitId": "DA_Yuumi19",
+      "name": "悠米",
+      "cost": 4,
+      "avgPlace": 4.46,
+      "smoothedAvg": 4.461,
+      "top4Rate": 0.5054,
+      "winRate": 0.1254,
+      "games": 150708,
+      "tier": "B",
+      "strengthScore": 3.9,
+      "bisItems": [
+        "莫雷洛秘典",
+        "舞者纹章",
+        "虚空之杖"
+      ]
+    },
+    {
+      "unitId": "DA_Braum19",
+      "name": "布隆",
+      "cost": 3,
+      "avgPlace": 4.47,
+      "smoothedAvg": 4.465,
+      "top4Rate": 0.5046,
+      "winRate": 0.1259,
+      "games": 153280,
+      "tier": "B",
+      "strengthScore": 3.5,
+      "bisItems": [
+        "冕卫",
+        "石像鬼石板甲",
+        "振奋盔甲"
+      ]
+    },
+    {
+      "unitId": "DA_KSante19",
+      "name": "奎桑提",
+      "cost": 3,
+      "avgPlace": 4.47,
+      "smoothedAvg": 4.471,
+      "top4Rate": 0.4999,
+      "winRate": 0.1404,
+      "games": 346217,
+      "tier": "B",
+      "strengthScore": 2.9,
+      "bisItems": [
+        "薄暮法袍",
+        "圣盾使的誓约",
+        "日炎斗篷"
+      ]
+    },
+    {
+      "unitId": "DA_Swain19",
+      "name": "斯维因",
+      "cost": 3,
+      "avgPlace": 4.47,
+      "smoothedAvg": 4.474,
+      "top4Rate": 0.5075,
+      "winRate": 0.1174,
+      "games": 191730,
+      "tier": "B",
+      "strengthScore": 2.6,
+      "bisItems": [
+        "石像鬼石板甲",
+        "振奋盔甲",
+        "狂徒铠甲"
+      ]
+    },
+    {
+      "unitId": "DA_Jhin19",
+      "name": "烬",
+      "cost": 4,
+      "avgPlace": 4.48,
+      "smoothedAvg": 4.478,
+      "top4Rate": 0.4956,
+      "winRate": 0.1313,
+      "games": 54782,
+      "tier": "B",
+      "strengthScore": 2.2,
+      "bisItems": [
+        "无尽之刃",
+        "最后的轻语",
+        "舞者纹章"
+      ]
+    },
+    {
+      "unitId": "DA_Yasuo19",
+      "name": "亚索",
+      "cost": 4,
+      "avgPlace": 4.48,
+      "smoothedAvg": 4.481,
+      "top4Rate": 0.5017,
+      "winRate": 0.1394,
+      "games": 34393,
+      "tier": "B",
+      "strengthScore": 1.9,
+      "bisItems": [
+        "正义之手",
+        "无尽之刃",
+        "斯特拉克的挑战护手"
+      ]
+    },
+    {
+      "unitId": "DA_Wukong19",
+      "name": "孙悟空",
+      "cost": 4,
+      "avgPlace": 4.48,
+      "smoothedAvg": 4.482,
+      "top4Rate": 0.4921,
+      "winRate": 0.1477,
+      "games": 33195,
+      "tier": "B",
+      "strengthScore": 1.8,
+      "bisItems": [
+        "冕卫",
+        "石像鬼石板甲",
+        "天祈绘卷"
+      ]
+    },
+    {
+      "unitId": "DA_Thresh19",
+      "name": "锤石",
+      "cost": 4,
+      "avgPlace": 4.49,
+      "smoothedAvg": 4.488,
+      "top4Rate": 0.4939,
+      "winRate": 0.1336,
+      "games": 59446,
+      "tier": "B",
+      "strengthScore": 1.2,
+      "bisItems": [
+        "石像鬼石板甲",
+        "振奋盔甲",
+        "振奋盔甲"
+      ]
+    },
+    {
+      "unitId": "DA_Jax19",
+      "name": "贾克斯",
+      "cost": 2,
+      "avgPlace": 4.5,
+      "smoothedAvg": 4.499,
+      "top4Rate": 0.4956,
+      "winRate": 0.164,
+      "games": 85467,
+      "tier": "B",
+      "strengthScore": 0.1,
+      "bisItems": [
+        "饮血剑",
+        "朔极之矛",
+        "泰坦的坚决"
+      ]
+    },
+    {
+      "unitId": "DA_Shyvana19",
+      "name": "希瓦娜",
+      "cost": 4,
+      "avgPlace": 4.5,
+      "smoothedAvg": 4.5,
+      "top4Rate": 0.4976,
+      "winRate": 0.1086,
+      "games": 100669,
+      "tier": "B",
+      "strengthScore": 0,
+      "bisItems": [
+        "石像鬼石板甲",
+        "振奋盔甲",
+        "狂徒铠甲"
+      ]
+    },
+    {
+      "unitId": "DA_Illaoi19",
+      "name": "俄洛伊",
+      "cost": 2,
+      "avgPlace": 4.5,
+      "smoothedAvg": 4.502,
+      "top4Rate": 0.4947,
+      "winRate": 0.1408,
+      "games": 164712,
+      "tier": "B",
+      "strengthScore": -0.2,
+      "bisItems": [
+        "圣盾使的誓约",
+        "振奋盔甲",
+        "坚定之心"
+      ]
+    },
+    {
+      "unitId": "DA_Garen19",
+      "name": "盖伦",
+      "cost": 4,
+      "avgPlace": 4.51,
+      "smoothedAvg": 4.511,
+      "top4Rate": 0.4918,
+      "winRate": 0.1371,
+      "games": 163019,
+      "tier": "B",
+      "strengthScore": -1.1,
+      "bisItems": [
+        "石像鬼石板甲",
+        "斯特拉克的挑战护手",
+        "斯特拉克的挑战护手"
+      ]
+    },
+    {
+      "unitId": "DA_Jinx19",
+      "name": "金克丝",
+      "cost": 4,
+      "avgPlace": 4.52,
+      "smoothedAvg": 4.517,
+      "top4Rate": 0.4948,
+      "winRate": 0.1065,
+      "games": 93381,
+      "tier": "B",
+      "strengthScore": -1.7,
+      "bisItems": [
+        "鬼索的狂暴之刃",
+        "无尽之刃",
+        "强袭者的链枷"
+      ]
+    },
+    {
+      "unitId": "DA_Galio19",
+      "name": "加里奥",
+      "cost": 3,
+      "avgPlace": 4.52,
+      "smoothedAvg": 4.523,
+      "top4Rate": 0.496,
+      "winRate": 0.1162,
+      "games": 313975,
+      "tier": "B",
+      "strengthScore": -2.3,
+      "bisItems": [
+        "石像鬼石板甲",
+        "振奋盔甲",
+        "狂徒铠甲"
+      ]
+    },
+    {
+      "unitId": "DA_Amumu19",
+      "name": "阿木木",
+      "cost": 3,
+      "avgPlace": 4.53,
+      "smoothedAvg": 4.527,
+      "top4Rate": 0.4939,
+      "winRate": 0.1404,
+      "games": 44438,
+      "tier": "B",
+      "strengthScore": -2.7,
+      "bisItems": [
+        "冕卫",
+        "石像鬼石板甲",
+        "振奋盔甲"
+      ]
+    },
+    {
+      "unitId": "DA_Taric19",
+      "name": "塔里克",
+      "cost": 1,
+      "avgPlace": 4.53,
+      "smoothedAvg": 4.527,
+      "top4Rate": 0.5103,
+      "winRate": 0.0853,
+      "games": 93677,
+      "tier": "B",
+      "strengthScore": -2.7,
+      "bisItems": [
+        "石像鬼石板甲",
+        "振奋盔甲",
+        "狂徒铠甲"
+      ]
+    },
+    {
+      "unitId": "DA_Bard19",
+      "name": "巴德",
+      "cost": 3,
+      "avgPlace": 4.53,
+      "smoothedAvg": 4.531,
+      "top4Rate": 0.5018,
+      "winRate": 0.0991,
+      "games": 122869,
+      "tier": "B",
+      "strengthScore": -3.1,
+      "bisItems": [
+        "蓝霸符",
+        "莫雷洛秘典",
+        "虚空之杖"
+      ]
+    },
+    {
+      "unitId": "DA_Syndra19",
+      "name": "辛德拉",
+      "cost": 3,
+      "avgPlace": 4.53,
+      "smoothedAvg": 4.533,
+      "top4Rate": 0.505,
+      "winRate": 0.0879,
+      "games": 31306,
+      "tier": "B",
+      "strengthScore": -3.3,
+      "bisItems": [
+        "大天使之杖",
+        "巨人杀手",
+        "珠光护手"
+      ]
+    },
+    {
+      "unitId": "DA_Ashe19",
+      "name": "艾希",
+      "cost": 2,
+      "avgPlace": 4.54,
+      "smoothedAvg": 4.536,
+      "top4Rate": 0.5089,
+      "winRate": 0.064,
+      "games": 22178,
+      "tier": "B",
+      "strengthScore": -3.6,
+      "bisItems": [
+        "死亡之刃",
+        "死亡之刃",
+        "死亡之刃"
+      ]
+    },
+    {
+      "unitId": "DA_Lucian19",
+      "name": "卢锡安",
+      "cost": 2,
+      "avgPlace": 4.55,
+      "smoothedAvg": 4.554,
+      "top4Rate": 0.4859,
+      "winRate": 0.1207,
+      "games": 197016,
+      "tier": "B",
+      "strengthScore": -5.4,
+      "bisItems": [
+        "无尽之刃",
+        "舞者纹章",
+        "朔极之矛"
+      ]
+    },
+    {
+      "unitId": "DA_Lulu19",
+      "name": "璐璐",
+      "cost": 2,
+      "avgPlace": 4.56,
+      "smoothedAvg": 4.564,
+      "top4Rate": 0.4959,
+      "winRate": 0.0987,
+      "games": 30708,
+      "tier": "B",
+      "strengthScore": -6.4,
+      "bisItems": [
+        "大天使之杖",
+        "蓝霸符",
+        "朔极之矛"
+      ]
+    },
+    {
+      "unitId": "DA_19_Ahri",
+      "name": "阿狸",
+      "cost": 4,
+      "avgPlace": 4.57,
+      "smoothedAvg": 4.574,
+      "top4Rate": 0.4814,
+      "winRate": 0.1287,
+      "games": 118907,
+      "tier": "B",
+      "strengthScore": -7.4,
+      "bisItems": [
+        "珠光护手",
+        "舞者纹章",
+        "朔极之矛"
+      ]
+    },
+    {
+      "unitId": "DA_Annie19",
+      "name": "安妮",
+      "cost": 2,
+      "avgPlace": 4.59,
+      "smoothedAvg": 4.586,
+      "top4Rate": 0.4872,
+      "winRate": 0.0938,
+      "games": 108666,
+      "tier": "B",
+      "strengthScore": -8.6,
+      "bisItems": [
+        "冕卫",
+        "石像鬼石板甲",
+        "石像鬼石板甲"
+      ]
+    },
+    {
+      "unitId": "DA_Viego19",
+      "name": "佛耶戈",
+      "cost": 3,
+      "avgPlace": 4.6,
+      "smoothedAvg": 4.601,
+      "top4Rate": 0.4755,
+      "winRate": 0.1195,
+      "games": 61347,
+      "tier": "B",
+      "strengthScore": -10.1,
+      "bisItems": [
+        "死亡之刃",
+        "巨人杀手",
+        "无尽之刃"
+      ]
+    },
+    {
+      "unitId": "DA_Yone19",
+      "name": "永恩",
+      "cost": 4,
+      "avgPlace": 4.6,
+      "smoothedAvg": 4.602,
+      "top4Rate": 0.4768,
+      "winRate": 0.1168,
+      "games": 98771,
+      "tier": "B",
+      "strengthScore": -10.2,
+      "bisItems": [
+        "饮血剑",
+        "夜之锋刃",
+        "泰坦的坚决"
+      ]
+    },
+    {
+      "unitId": "DA_Xayah19",
+      "name": "霞",
+      "cost": 4,
+      "avgPlace": 4.61,
+      "smoothedAvg": 4.608,
+      "top4Rate": 0.4703,
+      "winRate": 0.1321,
+      "games": 45726,
+      "tier": "B",
+      "strengthScore": -10.8,
+      "bisItems": [
+        "天祈绘卷",
+        "无尽之刃",
+        "朔极之矛"
+      ]
+    },
+    {
+      "unitId": "DA_Aphelios19",
+      "name": "厄斐琉斯",
+      "cost": 5,
+      "avgPlace": 4.62,
+      "smoothedAvg": 4.624,
+      "top4Rate": 0.4663,
+      "winRate": 0.1102,
+      "games": 60241,
+      "tier": "B",
+      "strengthScore": -12.4,
+      "bisItems": [
+        "鬼索的狂暴之刃",
+        "无尽之刃",
+        "强袭者的链枷"
+      ]
+    },
+    {
+      "unitId": "DA_Karthus19",
+      "name": "卡尔萨斯",
+      "cost": 2,
+      "avgPlace": 4.64,
+      "smoothedAvg": 4.642,
+      "top4Rate": 0.469,
+      "winRate": 0.1202,
+      "games": 31176,
+      "tier": "B",
+      "strengthScore": -14.2,
+      "bisItems": [
+        "蓝霸符",
+        "珠光护手",
+        "强袭者的链枷"
+      ]
+    },
+    {
+      "unitId": "DA_Ziggs19",
+      "name": "吉格斯",
+      "cost": 1,
+      "avgPlace": 4.64,
+      "smoothedAvg": 4.643,
+      "top4Rate": 0.4805,
+      "winRate": 0.0949,
+      "games": 46351,
+      "tier": "C",
+      "strengthScore": -14.3,
+      "bisItems": [
+        "巨人杀手",
+        "鬼索的狂暴之刃",
+        "灭世者的死亡之帽"
+      ]
+    },
+    {
+      "unitId": "DA_Malzahar19",
+      "name": "玛尔扎哈",
+      "cost": 3,
+      "avgPlace": 4.67,
+      "smoothedAvg": 4.666,
+      "top4Rate": 0.4654,
+      "winRate": 0.1171,
+      "games": 33095,
+      "tier": "C",
+      "strengthScore": -16.6,
+      "bisItems": [
+        "大天使之杖",
+        "珠光护手",
+        "强袭者的链枷"
+      ]
+    },
+    {
+      "unitId": "DA_Alune19",
+      "name": "拉露恩",
+      "cost": 4,
+      "avgPlace": 4.68,
+      "smoothedAvg": 4.679,
+      "top4Rate": 0.4589,
+      "winRate": 0.1169,
+      "games": 101972,
+      "tier": "C",
+      "strengthScore": -17.9,
+      "bisItems": [
+        "适应性头盔",
+        "莫雷洛秘典",
+        "虚空之杖"
+      ]
+    },
+    {
+      "unitId": "DA_Samira19",
+      "name": "莎弥拉",
+      "cost": 2,
+      "avgPlace": 4.69,
+      "smoothedAvg": 4.691,
+      "top4Rate": 0.475,
+      "winRate": 0.1107,
+      "games": 23513,
+      "tier": "C",
+      "strengthScore": -19.1,
+      "bisItems": [
+        "最后的轻语",
+        "朔极之矛",
+        "强袭者的链枷"
+      ]
+    },
+    {
+      "unitId": "DA_Briar19",
+      "name": "贝蕾亚",
+      "cost": 3,
+      "avgPlace": 4.71,
+      "smoothedAvg": 4.711,
+      "top4Rate": 0.458,
+      "winRate": 0.106,
+      "games": 15885,
+      "tier": "C",
+      "strengthScore": -21.1,
+      "bisItems": [
+        "死亡之刃",
+        "无尽之刃",
+        "泰坦的坚决"
+      ]
+    },
+    {
+      "unitId": "DA_Senna19",
+      "name": "赛娜",
+      "cost": 3,
+      "avgPlace": 4.73,
+      "smoothedAvg": 4.732,
+      "top4Rate": 0.4527,
+      "winRate": 0.1305,
+      "games": 26810,
+      "tier": "C",
+      "strengthScore": -23.2,
+      "bisItems": [
+        "无尽之刃",
+        "朔极之矛",
+        "朔极之矛"
+      ]
+    },
+    {
+      "unitId": "DA_Camille19",
+      "name": "卡蜜尔",
+      "cost": 2,
+      "avgPlace": 4.74,
+      "smoothedAvg": 4.735,
+      "top4Rate": 0.4581,
+      "winRate": 0.0881,
+      "games": 10692,
+      "tier": "C",
+      "strengthScore": -23.5,
+      "bisItems": []
+    },
+    {
+      "unitId": "DA_Kayn19",
+      "name": "凯隐",
+      "cost": 1,
+      "avgPlace": 4.77,
+      "smoothedAvg": 4.767,
+      "top4Rate": 0.4466,
+      "winRate": 0.0967,
+      "games": 59898,
+      "tier": "C",
+      "strengthScore": -26.7,
+      "bisItems": [
+        "正义之手",
+        "无尽之刃",
+        "斯特拉克的挑战护手"
+      ]
+    },
+    {
+      "unitId": "DA_Tristana19",
+      "name": "崔丝塔娜",
+      "cost": 2,
+      "avgPlace": 4.78,
+      "smoothedAvg": 4.774,
+      "top4Rate": 0.4419,
+      "winRate": 0.1382,
+      "games": 14583,
+      "tier": "C",
+      "strengthScore": -27.4,
+      "bisItems": []
+    },
+    {
+      "unitId": "DA_Elise19",
+      "name": "伊莉丝",
+      "cost": 1,
+      "avgPlace": 4.83,
+      "smoothedAvg": 4.83,
+      "top4Rate": 0.4323,
+      "winRate": 0.1019,
+      "games": 37188,
+      "tier": "C",
+      "strengthScore": -33,
+      "bisItems": [
+        "正义之手",
+        "珠光护手",
+        "强袭者的链枷"
+      ]
+    },
+    {
+      "unitId": "DA_Kobuko19",
+      "name": "可酷伯",
+      "cost": 1,
+      "avgPlace": 4.88,
+      "smoothedAvg": 4.87,
+      "top4Rate": 0.4259,
+      "winRate": 0.1351,
+      "games": 13718,
+      "tier": "C",
+      "strengthScore": -37,
+      "bisItems": [
+        "石像鬼石板甲",
+        "石像鬼石板甲",
+        "振奋盔甲"
+      ]
+    },
+    {
+      "unitId": "DA_Neeko19",
+      "name": "妮蔻",
+      "cost": 1,
+      "avgPlace": 4.89,
+      "smoothedAvg": 4.88,
+      "top4Rate": 0.4316,
+      "winRate": 0.1042,
+      "games": 17386,
+      "tier": "C",
+      "strengthScore": -38,
+      "bisItems": [
+        "珠光护手",
+        "灭世者的死亡之帽",
+        "强袭者的链枷"
+      ]
+    },
+    {
+      "unitId": "DA_Sett19",
+      "name": "瑟提",
+      "cost": 1,
+      "avgPlace": 4.89,
+      "smoothedAvg": 4.887,
+      "top4Rate": 0.4245,
+      "winRate": 0.0966,
+      "games": 59690,
+      "tier": "C",
+      "strengthScore": -38.7,
+      "bisItems": [
+        "死亡之刃",
+        "正义之手",
+        "无尽之刃"
+      ]
+    },
+    {
+      "unitId": "DA_Lux19",
+      "name": "拉克丝",
+      "cost": 2,
+      "avgPlace": 4.9,
+      "smoothedAvg": 4.896,
+      "top4Rate": 0.4269,
+      "winRate": 0.0986,
+      "games": 14075,
+      "tier": "C",
+      "strengthScore": -39.6,
+      "bisItems": [
+        "大天使之杖",
+        "珠光护手",
+        "强袭者的链枷"
+      ]
+    },
+    {
+      "unitId": "DA_Renekton19",
+      "name": "雷克顿",
+      "cost": 2,
+      "avgPlace": 4.91,
+      "smoothedAvg": 4.9,
+      "top4Rate": 0.4316,
+      "winRate": 0.0905,
+      "games": 21755,
+      "tier": "C",
+      "strengthScore": -40,
+      "bisItems": [
+        "适应性头盔",
+        "适应性头盔",
+        "正义之手"
+      ]
+    },
+    {
+      "unitId": "DA_Ezreal19",
+      "name": "伊泽瑞尔",
+      "cost": 2,
+      "avgPlace": 4.92,
+      "smoothedAvg": 4.917,
+      "top4Rate": 0.4187,
+      "winRate": 0.0823,
+      "games": 43298,
+      "tier": "C",
+      "strengthScore": -41.7,
+      "bisItems": [
+        "蓝霸符",
+        "死亡之刃",
+        "死亡之刃"
+      ]
+    },
+    {
+      "unitId": "DA_RenataGlasc19",
+      "name": "烈娜塔·戈拉斯克",
+      "cost": 2,
+      "avgPlace": 4.93,
+      "smoothedAvg": 4.925,
+      "top4Rate": 0.4197,
+      "winRate": 0.1203,
+      "games": 14650,
+      "tier": "C",
+      "strengthScore": -42.5,
+      "bisItems": [
+        "大天使之杖",
+        "蓝霸符",
+        "海克斯科技枪刃"
+      ]
+    },
+    {
+      "unitId": "DA_Katarina19",
+      "name": "卡特琳娜",
+      "cost": 1,
+      "avgPlace": 5.21,
+      "smoothedAvg": 5.169,
+      "top4Rate": 0.3673,
+      "winRate": 0.1046,
+      "games": 4571,
+      "tier": "C",
+      "strengthScore": -60,
+      "bisItems": [
+        "夜之锋刃",
+        "正义之手",
+        "珠光护手"
+      ]
+    },
+    {
+      "unitId": "DA_Zoe19",
+      "name": "佐伊",
+      "cost": 1,
+      "avgPlace": 5.22,
+      "smoothedAvg": 5.194,
+      "top4Rate": 0.3746,
+      "winRate": 0.0657,
+      "games": 6989,
+      "tier": "C",
+      "strengthScore": -60,
+      "bisItems": []
+    },
+    {
+      "unitId": "DA_Varus19",
+      "name": "韦鲁斯",
+      "cost": 1,
+      "avgPlace": 5.28,
+      "smoothedAvg": 5.208,
+      "top4Rate": 0.365,
+      "winRate": 0.0563,
+      "games": 3145,
+      "tier": "C",
+      "strengthScore": -60,
+      "bisItems": []
+    },
+    {
+      "unitId": "DA_Yunara19",
+      "name": "芸阿娜",
+      "cost": 1,
+      "avgPlace": 5.44,
+      "smoothedAvg": 5.402,
+      "top4Rate": 0.3297,
+      "winRate": 0.0793,
+      "games": 7477,
+      "tier": "C",
+      "strengthScore": -60,
+      "bisItems": [
+        "巨人杀手",
+        "鬼索的狂暴之刃",
+        "海妖之怒"
+      ]
+    }
+  ],
+  "compRankings": [
+    {
+      "id": "431004",
+      "name": "古典乐 锤石",
+      "tier": "S",
+      "avgPlace": 4.08,
+      "smoothedAvg": 4.075,
+      "top4Rate": 0.5763,
+      "winRate": 0.1734,
+      "pickRate": 0.48,
+      "games": 2515249,
+      "levelling": "Fast 8",
+      "unitIds": [
+        "DA_Galio19",
+        "DA_Jhin19",
+        "DA_KSante19",
+        "DA_Lucian19",
+        "DA_Mel19",
+        "DA_Nasus19",
+        "DA_Smeech19",
+        "DA_Thresh19",
+        "DA_Vladimir19"
+      ],
+      "traits": [
+        {
+          "name": "古典乐",
+          "count": 4
+        },
+        {
+          "name": "爵士乐",
+          "count": 3
+        },
+        {
+          "name": "法师",
+          "count": 2
+        },
+        {
+          "name": "护卫",
+          "count": 2
+        },
+        {
+          "name": "安可",
+          "count": 2
+        },
+        {
+          "name": "主唱",
+          "count": 2
+        },
+        {
+          "name": "心之钢",
+          "count": 1
+        },
+        {
+          "name": "R&B",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Jhin19",
+        "DA_Vladimir19"
+      ],
+      "coreTankIds": [
+        "DA_Thresh19",
+        "DA_Galio19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Thresh19",
+          "items": [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "振奋盔甲"
+          ],
+          "avgPlace": 3.93
+        },
+        {
+          "unitId": "DA_Jhin19",
+          "items": [
+            "无尽之刃",
+            "最后的轻语",
+            "舞者纹章"
+          ],
+          "avgPlace": 3.06
+        },
+        {
+          "unitId": "DA_Vladimir19",
+          "items": [
+            "蓝霸符",
+            "莫雷洛秘典",
+            "舞者纹章"
+          ],
+          "avgPlace": 2.78
+        },
+        {
+          "unitId": "DA_Mel19",
+          "items": [
+            "红霸符",
+            "朔极之矛",
+            "虚空之杖"
+          ],
+          "avgPlace": 3.67
+        }
+      ]
+    },
+    {
+      "id": "431001",
+      "name": "五杀乐队 莫德凯撒",
+      "tier": "S",
+      "avgPlace": 4.08,
+      "smoothedAvg": 4.079,
+      "top4Rate": 0.5757,
+      "winRate": 0.1612,
+      "pickRate": 0.24,
+      "games": 1267189,
+      "levelling": "Fast 9",
+      "unitIds": [
+        "DA_Garen19",
+        "DA_Karthus19",
+        "DA_Mel19",
+        "DA_Mordekaiser19",
+        "DA_Nidalee19",
+        "DA_Olaf19",
+        "DA_Rell19",
+        "DA_Viego19",
+        "DA_Yorick19"
+      ],
+      "traits": [
+        {
+          "name": "五杀乐队",
+          "count": 5
+        },
+        {
+          "name": "编舞师",
+          "count": 3
+        },
+        {
+          "name": "法师",
+          "count": 2
+        },
+        {
+          "name": "主宰",
+          "count": 2
+        },
+        {
+          "name": "R&B",
+          "count": 2
+        },
+        {
+          "name": "合成器浪潮",
+          "count": 1
+        },
+        {
+          "name": "马里亚奇",
+          "count": 1
+        },
+        {
+          "name": "节奏大师",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Mordekaiser19",
+        "DA_Nidalee19"
+      ],
+      "coreTankIds": [
+        "DA_Garen19",
+        "DA_Yorick19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Mordekaiser19",
+          "items": [
+            "夜之锋刃",
+            "鬼索的狂暴之刃",
+            "舞者纹章"
+          ],
+          "avgPlace": 3.79
+        },
+        {
+          "unitId": "DA_Garen19",
+          "items": [
+            "冕卫",
+            "斯特拉克的挑战护手",
+            "斯特拉克的挑战护手"
+          ],
+          "avgPlace": 3.63
+        },
+        {
+          "unitId": "DA_Nidalee19",
+          "items": [
+            "正义之手",
+            "珠光护手",
+            "五杀乐队纹章"
+          ],
+          "avgPlace": 3.15
+        },
+        {
+          "unitId": "DA_Yorick19",
+          "items": [
+            "棘刺背心",
+            "石像鬼石板甲",
+            "振奋盔甲"
+          ],
+          "avgPlace": 3.5
+        }
+      ]
+    },
+    {
+      "id": "431000",
+      "name": "主宰 艾希",
+      "tier": "S",
+      "avgPlace": 4.08,
+      "smoothedAvg": 4.08,
+      "top4Rate": 0.5968,
+      "winRate": 0.1094,
+      "pickRate": 0.23,
+      "games": 1171718,
+      "levelling": "lvl 6",
+      "unitIds": [
+        "DA_Annie19",
+        "DA_Ashe19",
+        "DA_Lulu19",
+        "DA_Syndra19",
+        "DA_Taric19",
+        "DA_Yorick19",
+        "DA_Zac19",
+        "DA_Ziggs19"
+      ],
+      "traits": [
+        {
+          "name": "主宰",
+          "count": 4
+        },
+        {
+          "name": "法师",
+          "count": 2
+        },
+        {
+          "name": "编舞师",
+          "count": 2
+        },
+        {
+          "name": "高能流行",
+          "count": 2
+        },
+        {
+          "name": "迅击鼓手",
+          "count": 2
+        },
+        {
+          "name": "海之歌",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Lulu19",
+        "DA_Ashe19"
+      ],
+      "coreTankIds": [
+        "DA_Annie19",
+        "DA_Taric19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Annie19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "石像鬼石板甲"
+          ],
+          "avgPlace": 4.04
+        },
+        {
+          "unitId": "DA_Lulu19",
+          "items": [
+            "大天使之杖",
+            "蓝霸符",
+            "朔极之矛"
+          ],
+          "avgPlace": 3.84
+        },
+        {
+          "unitId": "DA_Ashe19",
+          "items": [
+            "死亡之刃",
+            "死亡之刃",
+            "死亡之刃"
+          ],
+          "avgPlace": 3.48
+        },
+        {
+          "unitId": "DA_Taric19",
+          "items": [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 4.55
+        }
+      ]
+    },
+    {
+      "id": "431022",
+      "name": "花式射手 德莱文",
+      "tier": "S",
+      "avgPlace": 4.09,
+      "smoothedAvg": 4.086,
+      "top4Rate": 0.5696,
+      "winRate": 0.1712,
+      "pickRate": 0.44,
+      "games": 2282002,
+      "levelling": "lvl 7",
+      "unitIds": [
+        "DA_Braum19",
+        "DA_Draven19",
+        "DA_Illaoi19",
+        "DA_Kaisa19",
+        "DA_Olaf19",
+        "DA_Swain19",
+        "DA_Vayne19"
+      ],
+      "traits": [
+        {
+          "name": "摇滚恶魔",
+          "count": 3
+        },
+        {
+          "name": "大触打击乐",
+          "count": 3
+        },
+        {
+          "name": "K/DA",
+          "count": 3
+        },
+        {
+          "name": "花式射手",
+          "count": 3
+        },
+        {
+          "name": "主唱",
+          "count": 2
+        },
+        {
+          "name": "主宰",
+          "count": 2
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Draven19",
+        "DA_Kaisa19"
+      ],
+      "coreTankIds": [
+        "DA_Braum19",
+        "DA_Swain19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Draven19",
+          "items": [
+            "无尽之刃",
+            "朔极之矛",
+            "强袭者的链枷"
+          ],
+          "avgPlace": 3.85
+        },
+        {
+          "unitId": "DA_Braum19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "振奋盔甲"
+          ],
+          "avgPlace": 3.78
+        },
+        {
+          "unitId": "DA_Kaisa19",
+          "items": [
+            "巨人杀手",
+            "鬼索的狂暴之刃",
+            "海妖之怒"
+          ],
+          "avgPlace": 3.53
+        },
+        {
+          "unitId": "DA_Swain19",
+          "items": [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 4.08
+        }
+      ]
+    },
+    {
+      "id": "431003",
+      "name": "护卫 凯南",
+      "tier": "S",
+      "avgPlace": 4.1,
+      "smoothedAvg": 4.104,
+      "top4Rate": 0.5734,
+      "winRate": 0.165,
+      "pickRate": 0.01,
+      "games": 53070,
+      "levelling": "lvl 5",
+      "unitIds": [
+        "DA_Jax19",
+        "DA_KSante19",
+        "DA_Kennen19",
+        "DA_Leona19",
+        "DA_Lillia19",
+        "DA_Nasus19",
+        "DA_Seraphine19_Indie",
+        "DA_Vi19"
+      ],
+      "traits": [
+        {
+          "name": "护卫",
+          "count": 6
+        },
+        {
+          "name": "K/DA",
+          "count": 3
+        },
+        {
+          "name": "电子舞曲",
+          "count": 2
+        },
+        {
+          "name": "心之钢",
+          "count": 1
+        },
+        {
+          "name": "超级巨星",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Jax19",
+        "DA_Seraphine19_Indie"
+      ],
+      "coreTankIds": [
+        "DA_Nasus19",
+        "DA_Kennen19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Jax19",
+          "items": [
+            "饮血剑",
+            "朔极之矛",
+            "泰坦的坚决"
+          ],
+          "avgPlace": 4.1
+        },
+        {
+          "unitId": "DA_Seraphine19_Indie",
+          "items": [
+            "珠光护手",
+            "莫雷洛秘典",
+            "虚空之杖"
+          ],
+          "avgPlace": 3.27
+        },
+        {
+          "unitId": "DA_Nasus19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 3
+        },
+        {
+          "unitId": "DA_Kennen19",
+          "items": [
+            "正义之手",
+            "正义之手",
+            "珠光护手"
+          ],
+          "avgPlace": 3.2
+        }
+      ]
+    },
+    {
+      "id": "431010",
+      "name": "非主流 奇亚娜",
+      "tier": "S",
+      "avgPlace": 4.13,
+      "smoothedAvg": 4.13,
+      "top4Rate": 0.5761,
+      "winRate": 0.1424,
+      "pickRate": 0.4,
+      "games": 2087036,
+      "levelling": "lvl 6",
+      "unitIds": [
+        "DA_Ekko19",
+        "DA_Evelynn19",
+        "DA_Gragas19",
+        "DA_Graves19",
+        "DA_KSante19",
+        "DA_Kennen19",
+        "DA_Qiyana19"
+      ],
+      "traits": [
+        {
+          "name": "K/DA",
+          "count": 5
+        },
+        {
+          "name": "非主流",
+          "count": 3
+        },
+        {
+          "name": "真实伤害",
+          "count": 3
+        },
+        {
+          "name": "护卫",
+          "count": 2
+        },
+        {
+          "name": "主宰",
+          "count": 2
+        },
+        {
+          "name": "心之钢",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Qiyana19",
+        "DA_Evelynn19"
+      ],
+      "coreTankIds": [
+        "DA_Gragas19",
+        "DA_Ekko19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Qiyana19",
+          "items": [
+            "夜之锋刃",
+            "正义之手",
+            "正义之手"
+          ],
+          "avgPlace": 3.94
+        },
+        {
+          "unitId": "DA_Evelynn19",
+          "items": [
+            "纳什之牙",
+            "灭世者的死亡之帽",
+            "强袭者的链枷"
+          ],
+          "avgPlace": 3.39
+        },
+        {
+          "unitId": "DA_Gragas19",
+          "items": [
+            "薄暮法袍",
+            "离子火花",
+            "日炎斗篷"
+          ],
+          "avgPlace": 3.13
+        },
+        {
+          "unitId": "DA_Ekko19",
+          "items": [
+            "薄暮法袍",
+            "离子火花",
+            "日炎斗篷"
+          ],
+          "avgPlace": 2.86
+        }
+      ]
+    },
+    {
+      "id": "431005",
+      "name": "护卫 贾克斯",
+      "tier": "S",
+      "avgPlace": 4.16,
+      "smoothedAvg": 4.16,
+      "top4Rate": 0.5584,
+      "winRate": 0.184,
+      "pickRate": 0.42,
+      "games": 2197140,
+      "levelling": "lvl 6",
+      "unitIds": [
+        "DA_Jax19",
+        "DA_KSante19",
+        "DA_Kennen19",
+        "DA_Leona19",
+        "DA_Lillia19",
+        "DA_Nasus19",
+        "DA_Seraphine19_Indie",
+        "DA_Vi19"
+      ],
+      "traits": [
+        {
+          "name": "护卫",
+          "count": 6
+        },
+        {
+          "name": "K/DA",
+          "count": 3
+        },
+        {
+          "name": "电子舞曲",
+          "count": 2
+        },
+        {
+          "name": "心之钢",
+          "count": 1
+        },
+        {
+          "name": "超级巨星",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Jax19",
+        "DA_Seraphine19_Indie"
+      ],
+      "coreTankIds": [
+        "DA_Nasus19",
+        "DA_Lillia19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Jax19",
+          "items": [
+            "饮血剑",
+            "朔极之矛",
+            "泰坦的坚决"
+          ],
+          "avgPlace": 4.18
+        },
+        {
+          "unitId": "DA_Seraphine19_Indie",
+          "items": [
+            "莫雷洛秘典",
+            "朔极之矛",
+            "虚空之杖"
+          ],
+          "avgPlace": 3.64
+        },
+        {
+          "unitId": "DA_Nasus19",
+          "items": [
+            "冕卫",
+            "振奋盔甲",
+            "泰坦的坚决"
+          ],
+          "avgPlace": 3.1
+        },
+        {
+          "unitId": "DA_Lillia19",
+          "items": [
+            "负极斗篷"
+          ],
+          "avgPlace": 3.84
+        }
+      ]
+    },
+    {
+      "id": "431008",
+      "name": "舞者 佛耶戈",
+      "tier": "S",
+      "avgPlace": 4.16,
+      "smoothedAvg": 4.163,
+      "top4Rate": 0.5664,
+      "winRate": 0.1287,
+      "pickRate": 0.12,
+      "games": 603544,
+      "levelling": "lvl 7",
+      "unitIds": [
+        "DA_Amumu19",
+        "DA_Briar19",
+        "DA_Camille19",
+        "DA_Kayn19",
+        "DA_Viego19",
+        "DA_Yasuo19",
+        "DA_Yone19"
+      ],
+      "traits": [
+        {
+          "name": "舞者",
+          "count": 6
+        },
+        {
+          "name": "EMO",
+          "count": 1
+        },
+        {
+          "name": "心之钢",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Viego19",
+        "DA_Yasuo19"
+      ],
+      "coreTankIds": [
+        "DA_Amumu19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Amumu19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "振奋盔甲"
+          ],
+          "avgPlace": 4.08
+        },
+        {
+          "unitId": "DA_Viego19",
+          "items": [
+            "死亡之刃",
+            "巨人杀手",
+            "无尽之刃"
+          ],
+          "avgPlace": 3.32
+        },
+        {
+          "unitId": "DA_Yasuo19",
+          "items": [
+            "正义之手",
+            "无尽之刃",
+            "斯特拉克的挑战护手"
+          ],
+          "avgPlace": 3.57
+        },
+        {
+          "unitId": "DA_Briar19",
+          "items": [
+            "死亡之刃",
+            "无尽之刃",
+            "泰坦的坚决"
+          ],
+          "avgPlace": 2.81
+        }
+      ]
+    },
+    {
+      "id": "431006",
+      "name": "海之歌 扎克",
+      "tier": "S",
+      "avgPlace": 4.17,
+      "smoothedAvg": 4.172,
+      "top4Rate": 0.567,
+      "winRate": 0.1361,
+      "pickRate": 0.07,
+      "games": 349045,
+      "levelling": "Fast 8",
+      "unitIds": [
+        "DA_Graves19",
+        "DA_Illaoi19",
+        "DA_Pyke19",
+        "DA_Renekton19",
+        "DA_Taliyah19",
+        "DA_Taric19",
+        "DA_Yuumi19",
+        "DA_Zac19",
+        "DA_Zoe19"
+      ],
+      "traits": [
+        {
+          "name": "海之歌",
+          "count": 3
+        },
+        {
+          "name": "安可",
+          "count": 2
+        },
+        {
+          "name": "主唱",
+          "count": 2
+        },
+        {
+          "name": "大触打击乐",
+          "count": 2
+        },
+        {
+          "name": "主宰",
+          "count": 2
+        },
+        {
+          "name": "非主流",
+          "count": 2
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Yuumi19",
+        "DA_Taliyah19"
+      ],
+      "coreTankIds": [
+        "DA_Zac19",
+        "DA_Illaoi19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Yuumi19",
+          "items": [
+            "莫雷洛秘典",
+            "海之歌纹章",
+            "虚空之杖"
+          ],
+          "avgPlace": 3.95
+        },
+        {
+          "unitId": "DA_Taliyah19",
+          "items": [
+            "珠光护手",
+            "灭世者的死亡之帽",
+            "朔极之矛"
+          ],
+          "avgPlace": 4.02
+        },
+        {
+          "unitId": "DA_Zac19",
+          "items": [
+            "冕卫",
+            "主唱纹章",
+            "石像鬼石板甲"
+          ],
+          "avgPlace": 3.35
+        },
+        {
+          "unitId": "DA_Graves19",
+          "items": [
+            "饮血剑",
+            "最后的轻语",
+            "斯特拉克的挑战护手"
+          ],
+          "avgPlace": 3.19
+        }
+      ]
+    },
+    {
+      "id": "431018",
+      "name": "摇滚恶魔 薇恩",
+      "tier": "S",
+      "avgPlace": 4.19,
+      "smoothedAvg": 4.193,
+      "top4Rate": 0.5718,
+      "winRate": 0.0938,
+      "pickRate": 0.07,
+      "games": 371412,
+      "levelling": "Fast 8",
+      "unitIds": [
+        "DA_Camille19",
+        "DA_Locke19",
+        "DA_Olaf19",
+        "DA_Pyke19",
+        "DA_Swain19",
+        "DA_TwistedFate19",
+        "DA_Varus19",
+        "DA_Vayne19",
+        "DA_Yorick19"
+      ],
+      "traits": [
+        {
+          "name": "摇滚恶魔",
+          "count": 7
+        },
+        {
+          "name": "主宰",
+          "count": 2
+        },
+        {
+          "name": "花式射手",
+          "count": 2
+        },
+        {
+          "name": "探戈",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Vayne19",
+        "DA_Pyke19"
+      ],
+      "coreTankIds": [
+        "DA_Yorick19",
+        "DA_Swain19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Vayne19",
+          "items": [
+            "鬼索的狂暴之刃",
+            "海妖之怒",
+            "海妖之怒"
+          ],
+          "avgPlace": 3.9
+        },
+        {
+          "unitId": "DA_Pyke19",
+          "items": [
+            "夜之锋刃",
+            "无尽之刃",
+            "斯特拉克的挑战护手"
+          ],
+          "avgPlace": 3.41
+        },
+        {
+          "unitId": "DA_Locke19",
+          "items": [
+            "夜之锋刃",
+            "离子火花",
+            "珠光护手"
+          ],
+          "avgPlace": 4
+        },
+        {
+          "unitId": "DA_Yorick19",
+          "items": [
+            "主唱纹章",
+            "石像鬼石板甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 2.56
+        }
+      ]
+    },
+    {
+      "id": "431014",
+      "name": "爵士乐 金克丝",
+      "tier": "S",
+      "avgPlace": 4.2,
+      "smoothedAvg": 4.195,
+      "top4Rate": 0.5631,
+      "winRate": 0.1253,
+      "pickRate": 0.17,
+      "games": 896804,
+      "levelling": "Fast 8",
+      "unitIds": [
+        "DA_Annie19",
+        "DA_Braum19",
+        "DA_Galio19",
+        "DA_Jinx19",
+        "DA_Lucian19",
+        "DA_Mel19",
+        "DA_Shyvana19",
+        "DA_Smeech19",
+        "DA_Yuumi19"
+      ],
+      "traits": [
+        {
+          "name": "离子火花",
+          "count": 3
+        },
+        {
+          "name": "爵士乐",
+          "count": 3
+        },
+        {
+          "name": "法师",
+          "count": 2
+        },
+        {
+          "name": "安可",
+          "count": 2
+        },
+        {
+          "name": "主唱",
+          "count": 2
+        },
+        {
+          "name": "音乐制作人",
+          "count": 2
+        },
+        {
+          "name": "大触打击乐",
+          "count": 2
+        },
+        {
+          "name": "主宰",
+          "count": 2
+        },
+        {
+          "name": "R&B",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Yuumi19",
+        "DA_Jinx19"
+      ],
+      "coreTankIds": [
+        "DA_Shyvana19",
+        "DA_Braum19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Shyvana19",
+          "items": [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 4.09
+        },
+        {
+          "unitId": "DA_Yuumi19",
+          "items": [
+            "莫雷洛秘典",
+            "朔极之矛",
+            "虚空之杖"
+          ],
+          "avgPlace": 3.69
+        },
+        {
+          "unitId": "DA_Jinx19",
+          "items": [
+            "鬼索的狂暴之刃",
+            "无尽之刃",
+            "舞者纹章"
+          ],
+          "avgPlace": 3.65
+        },
+        {
+          "unitId": "DA_Braum19",
+          "items": [
+            "心之钢纹章"
+          ],
+          "avgPlace": 3.25
+        }
+      ]
+    },
+    {
+      "id": "431007",
+      "name": "迅击鼓手 凯尔",
+      "tier": "S",
+      "avgPlace": 4.2,
+      "smoothedAvg": 4.199,
+      "top4Rate": 0.5686,
+      "winRate": 0.11,
+      "pickRate": 0.27,
+      "games": 1405546,
+      "levelling": "Fast 8",
+      "unitIds": [
+        "DA_Bard19",
+        "DA_Galio19",
+        "DA_Kayle19",
+        "DA_Locke19",
+        "DA_Mel19",
+        "DA_Olaf19",
+        "DA_Smeech19",
+        "DA_Swain19",
+        "DA_Yorick19"
+      ],
+      "traits": [
+        {
+          "name": "摇滚恶魔",
+          "count": 3
+        },
+        {
+          "name": "爵士乐",
+          "count": 3
+        },
+        {
+          "name": "五杀乐队",
+          "count": 3
+        },
+        {
+          "name": "迅击鼓手",
+          "count": 3
+        },
+        {
+          "name": "法师",
+          "count": 2
+        },
+        {
+          "name": "主唱",
+          "count": 2
+        },
+        {
+          "name": "主宰",
+          "count": 2
+        },
+        {
+          "name": "R&B",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Mel19",
+        "DA_Kayle19"
+      ],
+      "coreTankIds": [
+        "DA_Yorick19",
+        "DA_Galio19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Yorick19",
+          "items": [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 3.97
+        },
+        {
+          "unitId": "DA_Mel19",
+          "items": [
+            "莫雷洛秘典",
+            "朔极之矛",
+            "虚空之杖"
+          ],
+          "avgPlace": 3.58
+        },
+        {
+          "unitId": "DA_Kayle19",
+          "items": [
+            "鬼索的狂暴之刃",
+            "珠光护手",
+            "舞者纹章"
+          ],
+          "avgPlace": 3.31
+        },
+        {
+          "unitId": "DA_Locke19",
+          "items": [
+            "夜之锋刃",
+            "珠光护手",
+            "灭世者的死亡之帽"
+          ],
+          "avgPlace": 3.55
+        }
+      ]
+    },
+    {
+      "id": "431017",
+      "name": "天才 玛尔扎哈",
+      "tier": "S",
+      "avgPlace": 4.2,
+      "smoothedAvg": 4.199,
+      "top4Rate": 0.5555,
+      "winRate": 0.1384,
+      "pickRate": 0.19,
+      "games": 1006902,
+      "levelling": "lvl 7",
+      "unitIds": [
+        "DA_Alune19",
+        "DA_Amumu19",
+        "DA_Braum19",
+        "DA_Ekko19",
+        "DA_Lux19",
+        "DA_Malzahar19",
+        "DA_Neeko19"
+      ],
+      "traits": [
+        {
+          "name": "天才",
+          "count": 5
+        },
+        {
+          "name": "主宰",
+          "count": 2
+        },
+        {
+          "name": "EMO",
+          "count": 1
+        },
+        {
+          "name": "心之钢",
+          "count": 1
+        },
+        {
+          "name": "作曲家",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Malzahar19",
+        "DA_Alune19"
+      ],
+      "coreTankIds": [
+        "DA_Amumu19",
+        "DA_Ekko19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Malzahar19",
+          "items": [
+            "大天使之杖",
+            "珠光护手",
+            "强袭者的链枷"
+          ],
+          "avgPlace": 3.92
+        },
+        {
+          "unitId": "DA_Amumu19",
+          "items": [
+            "适应性头盔",
+            "泰坦的坚决",
+            "天才纹章"
+          ],
+          "avgPlace": 3.18
+        },
+        {
+          "unitId": "DA_Ekko19",
+          "items": [
+            "石像鬼石板甲",
+            "坚定之心",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 3.62
+        },
+        {
+          "unitId": "DA_Alune19",
+          "items": [
+            "大天使之杖",
+            "蓝霸符",
+            "莫雷洛秘典"
+          ],
+          "avgPlace": 2.95
+        }
+      ]
+    },
+    {
+      "id": "431026",
+      "name": "花式射手 薇恩",
+      "tier": "A",
+      "avgPlace": 4.22,
+      "smoothedAvg": 4.222,
+      "top4Rate": 0.5635,
+      "winRate": 0.1288,
+      "pickRate": 0.09,
+      "games": 483348,
+      "levelling": "Fast 8",
+      "unitIds": [
+        "DA_Braum19",
+        "DA_Draven19",
+        "DA_Gnar19",
+        "DA_Olaf19",
+        "DA_Pyke19",
+        "DA_TwistedFate19",
+        "DA_Vayne19",
+        "DA_Yorick19",
+        "DA_Zac19"
+      ],
+      "traits": [
+        {
+          "name": "主宰",
+          "count": 4
+        },
+        {
+          "name": "花式射手",
+          "count": 4
+        },
+        {
+          "name": "摇滚恶魔",
+          "count": 3
+        },
+        {
+          "name": "五杀乐队",
+          "count": 3
+        },
+        {
+          "name": "大触打击乐",
+          "count": 2
+        },
+        {
+          "name": "探戈",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Vayne19",
+        "DA_Draven19"
+      ],
+      "coreTankIds": [
+        "DA_Zac19",
+        "DA_Yorick19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Zac19",
+          "items": [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 4.11
+        },
+        {
+          "unitId": "DA_Vayne19",
+          "items": [
+            "鬼索的狂暴之刃",
+            "海妖之怒",
+            "海妖之怒"
+          ],
+          "avgPlace": 4.09
+        },
+        {
+          "unitId": "DA_Yorick19",
+          "items": [
+            "石像鬼石板甲",
+            "圣盾使的誓约",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 3.76
+        },
+        {
+          "unitId": "DA_Draven19",
+          "items": [
+            "蓝霸符",
+            "死亡之刃",
+            "最后的轻语"
+          ],
+          "avgPlace": 2.85
+        }
+      ]
+    },
+    {
+      "id": "431030",
+      "name": "离子火花 伊莉丝",
+      "tier": "A",
+      "avgPlace": 4.23,
+      "smoothedAvg": 4.235,
+      "top4Rate": 0.571,
+      "winRate": 0.0738,
+      "pickRate": 0.02,
+      "games": 95179,
+      "levelling": "lvl 5",
+      "unitIds": [
+        "DA_Annie19",
+        "DA_Aurora19",
+        "DA_Elise19",
+        "DA_Gwen19",
+        "DA_Jinx19",
+        "DA_Shyvana19",
+        "DA_Swain19",
+        "DA_Tibbers19"
+      ],
+      "traits": [
+        {
+          "name": "离子火花",
+          "count": 7
+        },
+        {
+          "name": "法师",
+          "count": 2
+        },
+        {
+          "name": "主唱",
+          "count": 2
+        },
+        {
+          "name": "灵罗吉他",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Jinx19",
+        "DA_Gwen19"
+      ],
+      "coreTankIds": [
+        "DA_Elise19",
+        "DA_Shyvana19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Elise19",
+          "items": [
+            "正义之手",
+            "珠光护手",
+            "强袭者的链枷"
+          ],
+          "avgPlace": 4.32
+        },
+        {
+          "unitId": "DA_Jinx19",
+          "items": [
+            "死亡之刃",
+            "鬼索的狂暴之刃",
+            "无尽之刃"
+          ],
+          "avgPlace": 3.38
+        },
+        {
+          "unitId": "DA_Shyvana19",
+          "items": [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "振奋盔甲"
+          ],
+          "avgPlace": 3.2
+        },
+        {
+          "unitId": "DA_Gwen19",
+          "items": [
+            "莫雷洛秘典",
+            "朔极之矛",
+            "虚空之杖"
+          ],
+          "avgPlace": 3.88
+        }
+      ]
+    },
+    {
+      "id": "431036",
+      "name": "海之歌 格雷福斯",
+      "tier": "A",
+      "avgPlace": 4.26,
+      "smoothedAvg": 4.258,
+      "top4Rate": 0.5614,
+      "winRate": 0.0985,
+      "pickRate": 0.04,
+      "games": 214371,
+      "levelling": "Fast 8",
+      "unitIds": [
+        "DA_Ashe19",
+        "DA_Graves19",
+        "DA_Nunu19",
+        "DA_Pyke19",
+        "DA_Renekton19",
+        "DA_Syndra19",
+        "DA_Taliyah19",
+        "DA_Taric19",
+        "DA_Zac19"
+      ],
+      "traits": [
+        {
+          "name": "海之歌",
+          "count": 3
+        },
+        {
+          "name": "主唱",
+          "count": 2
+        },
+        {
+          "name": "主宰",
+          "count": 2
+        },
+        {
+          "name": "非主流",
+          "count": 2
+        },
+        {
+          "name": "迪斯科",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Pyke19",
+        "DA_Taliyah19"
+      ],
+      "coreTankIds": [
+        "DA_Zac19",
+        "DA_Nunu19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Zac19",
+          "items": [
+            "主唱纹章",
+            "石像鬼石板甲",
+            "振奋盔甲"
+          ],
+          "avgPlace": 2.77
+        },
+        {
+          "unitId": "DA_Pyke19",
+          "items": [
+            "饮血剑"
+          ],
+          "avgPlace": 3.67
+        },
+        {
+          "unitId": "DA_Taliyah19",
+          "items": [
+            "适应性头盔",
+            "莫雷洛秘典",
+            "虚空之杖"
+          ],
+          "avgPlace": 3.64
+        },
+        {
+          "unitId": "DA_Graves19",
+          "items": [
+            "夜之锋刃",
+            "巨人杀手",
+            "正义之手"
+          ],
+          "avgPlace": 2.33
+        }
+      ]
+    },
+    {
+      "id": "431011",
+      "name": "爵士乐 阿狸",
+      "tier": "A",
+      "avgPlace": 4.26,
+      "smoothedAvg": 4.263,
+      "top4Rate": 0.5403,
+      "winRate": 0.1657,
+      "pickRate": 0.29,
+      "games": 1491538,
+      "levelling": "Fast 8",
+      "unitIds": [
+        "DA_19_Ahri",
+        "DA_Galio19",
+        "DA_Garen19",
+        "DA_Illaoi19",
+        "DA_KSante19",
+        "DA_Leona19",
+        "DA_Lucian19",
+        "DA_Smeech19",
+        "DA_Yuumi19"
+      ],
+      "traits": [
+        {
+          "name": "爵士乐",
+          "count": 3
+        },
+        {
+          "name": "K/DA",
+          "count": 3
+        },
+        {
+          "name": "护卫",
+          "count": 2
+        },
+        {
+          "name": "编舞师",
+          "count": 2
+        },
+        {
+          "name": "安可",
+          "count": 2
+        },
+        {
+          "name": "主唱",
+          "count": 2
+        },
+        {
+          "name": "大触打击乐",
+          "count": 2
+        },
+        {
+          "name": "合成器浪潮",
+          "count": 1
+        },
+        {
+          "name": "心之钢",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_19_Ahri",
+        "DA_Yuumi19"
+      ],
+      "coreTankIds": [
+        "DA_Garen19",
+        "DA_Leona19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Garen19",
+          "items": [
+            "石像鬼石板甲",
+            "斯特拉克的挑战护手",
+            "斯特拉克的挑战护手"
+          ],
+          "avgPlace": 4.17
+        },
+        {
+          "unitId": "DA_19_Ahri",
+          "items": [
+            "珠光护手",
+            "舞者纹章",
+            "朔极之矛"
+          ],
+          "avgPlace": 2.85
+        },
+        {
+          "unitId": "DA_Leona19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "振奋盔甲"
+          ],
+          "avgPlace": 4.15
+        },
+        {
+          "unitId": "DA_Yuumi19",
+          "items": [
+            "莫雷洛秘典",
+            "舞者纹章",
+            "虚空之杖"
+          ],
+          "avgPlace": 2.59
+        }
+      ]
+    },
+    {
+      "id": "431025",
+      "name": "离子火花 金克丝",
+      "tier": "A",
+      "avgPlace": 4.28,
+      "smoothedAvg": 4.283,
+      "top4Rate": 0.5374,
+      "winRate": 0.1298,
+      "pickRate": 0.38,
+      "games": 1981434,
+      "levelling": "Fast 9",
+      "unitIds": [
+        "DA_Annie19",
+        "DA_Aurora19",
+        "DA_Elise19",
+        "DA_Gwen19",
+        "DA_Jinx19",
+        "DA_Leona19",
+        "DA_MissFortune19",
+        "DA_Shyvana19",
+        "DA_Tibbers19"
+      ],
+      "traits": [
+        {
+          "name": "离子火花",
+          "count": 7
+        },
+        {
+          "name": "护卫",
+          "count": 2
+        },
+        {
+          "name": "主唱",
+          "count": 2
+        },
+        {
+          "name": "音乐制作人",
+          "count": 2
+        },
+        {
+          "name": "灵罗吉他",
+          "count": 1
+        },
+        {
+          "name": "8比特音乐",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Jinx19",
+        "DA_Gwen19"
+      ],
+      "coreTankIds": [
+        "DA_Shyvana19",
+        "DA_Leona19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Jinx19",
+          "items": [
+            "鬼索的狂暴之刃",
+            "无尽之刃",
+            "强袭者的链枷"
+          ],
+          "avgPlace": 4.01
+        },
+        {
+          "unitId": "DA_Shyvana19",
+          "items": [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "振奋盔甲"
+          ],
+          "avgPlace": 3.93
+        },
+        {
+          "unitId": "DA_Gwen19",
+          "items": [
+            "正义之手",
+            "珠光护手",
+            "纳什之牙"
+          ],
+          "avgPlace": 3.17
+        },
+        {
+          "unitId": "DA_Aurora19",
+          "items": [
+            "蓝霸符",
+            "莫雷洛秘典",
+            "虚空之杖"
+          ],
+          "avgPlace": 3.7
+        }
+      ]
+    },
+    {
+      "id": "431023",
+      "name": "离子火花 安妮",
+      "tier": "A",
+      "avgPlace": 4.29,
+      "smoothedAvg": 4.287,
+      "top4Rate": 0.5561,
+      "winRate": 0.0711,
+      "pickRate": 0.04,
+      "games": 216770,
+      "levelling": "lvl 6",
+      "unitIds": [
+        "DA_Annie19",
+        "DA_Aurora19",
+        "DA_Elise19",
+        "DA_Gwen19",
+        "DA_KSante19",
+        "DA_Lux19",
+        "DA_Shyvana19",
+        "DA_Tibbers19"
+      ],
+      "traits": [
+        {
+          "name": "离子火花",
+          "count": 7
+        },
+        {
+          "name": "护卫",
+          "count": 2
+        },
+        {
+          "name": "主唱",
+          "count": 2
+        },
+        {
+          "name": "灵罗吉他",
+          "count": 1
+        },
+        {
+          "name": "心之钢",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Gwen19",
+        "DA_Aurora19"
+      ],
+      "coreTankIds": [
+        "DA_Annie19",
+        "DA_Tibbers19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Annie19",
+          "items": [
+            "蓝霸符",
+            "珠光护手",
+            "强袭者的链枷"
+          ],
+          "avgPlace": 4.32
+        },
+        {
+          "unitId": "DA_Tibbers19",
+          "items": [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 4.09
+        },
+        {
+          "unitId": "DA_Shyvana19",
+          "items": [
+            "石像鬼石板甲",
+            "石像鬼石板甲",
+            "振奋盔甲"
+          ],
+          "avgPlace": 3.44
+        },
+        {
+          "unitId": "DA_Gwen19",
+          "items": [
+            "莫雷洛秘典",
+            "朔极之矛",
+            "虚空之杖"
+          ],
+          "avgPlace": 3.46
+        }
+      ]
+    },
+    {
+      "id": "431013",
+      "name": "主宰 薇恩",
+      "tier": "A",
+      "avgPlace": 4.31,
+      "smoothedAvg": 4.312,
+      "top4Rate": 0.5479,
+      "winRate": 0.1145,
+      "pickRate": 0.24,
+      "games": 1245403,
+      "levelling": "Fast 8",
+      "unitIds": [
+        "DA_Gnar19",
+        "DA_Graves19",
+        "DA_Olaf19",
+        "DA_Pyke19",
+        "DA_Taric19",
+        "DA_TwistedFate19",
+        "DA_Vayne19",
+        "DA_Yorick19",
+        "DA_Zac19"
+      ],
+      "traits": [
+        {
+          "name": "主宰",
+          "count": 4
+        },
+        {
+          "name": "摇滚恶魔",
+          "count": 3
+        },
+        {
+          "name": "五杀乐队",
+          "count": 3
+        },
+        {
+          "name": "花式射手",
+          "count": 3
+        },
+        {
+          "name": "非主流",
+          "count": 2
+        },
+        {
+          "name": "海之歌",
+          "count": 1
+        },
+        {
+          "name": "探戈",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Vayne19",
+        "DA_Graves19"
+      ],
+      "coreTankIds": [
+        "DA_Zac19",
+        "DA_Yorick19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Vayne19",
+          "items": [
+            "鬼索的狂暴之刃",
+            "海妖之怒",
+            "最后的轻语"
+          ],
+          "avgPlace": 4.2
+        },
+        {
+          "unitId": "DA_Zac19",
+          "items": [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 3.99
+        },
+        {
+          "unitId": "DA_Graves19",
+          "items": [
+            "正义之手",
+            "斯特拉克的挑战护手",
+            "强袭者的链枷"
+          ],
+          "avgPlace": 3.81
+        },
+        {
+          "unitId": "DA_Pyke19",
+          "items": [
+            "死亡之刃",
+            "夜之锋刃",
+            "正义之手"
+          ],
+          "avgPlace": 2.95
+        }
+      ]
+    },
+    {
+      "id": "431020",
+      "name": "五杀乐队 莫德凯撒",
+      "tier": "A",
+      "avgPlace": 4.31,
+      "smoothedAvg": 4.313,
+      "top4Rate": 0.5449,
+      "winRate": 0.1065,
+      "pickRate": 0.28,
+      "games": 1438730,
+      "levelling": "Fast 8",
+      "unitIds": [
+        "DA_Gnar19",
+        "DA_Karthus19",
+        "DA_Kayle19",
+        "DA_Locke19",
+        "DA_Mordekaiser19",
+        "DA_Olaf19",
+        "DA_Swain19",
+        "DA_Viego19",
+        "DA_Yorick19"
+      ],
+      "traits": [
+        {
+          "name": "五杀乐队",
+          "count": 7
+        },
+        {
+          "name": "摇滚恶魔",
+          "count": 3
+        },
+        {
+          "name": "法师",
+          "count": 2
+        },
+        {
+          "name": "主宰",
+          "count": 2
+        },
+        {
+          "name": "迅击鼓手",
+          "count": 2
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Kayle19",
+        "DA_Mordekaiser19"
+      ],
+      "coreTankIds": [
+        "DA_Yorick19",
+        "DA_Swain19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Kayle19",
+          "items": [
+            "鬼索的狂暴之刃",
+            "红霸符",
+            "虚空之杖"
+          ],
+          "avgPlace": 3.98
+        },
+        {
+          "unitId": "DA_Mordekaiser19",
+          "items": [
+            "夜之锋刃",
+            "鬼索的狂暴之刃",
+            "主宰纹章"
+          ],
+          "avgPlace": 3.81
+        },
+        {
+          "unitId": "DA_Locke19",
+          "items": [
+            "夜之锋刃",
+            "珠光护手",
+            "五杀乐队纹章"
+          ],
+          "avgPlace": 3.91
+        },
+        {
+          "unitId": "DA_Yorick19",
+          "items": [
+            "主唱纹章",
+            "石像鬼石板甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 3.34
+        }
+      ]
+    },
+    {
+      "id": "431028",
+      "name": "主宰 奥拉夫",
+      "tier": "A",
+      "avgPlace": 4.33,
+      "smoothedAvg": 4.326,
+      "top4Rate": 0.5503,
+      "winRate": 0.0776,
+      "pickRate": 0.03,
+      "games": 140891,
+      "levelling": "lvl 5",
+      "unitIds": [
+        "DA_Annie19",
+        "DA_Braum19",
+        "DA_Graves19",
+        "DA_Karthus19",
+        "DA_Olaf19",
+        "DA_Taric19",
+        "DA_Yorick19",
+        "DA_Zac19"
+      ],
+      "traits": [
+        {
+          "name": "主宰",
+          "count": 6
+        },
+        {
+          "name": "五杀乐队",
+          "count": 3
+        },
+        {
+          "name": "法师",
+          "count": 2
+        },
+        {
+          "name": "海之歌",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Karthus19",
+        "DA_Graves19"
+      ],
+      "coreTankIds": [
+        "DA_Olaf19",
+        "DA_Zac19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Olaf19",
+          "items": [
+            "巨人杀手",
+            "鬼索的狂暴之刃",
+            "海妖之怒"
+          ],
+          "avgPlace": 3.83
+        },
+        {
+          "unitId": "DA_Karthus19",
+          "items": [
+            "珠光护手",
+            "灭世者的死亡之帽",
+            "朔极之矛"
+          ],
+          "avgPlace": 3.08
+        },
+        {
+          "unitId": "DA_Zac19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "圣盾使的誓约"
+          ],
+          "avgPlace": 3.09
+        },
+        {
+          "unitId": "DA_Annie19",
+          "items": [
+            "冕卫",
+            "薄暮法袍",
+            "石像鬼石板甲"
+          ],
+          "avgPlace": 3.6
+        }
+      ]
+    },
+    {
+      "id": "431009",
+      "name": "编舞师 盖伦",
+      "tier": "A",
+      "avgPlace": 4.33,
+      "smoothedAvg": 4.329,
+      "top4Rate": 0.5288,
+      "winRate": 0.1398,
+      "pickRate": 0.12,
+      "games": 630534,
+      "levelling": "Fast 8",
+      "unitIds": [
+        "DA_19_Ahri",
+        "DA_Alune19",
+        "DA_Garen19",
+        "DA_KSante19",
+        "DA_Leona19",
+        "DA_Malzahar19",
+        "DA_Viego19",
+        "DA_Yone19"
+      ],
+      "traits": [
+        {
+          "name": "编舞师",
+          "count": 3
+        },
+        {
+          "name": "心之钢",
+          "count": 3
+        },
+        {
+          "name": "K/DA",
+          "count": 3
+        },
+        {
+          "name": "护卫",
+          "count": 2
+        },
+        {
+          "name": "经纪人",
+          "count": 2
+        },
+        {
+          "name": "舞者",
+          "count": 2
+        },
+        {
+          "name": "天才",
+          "count": 2
+        },
+        {
+          "name": "合成器浪潮",
+          "count": 1
+        },
+        {
+          "name": "作曲家",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_19_Ahri",
+        "DA_Alune19"
+      ],
+      "coreTankIds": [
+        "DA_Garen19",
+        "DA_Leona19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Garen19",
+          "items": [
+            "石像鬼石板甲",
+            "斯特拉克的挑战护手",
+            "斯特拉克的挑战护手"
+          ],
+          "avgPlace": 4.35
+        },
+        {
+          "unitId": "DA_19_Ahri",
+          "items": [
+            "珠光护手",
+            "朔极之矛",
+            "强袭者的链枷"
+          ],
+          "avgPlace": 4.31
+        },
+        {
+          "unitId": "DA_Alune19",
+          "items": [
+            "适应性头盔",
+            "莫雷洛秘典",
+            "虚空之杖"
+          ],
+          "avgPlace": 3.96
+        },
+        {
+          "unitId": "DA_Leona19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 4.11
+        }
+      ]
+    },
+    {
+      "id": "431032",
+      "name": "国风 霞",
+      "tier": "A",
+      "avgPlace": 4.34,
+      "smoothedAvg": 4.344,
+      "top4Rate": 0.5097,
+      "winRate": 0.1918,
+      "pickRate": 0.27,
+      "games": 1382946,
+      "levelling": "Fast 9",
+      "unitIds": [
+        "DA_Alune19",
+        "DA_DrMundo19",
+        "DA_Janna19",
+        "DA_KSante19",
+        "DA_LeeSin19",
+        "DA_Leona19",
+        "DA_MissFortune19",
+        "DA_Wukong19",
+        "DA_Xayah19"
+      ],
+      "traits": [
+        {
+          "name": "国风",
+          "count": 4
+        },
+        {
+          "name": "经纪人",
+          "count": 3
+        },
+        {
+          "name": "护卫",
+          "count": 2
+        },
+        {
+          "name": "音乐制作人",
+          "count": 2
+        },
+        {
+          "name": "天才",
+          "count": 2
+        },
+        {
+          "name": "唱片大亨",
+          "count": 1
+        },
+        {
+          "name": "心之钢",
+          "count": 1
+        },
+        {
+          "name": "乐风仙子",
+          "count": 1
+        },
+        {
+          "name": "8比特音乐",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Xayah19",
+        "DA_Janna19"
+      ],
+      "coreTankIds": [
+        "DA_Wukong19",
+        "DA_DrMundo19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Xayah19",
+          "items": [
+            "天祈绘卷",
+            "无尽之刃",
+            "朔极之矛"
+          ],
+          "avgPlace": 3.44
+        },
+        {
+          "unitId": "DA_Janna19",
+          "items": [
+            "天祈绘卷",
+            "莫雷洛秘典",
+            "朔极之矛"
+          ],
+          "avgPlace": 3.11
+        },
+        {
+          "unitId": "DA_LeeSin19",
+          "items": [
+            "饮血剑",
+            "夜之锋刃",
+            "斯特拉克的挑战护手"
+          ],
+          "avgPlace": 2.41
+        },
+        {
+          "unitId": "DA_Wukong19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "天祈绘卷"
+          ],
+          "avgPlace": 3.5
+        }
+      ]
+    },
+    {
+      "id": "431027",
+      "name": "海之歌 雷克顿",
+      "tier": "A",
+      "avgPlace": 4.37,
+      "smoothedAvg": 4.367,
+      "top4Rate": 0.5433,
+      "winRate": 0.0717,
+      "pickRate": 0.03,
+      "games": 145356,
+      "levelling": "lvl 6",
+      "unitIds": [
+        "DA_Ashe19",
+        "DA_Graves19",
+        "DA_Nunu19",
+        "DA_Renekton19",
+        "DA_Syndra19",
+        "DA_Taliyah19",
+        "DA_Taric19",
+        "DA_Zac19"
+      ],
+      "traits": [
+        {
+          "name": "海之歌",
+          "count": 3
+        },
+        {
+          "name": "主唱",
+          "count": 2
+        },
+        {
+          "name": "主宰",
+          "count": 2
+        },
+        {
+          "name": "迪斯科",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Ashe19",
+        "DA_RenataGlasc19"
+      ],
+      "coreTankIds": [
+        "DA_Renekton19",
+        "DA_Zac19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Renekton19",
+          "items": [
+            "适应性头盔",
+            "正义之手",
+            "泰坦的坚决"
+          ],
+          "avgPlace": 4.43
+        },
+        {
+          "unitId": "DA_Ashe19",
+          "items": [
+            "鬼索的狂暴之刃",
+            "海妖之怒",
+            "最后的轻语"
+          ],
+          "avgPlace": 3.7
+        },
+        {
+          "unitId": "DA_Zac19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 3.88
+        },
+        {
+          "unitId": "DA_RenataGlasc19",
+          "items": [
+            "大天使之杖",
+            "大天使之杖",
+            "海克斯科技枪刃"
+          ],
+          "avgPlace": 2.86
+        }
+      ]
+    },
+    {
+      "id": "431002",
+      "name": "花式射手 德莱文",
+      "tier": "A",
+      "avgPlace": 4.4,
+      "smoothedAvg": 4.404,
+      "top4Rate": 0.5129,
+      "winRate": 0.156,
+      "pickRate": 0.03,
+      "games": 172594,
+      "levelling": "lvl 7",
+      "unitIds": [
+        "DA_Amumu19",
+        "DA_Braum19",
+        "DA_Draven19",
+        "DA_Gnar19",
+        "DA_Gragas19",
+        "DA_Kaisa19",
+        "DA_Vayne19"
+      ],
+      "traits": [
+        {
+          "name": "花式射手",
+          "count": 4
+        },
+        {
+          "name": "K/DA",
+          "count": 3
+        },
+        {
+          "name": "大触打击乐",
+          "count": 2
+        },
+        {
+          "name": "主宰",
+          "count": 2
+        },
+        {
+          "name": "EMO",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Draven19",
+        "DA_Kaisa19"
+      ],
+      "coreTankIds": [
+        "DA_Braum19",
+        "DA_Amumu19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Draven19",
+          "items": [
+            "无尽之刃",
+            "朔极之矛",
+            "强袭者的链枷"
+          ],
+          "avgPlace": 4.01
+        },
+        {
+          "unitId": "DA_Kaisa19",
+          "items": [
+            "巨人杀手",
+            "鬼索的狂暴之刃",
+            "海妖之怒"
+          ],
+          "avgPlace": 3.5
+        },
+        {
+          "unitId": "DA_Braum19",
+          "items": [
+            "巨龙之爪",
+            "石像鬼石板甲",
+            "振奋盔甲"
+          ],
+          "avgPlace": 2.5
+        },
+        {
+          "unitId": "DA_Amumu19",
+          "items": [
+            "石像鬼石板甲",
+            "主宰纹章",
+            "振奋盔甲"
+          ],
+          "avgPlace": 2.74
+        }
+      ]
+    },
+    {
+      "id": "431015",
+      "name": "真实伤害 赛娜",
+      "tier": "A",
+      "avgPlace": 4.4,
+      "smoothedAvg": 4.404,
+      "top4Rate": 0.5117,
+      "winRate": 0.1477,
+      "pickRate": 0.13,
+      "games": 650868,
+      "levelling": "lvl 7",
+      "unitIds": [
+        "DA_Akali_TrueDamage19",
+        "DA_Amumu19",
+        "DA_Ekko19",
+        "DA_Kennen19",
+        "DA_Senna19",
+        "DA_Xayah19",
+        "DA_Yasuo19",
+        "DA_Yone19"
+      ],
+      "traits": [
+        {
+          "name": "真实伤害",
+          "count": 3
+        },
+        {
+          "name": "音乐制作人",
+          "count": 2
+        },
+        {
+          "name": "舞者",
+          "count": 2
+        },
+        {
+          "name": "说唱女王",
+          "count": 1
+        },
+        {
+          "name": "EMO",
+          "count": 1
+        },
+        {
+          "name": "心之钢",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Senna19",
+        "DA_Yasuo19"
+      ],
+      "coreTankIds": [
+        "DA_Amumu19",
+        "DA_Ekko19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Senna19",
+          "items": [
+            "无尽之刃",
+            "朔极之矛",
+            "朔极之矛"
+          ],
+          "avgPlace": 4.4
+        },
+        {
+          "unitId": "DA_Amumu19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "振奋盔甲"
+          ],
+          "avgPlace": 4.1
+        },
+        {
+          "unitId": "DA_Yasuo19",
+          "items": [
+            "正义之手",
+            "无尽之刃",
+            "斯特拉克的挑战护手"
+          ],
+          "avgPlace": 3.22
+        },
+        {
+          "unitId": "DA_Ekko19",
+          "items": [
+            "冕卫",
+            "薄暮法袍",
+            "日炎斗篷"
+          ],
+          "avgPlace": 3.22
+        }
+      ]
+    },
+    {
+      "id": "431029",
+      "name": "心之钢 瑟提",
+      "tier": "A",
+      "avgPlace": 4.41,
+      "smoothedAvg": 4.409,
+      "top4Rate": 0.5232,
+      "winRate": 0.0877,
+      "pickRate": 0.02,
+      "games": 116608,
+      "levelling": "lvl 5",
+      "unitIds": [
+        "DA_Alune19",
+        "DA_Aphelios19",
+        "DA_Ezreal19",
+        "DA_KSante19",
+        "DA_Kayn19",
+        "DA_Leona19",
+        "DA_Sett19",
+        "DA_Yone19"
+      ],
+      "traits": [
+        {
+          "name": "心之钢",
+          "count": 7
+        },
+        {
+          "name": "护卫",
+          "count": 2
+        },
+        {
+          "name": "经纪人",
+          "count": 2
+        },
+        {
+          "name": "舞者",
+          "count": 2
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Aphelios19",
+        "DA_Alune19"
+      ],
+      "coreTankIds": [
+        "DA_Sett19",
+        "DA_KSante19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Sett19",
+          "items": [
+            "死亡之刃",
+            "正义之手",
+            "无尽之刃"
+          ],
+          "avgPlace": 4.09
+        },
+        {
+          "unitId": "DA_Aphelios19",
+          "items": [
+            "鬼索的狂暴之刃",
+            "无尽之刃",
+            "海妖之怒"
+          ],
+          "avgPlace": 2.93
+        },
+        {
+          "unitId": "DA_KSante19",
+          "items": [
+            "薄暮法袍",
+            "石像鬼石板甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 4.07
+        },
+        {
+          "unitId": "DA_Leona19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "圣盾使的誓约"
+          ],
+          "avgPlace": 3.8
+        }
+      ]
+    },
+    {
+      "id": "431019",
+      "name": "高能流行 可酷伯",
+      "tier": "B",
+      "avgPlace": 4.45,
+      "smoothedAvg": 4.447,
+      "top4Rate": 0.5074,
+      "winRate": 0.1508,
+      "pickRate": 0.31,
+      "games": 1618781,
+      "levelling": "lvl 5",
+      "unitIds": [
+        "DA_Garen19",
+        "DA_Kobuko19",
+        "DA_Lulu19",
+        "DA_Seraphine19_Indie",
+        "DA_Swain19",
+        "DA_Teemo19",
+        "DA_Tristana19",
+        "DA_Ziggs19"
+      ],
+      "traits": [
+        {
+          "name": "高能流行",
+          "count": 5
+        },
+        {
+          "name": "法师",
+          "count": 2
+        },
+        {
+          "name": "编舞师",
+          "count": 2
+        },
+        {
+          "name": "主唱",
+          "count": 2
+        },
+        {
+          "name": "合成器浪潮",
+          "count": 1
+        },
+        {
+          "name": "超级巨星",
+          "count": 1
+        },
+        {
+          "name": "气氛大王",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Teemo19",
+        "DA_Seraphine19_Indie"
+      ],
+      "coreTankIds": [
+        "DA_Kobuko19",
+        "DA_Garen19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Kobuko19",
+          "items": [
+            "石像鬼石板甲",
+            "石像鬼石板甲",
+            "振奋盔甲"
+          ],
+          "avgPlace": 4.4
+        },
+        {
+          "unitId": "DA_Teemo19",
+          "items": [
+            "珠光护手",
+            "朔极之矛",
+            "强袭者的链枷"
+          ],
+          "avgPlace": 3.46
+        },
+        {
+          "unitId": "DA_Seraphine19_Indie",
+          "items": [
+            "蓝霸符",
+            "莫雷洛秘典",
+            "虚空之杖"
+          ],
+          "avgPlace": 3.46
+        },
+        {
+          "unitId": "DA_Ziggs19",
+          "items": [
+            "巨人杀手",
+            "鬼索的狂暴之刃",
+            "灭世者的死亡之帽"
+          ],
+          "avgPlace": 3.95
+        }
+      ]
+    },
+    {
+      "id": "431021",
+      "name": "花式射手 德莱文",
+      "tier": "B",
+      "avgPlace": 4.48,
+      "smoothedAvg": 4.476,
+      "top4Rate": 0.5008,
+      "winRate": 0.1299,
+      "pickRate": 0.06,
+      "games": 300648,
+      "levelling": "lvl 7",
+      "unitIds": [
+        "DA_Braum19",
+        "DA_Draven19",
+        "DA_Gnar19",
+        "DA_Gragas19",
+        "DA_Kaisa19",
+        "DA_Olaf19",
+        "DA_Yorick19"
+      ],
+      "traits": [
+        {
+          "name": "K/DA",
+          "count": 5
+        },
+        {
+          "name": "主宰",
+          "count": 4
+        },
+        {
+          "name": "五杀乐队",
+          "count": 3
+        },
+        {
+          "name": "花式射手",
+          "count": 3
+        },
+        {
+          "name": "大触打击乐",
+          "count": 2
+        }
+      ],
+      "coreCarryIds": [
+        "DA_TwistedFate19",
+        "DA_Kaisa19"
+      ],
+      "coreTankIds": [
+        "DA_Braum19",
+        "DA_Yorick19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_TwistedFate19",
+          "items": [
+            "鬼索的狂暴之刃"
+          ],
+          "avgPlace": 3.74
+        },
+        {
+          "unitId": "DA_Braum19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "坚定之心"
+          ],
+          "avgPlace": 3.16
+        },
+        {
+          "unitId": "DA_Kaisa19",
+          "items": [
+            "死亡之刃",
+            "鬼索的狂暴之刃",
+            "海克斯科技枪刃"
+          ],
+          "avgPlace": 3
+        },
+        {
+          "unitId": "DA_Draven19",
+          "items": [
+            "巨人杀手",
+            "无尽之刃",
+            "强袭者的链枷"
+          ],
+          "avgPlace": 3.06
+        }
+      ]
+    },
+    {
+      "id": "431012",
+      "name": "迅击鼓手 雷克顿",
+      "tier": "B",
+      "avgPlace": 4.48,
+      "smoothedAvg": 4.481,
+      "top4Rate": 0.5176,
+      "winRate": 0.0578,
+      "pickRate": 0.03,
+      "games": 134093,
+      "levelling": "lvl 6",
+      "unitIds": [
+        "DA_Ashe19",
+        "DA_Bard19",
+        "DA_Galio19",
+        "DA_Jax19",
+        "DA_KSante19",
+        "DA_Renekton19",
+        "DA_Taric19",
+        "DA_Vi19"
+      ],
+      "traits": [
+        {
+          "name": "迅击鼓手",
+          "count": 3
+        },
+        {
+          "name": "护卫",
+          "count": 2
+        },
+        {
+          "name": "电子舞曲",
+          "count": 2
+        },
+        {
+          "name": "主唱",
+          "count": 2
+        },
+        {
+          "name": "爵士乐",
+          "count": 2
+        },
+        {
+          "name": "主宰",
+          "count": 2
+        },
+        {
+          "name": "心之钢",
+          "count": 1
+        },
+        {
+          "name": "海之歌",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Bard19",
+        "DA_Ashe19"
+      ],
+      "coreTankIds": [
+        "DA_KSante19",
+        "DA_Renekton19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Bard19",
+          "items": [
+            "红霸符"
+          ],
+          "avgPlace": 3.87
+        },
+        {
+          "unitId": "DA_Ashe19",
+          "items": [
+            "无尽之刃",
+            "最后的轻语",
+            "红霸符"
+          ],
+          "avgPlace": 3.53
+        },
+        {
+          "unitId": "DA_KSante19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "圣盾使的誓约"
+          ],
+          "avgPlace": 3.75
+        },
+        {
+          "unitId": "DA_Renekton19",
+          "items": [
+            "死亡之刃",
+            "无尽之刃",
+            "斯特拉克的挑战护手"
+          ],
+          "avgPlace": 3.31
+        }
+      ]
+    },
+    {
+      "id": "431031",
+      "name": "编舞师 阿狸",
+      "tier": "B",
+      "avgPlace": 4.52,
+      "smoothedAvg": 4.521,
+      "top4Rate": 0.4744,
+      "winRate": 0.1765,
+      "pickRate": 0.05,
+      "games": 241716,
+      "levelling": "Fast 8",
+      "unitIds": [
+        "DA_19_Ahri",
+        "DA_DrMundo19",
+        "DA_Galio19",
+        "DA_Garen19",
+        "DA_KSante19",
+        "DA_Leona19",
+        "DA_Mel19",
+        "DA_Smeech19",
+        "DA_Swain19"
+      ],
+      "traits": [
+        {
+          "name": "K/DA",
+          "count": 3
+        },
+        {
+          "name": "法师",
+          "count": 2
+        },
+        {
+          "name": "护卫",
+          "count": 2
+        },
+        {
+          "name": "编舞师",
+          "count": 2
+        },
+        {
+          "name": "主唱",
+          "count": 2
+        },
+        {
+          "name": "爵士乐",
+          "count": 2
+        },
+        {
+          "name": "经纪人",
+          "count": 2
+        },
+        {
+          "name": "唱片大亨",
+          "count": 1
+        },
+        {
+          "name": "合成器浪潮",
+          "count": 1
+        },
+        {
+          "name": "心之钢",
+          "count": 1
+        },
+        {
+          "name": "R&B",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_19_Ahri",
+        "DA_Mel19"
+      ],
+      "coreTankIds": [
+        "DA_Garen19",
+        "DA_Leona19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_19_Ahri",
+          "items": [
+            "珠光护手",
+            "舞者纹章",
+            "朔极之矛"
+          ],
+          "avgPlace": 3.65
+        },
+        {
+          "unitId": "DA_Mel19",
+          "items": [
+            "经纪人纹章",
+            "莫雷洛秘典",
+            "虚空之杖"
+          ],
+          "avgPlace": 3.04
+        },
+        {
+          "unitId": "DA_Garen19",
+          "items": [
+            "冕卫",
+            "圣盾使的誓约",
+            "斯特拉克的挑战护手"
+          ],
+          "avgPlace": 3.09
+        },
+        {
+          "unitId": "DA_Leona19",
+          "items": [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "日炎斗篷"
+          ],
+          "avgPlace": 3.94
+        }
+      ]
+    },
+    {
+      "id": "431053",
+      "name": "主宰 扎克",
+      "tier": "B",
+      "avgPlace": 4.52,
+      "smoothedAvg": 4.524,
+      "top4Rate": 0.4994,
+      "winRate": 0.1232,
+      "pickRate": 0.03,
+      "games": 131950,
+      "levelling": "Fast 8",
+      "unitIds": [
+        "DA_Annie19",
+        "DA_Braum19",
+        "DA_Mel19",
+        "DA_Taliyah19",
+        "DA_Taric19",
+        "DA_Vi19",
+        "DA_Yorick19",
+        "DA_Yuumi19",
+        "DA_Zac19"
+      ],
+      "traits": [
+        {
+          "name": "主宰",
+          "count": 6
+        },
+        {
+          "name": "法师",
+          "count": 2
+        },
+        {
+          "name": "安可",
+          "count": 2
+        },
+        {
+          "name": "大触打击乐",
+          "count": 2
+        },
+        {
+          "name": "海之歌",
+          "count": 1
+        },
+        {
+          "name": "R&B",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Yuumi19",
+        "DA_Taliyah19"
+      ],
+      "coreTankIds": [
+        "DA_Yorick19",
+        "DA_Zac19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Yuumi19",
+          "items": [
+            "大天使之杖",
+            "珠光护手",
+            "朔极之矛"
+          ],
+          "avgPlace": 3.52
+        },
+        {
+          "unitId": "DA_Taliyah19",
+          "items": [
+            "海克斯科技枪刃",
+            "珠光护手",
+            "朔极之矛"
+          ],
+          "avgPlace": 2.97
+        },
+        {
+          "unitId": "DA_Yorick19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 4.24
+        },
+        {
+          "unitId": "DA_Zac19",
+          "items": [
+            "石像鬼石板甲",
+            "泰坦的坚决",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 2.36
+        }
+      ]
+    },
+    {
+      "id": "431046",
+      "name": "摇滚恶魔 薇恩",
+      "tier": "B",
+      "avgPlace": 4.56,
+      "smoothedAvg": 4.564,
+      "top4Rate": 0.4992,
+      "winRate": 0.0756,
+      "pickRate": 0.12,
+      "games": 602310,
+      "levelling": "Fast 9",
+      "unitIds": [
+        "DA_Galio19",
+        "DA_Pyke19",
+        "DA_Rell19",
+        "DA_Samira19",
+        "DA_Smeech19",
+        "DA_Swain19",
+        "DA_Vayne19",
+        "DA_Vladimir19",
+        "DA_Yone19"
+      ],
+      "traits": [
+        {
+          "name": "摇滚恶魔",
+          "count": 3
+        },
+        {
+          "name": "法师",
+          "count": 2
+        },
+        {
+          "name": "主唱",
+          "count": 2
+        },
+        {
+          "name": "爵士乐",
+          "count": 2
+        },
+        {
+          "name": "舞者",
+          "count": 2
+        },
+        {
+          "name": "非主流",
+          "count": 2
+        },
+        {
+          "name": "花式射手",
+          "count": 2
+        },
+        {
+          "name": "古典乐",
+          "count": 2
+        },
+        {
+          "name": "心之钢",
+          "count": 1
+        },
+        {
+          "name": "节奏大师",
+          "count": 1
+        },
+        {
+          "name": "R&B",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Pyke19",
+        "DA_Vayne19"
+      ],
+      "coreTankIds": [
+        "DA_Rell19",
+        "DA_Swain19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Rell19",
+          "items": [
+            "石像鬼石板甲",
+            "石像鬼石板甲",
+            "振奋盔甲"
+          ],
+          "avgPlace": 3.63
+        },
+        {
+          "unitId": "DA_Pyke19",
+          "items": [
+            "饮血剑",
+            "夜之锋刃",
+            "斯特拉克的挑战护手"
+          ],
+          "avgPlace": 3.33
+        },
+        {
+          "unitId": "DA_Swain19",
+          "items": [
+            "石像鬼石板甲",
+            "振奋盔甲",
+            "日炎斗篷"
+          ],
+          "avgPlace": 4
+        },
+        {
+          "unitId": "DA_Vayne19",
+          "items": [
+            "鬼索的狂暴之刃",
+            "海妖之怒",
+            "非主流纹章"
+          ],
+          "avgPlace": 2.7
+        }
+      ]
+    },
+    {
+      "id": "431016",
+      "name": "K/DA 莉莉娅",
+      "tier": "B",
+      "avgPlace": 4.57,
+      "smoothedAvg": 4.571,
+      "top4Rate": 0.4904,
+      "winRate": 0.1023,
+      "pickRate": 0.01,
+      "games": 74813,
+      "levelling": "lvl 5",
+      "unitIds": [
+        "DA_AkaliKDA19",
+        "DA_Ekko19",
+        "DA_Evelynn19",
+        "DA_Gragas19",
+        "DA_Leona19",
+        "DA_Lillia19",
+        "DA_Neeko19",
+        "DA_Seraphine19_Indie"
+      ],
+      "traits": [
+        {
+          "name": "K/DA",
+          "count": 13
+        },
+        {
+          "name": "护卫",
+          "count": 2
+        },
+        {
+          "name": "主宰",
+          "count": 2
+        },
+        {
+          "name": "天才",
+          "count": 2
+        },
+        {
+          "name": "超级巨星",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Seraphine19_Indie",
+        "DA_Neeko19"
+      ],
+      "coreTankIds": [
+        "DA_Gragas19",
+        "DA_Lillia19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Gragas19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 3.89
+        },
+        {
+          "unitId": "DA_Seraphine19_Indie",
+          "items": [
+            "蓝霸符",
+            "莫雷洛秘典",
+            "虚空之杖"
+          ],
+          "avgPlace": 2.67
+        },
+        {
+          "unitId": "DA_Lillia19",
+          "items": [
+            "大天使之杖",
+            "饮血剑",
+            "夜之锋刃"
+          ],
+          "avgPlace": 3.1
+        },
+        {
+          "unitId": "DA_Neeko19",
+          "items": [
+            "珠光护手",
+            "朔极之矛",
+            "强袭者的链枷"
+          ],
+          "avgPlace": 3.2
+        }
+      ]
+    },
+    {
+      "id": "431055",
+      "name": "心之钢 盖伦",
+      "tier": "B",
+      "avgPlace": 4.61,
+      "smoothedAvg": 4.606,
+      "top4Rate": 0.4665,
+      "winRate": 0.1641,
+      "pickRate": 0.04,
+      "games": 189136,
+      "levelling": "Fast 9",
+      "unitIds": [
+        "DA_Alune19",
+        "DA_Aphelios19",
+        "DA_DrMundo19",
+        "DA_Garen19",
+        "DA_KSante19",
+        "DA_Leona19",
+        "DA_Nidalee19",
+        "DA_Rell19",
+        "DA_TwistedFate19"
+      ],
+      "traits": [
+        {
+          "name": "心之钢",
+          "count": 3
+        },
+        {
+          "name": "经纪人",
+          "count": 3
+        },
+        {
+          "name": "护卫",
+          "count": 2
+        },
+        {
+          "name": "编舞师",
+          "count": 2
+        },
+        {
+          "name": "唱片大亨",
+          "count": 1
+        },
+        {
+          "name": "合成器浪潮",
+          "count": 1
+        },
+        {
+          "name": "马里亚奇",
+          "count": 1
+        },
+        {
+          "name": "节奏大师",
+          "count": 1
+        },
+        {
+          "name": "R&B",
+          "count": 1
+        },
+        {
+          "name": "探戈",
+          "count": 1
+        }
+      ],
+      "coreCarryIds": [
+        "DA_Aphelios19",
+        "DA_Nidalee19"
+      ],
+      "coreTankIds": [
+        "DA_DrMundo19",
+        "DA_Garen19"
+      ],
+      "builds": [
+        {
+          "unitId": "DA_Aphelios19",
+          "items": [
+            "死亡之刃",
+            "鬼索的狂暴之刃",
+            "无尽之刃"
+          ],
+          "avgPlace": 3.95
+        },
+        {
+          "unitId": "DA_DrMundo19",
+          "items": [
+            "冕卫",
+            "石像鬼石板甲",
+            "狂徒铠甲"
+          ],
+          "avgPlace": 2.72
+        },
+        {
+          "unitId": "DA_Garen19",
+          "items": [
+            "斯特拉克的挑战护手",
+            "斯特拉克的挑战护手",
+            "斯特拉克的挑战护手"
+          ],
+          "avgPlace": 3.27
+        },
+        {
+          "unitId": "DA_Nidalee19",
+          "items": [
+            "大天使之杖",
+            "珠光护手",
+            "朔极之矛"
+          ],
+          "avgPlace": 2.4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "云顶S19 阵容规划助手",
+  "short_name": "云顶S19助手",
+  "description": "云顶之弈 S19 合奏 107 规划、双C双坦核心配阵与实时版本阵容/羁绊强度榜",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#090D16",
+  "background_color": "#090D16",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -17,6 +17,10 @@ import {
   loadCachedMetaStats,
 } from './data/metaStatsService';
 import { COLLAB_PRESETS } from './data/s19Meta';
+import {
+  loadPersistedPlannerState,
+  savePersistedPlannerState,
+} from './data/plannerStorage';
 import { autoPositionBoard } from './engine/boardLayout';
 import { generateMatchPlan } from './engine/optimizer';
 import { evaluateBoard } from './engine/traits';
@@ -46,8 +50,13 @@ function getDefaultCollabIds(): string[] {
 }
 
 export function App() {
-  const [activeView, setActiveView] = useState<'planner' | 'rankings'>('planner');
-  const [useMetaStrength, setUseMetaStrength] = useState(true);
+  const [initialState] = useState(() => loadPersistedPlannerState());
+  const [activeView, setActiveView] = useState<'planner' | 'rankings'>(
+    () => initialState.activeView ?? 'planner'
+  );
+  const [useMetaStrength, setUseMetaStrength] = useState(
+    () => initialState.useMetaStrength ?? true
+  );
   const [metaStats, setMetaStats] = useState<MetaStatsSnapshot>(() =>
     typeof window !== 'undefined' ? loadCachedMetaStats() : DEFAULT_META_STATS
   );
@@ -55,17 +64,31 @@ export function App() {
   const [metaRefreshError, setMetaRefreshError] = useState<string | null>(null);
 
   const [selectedCollabIds, setSelectedCollabIds] = useState<string[]>(() =>
-    getDefaultCollabIds()
+    initialState.selectedCollabIds ?? getDefaultCollabIds()
   );
-  const [emblems, setEmblems] = useState<EmblemMap>({});
-  const [excludeHardUnlocks, setExcludeHardUnlocks] = useState(true);
-  const [inspirationCount, setInspirationCount] = useState(0);
-  const [pivotCarryId, setPivotCarryId] = useState<string | null>(null);
-  const [coreCarryIds, setCoreCarryIds] = useState<string[]>([]);
-  const [coreTankIds, setCoreTankIds] = useState<string[]>([]);
+  const [emblems, setEmblems] = useState<EmblemMap>(() => initialState.emblems ?? {});
+  const [excludeHardUnlocks, setExcludeHardUnlocks] = useState(
+    () => initialState.excludeHardUnlocks ?? true
+  );
+  const [inspirationCount, setInspirationCount] = useState(
+    () => initialState.inspirationCount ?? 0
+  );
+  const [pivotCarryId, setPivotCarryId] = useState<string | null>(
+    () => initialState.pivotCarryId ?? null
+  );
+  const [coreCarryIds, setCoreCarryIds] = useState<string[]>(
+    () => initialState.coreCarryIds ?? []
+  );
+  const [coreTankIds, setCoreTankIds] = useState<string[]>(
+    () => initialState.coreTankIds ?? []
+  );
 
-  const [activeStageKey, setActiveStageKey] = useState<StageKey>('lv9_smeech');
-  const [activeVariantIndex, setActiveVariantIndex] = useState(0);
+  const [activeStageKey, setActiveStageKey] = useState<StageKey>(
+    () => initialState.activeStageKey ?? 'lv9_smeech'
+  );
+  const [activeVariantIndex, setActiveVariantIndex] = useState(
+    () => initialState.activeVariantIndex ?? 0
+  );
   const [showBoard, setShowBoard] = useState(false);
   const [slideDir, setSlideDir] = useState<'left' | 'right' | null>(null);
   const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null);
@@ -93,6 +116,35 @@ export function App() {
       // ignore storage errors
     }
   }, [history]);
+
+  // 浏览器缓存：刷新页面后保留合奏棋子、灵光进度、纹章、锁定核心与嫖牌核心
+  useEffect(() => {
+    savePersistedPlannerState({
+      selectedCollabIds,
+      emblems,
+      excludeHardUnlocks,
+      inspirationCount,
+      pivotCarryId,
+      coreCarryIds,
+      coreTankIds,
+      activeStageKey,
+      activeVariantIndex,
+      activeView,
+      useMetaStrength,
+    });
+  }, [
+    selectedCollabIds,
+    emblems,
+    excludeHardUnlocks,
+    inspirationCount,
+    pivotCarryId,
+    coreCarryIds,
+    coreTankIds,
+    activeStageKey,
+    activeVariantIndex,
+    activeView,
+    useMetaStrength,
+  ]);
 
   const handleRefreshMeta = async () => {
     setIsRefreshingMeta(true);
@@ -183,6 +235,12 @@ export function App() {
   const safeVariantIndex =
     activeVariantIndex < activeStage.variants.length ? activeVariantIndex : 0;
   const activeVariant = activeStage.variants[safeVariantIndex];
+
+  useEffect(() => {
+    if (activeVariantIndex !== safeVariantIndex) {
+      setActiveVariantIndex(safeVariantIndex);
+    }
+  }, [activeVariantIndex, safeVariantIndex]);
 
   const overrideKey = `${activeStage.key}:${activeVariant.key}`;
   const customPlaced = customOverrides[overrideKey];

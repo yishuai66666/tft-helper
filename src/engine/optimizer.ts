@@ -12,9 +12,17 @@ import { autoPositionBoard } from './boardLayout';
 import {
   COLLAB_TRAIT_NAME,
   JAZZ_TRAIT_NAME,
+  SONA_PRODUCER_BANDS,
   evaluateBoard,
   isAkaliVariant,
 } from './traits';
+import {
+  getChampionDmgPref,
+  getChampionDmgType,
+  isMeleeCarryChampion,
+  isTankChampion,
+  type DamagePref,
+} from './damageUtils';
 import type {
   BenchKeepItem,
   BoardDiff,
@@ -60,22 +68,12 @@ function isRestrictedUnlock(champ: Champion): boolean {
   return diff === 'hard' || diff === 'medium';
 }
 
-function isTankChampion(champ: Champion): boolean {
-  return champ.role.includes('坦克') || champ.name === '努努和威朗普';
-}
-
-function getChampionDmgType(champ: Champion): 0 | 1 | 2 {
-  if (isTankChampion(champ)) return 0;
-  if (champ.role.includes('魔法')) return 1;
-  if (champ.role.includes('物理') || champ.role.includes('混伤')) return 2;
-  return 0;
-}
-
 function buildCoreSummary(
   units: Champion[],
   evaluation: BoardEvaluation,
   pinnedCarrySet?: ReadonlySet<string>,
-  pinnedTankSet?: ReadonlySet<string>
+  pinnedTankSet?: ReadonlySet<string>,
+  damageFocusPref?: DamagePref
 ): CompCoreSummary {
   const sorted = [...units].sort((a, b) => b.cost - a.cost || b.hp - a.hp);
   const allTanks = sorted.filter((u) => isTankChampion(u) && u.id !== SONA.id && u.id !== SMEECH.id);
@@ -90,15 +88,23 @@ function buildCoreSummary(
 
   // 核心双坦：优先用户锁定 -> 否则最高费 2 名坦克
   const coreTanks = pickTwo(allTanks, pinnedTankSet);
-  // 核心双C：优先用户锁定 -> 若有娑娜/史密奇则优先纳入 -> 否则最高费 2 名输出
+  // 核心双C：优先用户锁定 -> 双7费核心 -> 与全局输出路线一致且远离近战战士 -> 高费
+  const coreCarryRank = (u: Champion): number => {
+    let s = u.cost * 10 + Math.min(9, u.hp * 0.001);
+    if (u.id === SONA.id || u.id === SMEECH.id) {
+      s += 25;
+    } else if (isMeleeCarryChampion(u)) {
+      s -= 26;
+    }
+    const pref = getChampionDmgPref(u);
+    if (damageFocusPref && pref) s += pref === damageFocusPref ? 8 : -6;
+    return s;
+  };
   const coreCarryCandidates = [...allCarries].sort((a, b) => {
     const aPin = pinnedCarrySet?.has(a.id) ? 1 : 0;
     const bPin = pinnedCarrySet?.has(b.id) ? 1 : 0;
     if (bPin !== aPin) return bPin - aPin;
-    const a7 = a.id === SONA.id || a.id === SMEECH.id ? 1 : 0;
-    const b7 = b.id === SONA.id || b.id === SMEECH.id ? 1 : 0;
-    if (b7 !== a7) return b7 - a7;
-    return b.cost - a.cost || b.hp - a.hp;
+    return coreCarryRank(b) - coreCarryRank(a);
   });
   const coreCarries = coreCarryCandidates.slice(0, 2);
 
@@ -117,8 +123,9 @@ function buildCoreSummary(
 
   let apCount = 0;
   let adCount = 0;
+  // 伤害路线只看 4/5 费主C（7费娑娜/史密奇是固定双核，不应把全局路线强行判成混伤）
   for (const u of sorted) {
-    if (u.cost >= 4 && !isTankChampion(u)) {
+    if (u.cost >= 4 && u.cost <= 5 && !isTankChampion(u)) {
       const dt = getChampionDmgType(u);
       if (dt === 1) apCount++;
       else if (dt === 2) adCount++;
@@ -126,7 +133,9 @@ function buildCoreSummary(
   }
 
   let damageFocus: CompCoreSummary['damageFocus'] = '双核混伤';
-  if (apCount > 0 && adCount === 0) damageFocus = 'AP法系';
+  if (damageFocusPref === 'ap') damageFocus = 'AP法系';
+  else if (damageFocusPref === 'ad') damageFocus = 'AD物理';
+  else if (apCount > 0 && adCount === 0) damageFocus = 'AP法系';
   else if (adCount > 0 && apCount === 0) damageFocus = 'AD物理';
 
   return {
@@ -222,8 +231,11 @@ interface FastContext {
   champIsAnyUnlock: Map<string, boolean>;
   champHasMosher: Map<string, boolean>;
   champIsTank: Map<string, boolean>;
+  champIsMeleeCarry: Map<string, boolean>;
   champDmgType: Map<string, 0 | 1 | 2>;
+  champDmgPref: Map<string, DamagePref | null>;
   champMetaBonus: Map<string, number>;
+  damagePref: DamagePref;
   pinnedCarrySet: ReadonlySet<string>;
   pinnedTankSet: ReadonlySet<string>;
   counts: Int16Array;
@@ -251,6 +263,9 @@ interface FastMetrics {
   highCostTankCount: number;
   highCostApCarryCount: number;
   highCostAdCarryCount: number;
+  highCostUnpinnedMeleeCarryCount: number;
+  apDealerPower: number;
+  adDealerPower: number;
   coreSupportCount: number;
   core4ActiveTraitLinks: number;
   core4SupportUnits: number;
@@ -265,6 +280,7 @@ function createFastContext(
     metaStats?: MetaStatsSnapshot;
     pinnedCarrySet?: ReadonlySet<string>;
     pinnedTankSet?: ReadonlySet<string>;
+    damagePref?: DamagePref;
   }
 ): FastContext {
   const useMeta = options?.useMetaStrength ?? true;
@@ -304,7 +320,9 @@ function createFastContext(
   const champIsAnyUnlock = new Map<string, boolean>();
   const champHasMosher = new Map<string, boolean>();
   const champIsTank = new Map<string, boolean>();
+  const champIsMeleeCarry = new Map<string, boolean>();
   const champDmgType = new Map<string, 0 | 1 | 2>();
+  const champDmgPref = new Map<string, DamagePref | null>();
   const champMetaBonus = new Map<string, number>();
 
   for (const c of CHAMPIONS) {
@@ -323,7 +341,9 @@ function createFastContext(
     champIsAnyUnlock.set(c.id, isAnyUnlock(c));
     champHasMosher.set(c.id, c.traits.includes('舞者'));
     champIsTank.set(c.id, isTankChampion(c));
+    champIsMeleeCarry.set(c.id, isMeleeCarryChampion(c));
     champDmgType.set(c.id, getChampionDmgType(c));
+    champDmgPref.set(c.id, getChampionDmgPref(c));
     champMetaBonus.set(c.id, scaleUnitBonus(metaIndex?.unitScoreMap.get(c.id)));
   }
 
@@ -337,8 +357,11 @@ function createFastContext(
     champIsAnyUnlock,
     champHasMosher,
     champIsTank,
+    champIsMeleeCarry,
     champDmgType,
+    champDmgPref,
     champMetaBonus,
+    damagePref: options?.damagePref || 'ap',
     pinnedCarrySet: options?.pinnedCarrySet || new Set<string>(),
     pinnedTankSet: options?.pinnedTankSet || new Set<string>(),
     counts: new Int16Array(traits.length),
@@ -372,6 +395,9 @@ function fastEval(ctx: FastContext, board: Champion[]): FastMetrics {
   let highCostTankCount = 0;
   let highCostApCarryCount = 0;
   let highCostAdCarryCount = 0;
+  let highCostUnpinnedMeleeCarryCount = 0;
+  let apDealerPower = 0;
+  let adDealerPower = 0;
   let metaScore = 0;
 
   // 零分配追踪前 2 坦 + 前 2 C（核心 4 卡）
@@ -398,6 +424,18 @@ function fastEval(ctx: FastContext, board: Champion[]): FastMetrics {
     metaScore += ctx.champMetaBonus.get(u.id) || 0;
 
     const isTank = ctx.champIsTank.get(u.id) || false;
+    const isPinnedCarry = ctx.pinnedCarrySet.has(u.id);
+    const isMeleeCarry = ctx.champIsMeleeCarry.get(u.id) || false;
+    if (isMeleeCarry && !isPinnedCarry && u.cost >= 4 && u.cost <= 5) {
+      // 合奏池内的近战战士仍可使用，但非合奏近战战士作为主C的推荐权重显著降低
+      highCostUnpinnedMeleeCarryCount += ctx.champIsCollab.get(u.id) ? 0.3 : 1;
+    }
+    if (!isTank && u.cost < 7) {
+      const dealerPower = unitCombatPower(u.cost);
+      const dt = ctx.champDmgType.get(u.id) || 0;
+      if (dt === 1) apDealerPower += dealerPower;
+      else if (dt === 2) adDealerPower += dealerPower;
+    }
     if (isTank) {
       const rank = (ctx.pinnedTankSet.has(u.id) ? 100 : 0) + u.cost * 10 + u.hp * 0.001;
       if (rank > tank1Score) {
@@ -410,10 +448,13 @@ function fastEval(ctx: FastContext, board: Champion[]): FastMetrics {
         tank2Score = rank;
       }
     } else {
+      const dmgPref = ctx.champDmgPref.get(u.id);
       const rank =
-        (ctx.pinnedCarrySet.has(u.id) ? 100 : 0) +
+        (isPinnedCarry ? 100 : 0) +
         (u.id === SONA.id || u.id === SMEECH.id ? 25 : 0) +
-        u.cost * 10;
+        u.cost * 10 +
+        (dmgPref ? (dmgPref === ctx.damagePref ? 8 : -4) : 0) -
+        (isMeleeCarry && !isPinnedCarry ? 7 : 0);
       if (rank > carry1Score) {
         carry2Idx = carry1Idx;
         carry2Score = carry1Score;
@@ -550,6 +591,9 @@ function fastEval(ctx: FastContext, board: Champion[]): FastMetrics {
     highCostTankCount,
     highCostApCarryCount,
     highCostAdCarryCount,
+    highCostUnpinnedMeleeCarryCount,
+    apDealerPower,
+    adDealerPower,
     coreSupportCount,
     core4ActiveTraitLinks,
     core4SupportUnits,
@@ -568,8 +612,22 @@ interface CompStructureConfig {
   rewardCoreSupport: number;
 }
 
+function focusPowerBonus(m: FastMetrics, damagePref: DamagePref, weight = 1): number {
+  const same = damagePref === 'ap' ? m.apDealerPower : m.adDealerPower;
+  const other = damagePref === 'ap' ? m.adDealerPower : m.apDealerPower;
+  const diff = (same - other) * weight;
+  // 只作为同费/近似质量下的取向修正，避免为了凑同系而盲目堆高费破坏阶段连贯性
+  const cap = 24 * weight;
+  return Math.max(-cap, Math.min(cap, diff));
+}
+
 function compStructureScore(m: FastMetrics, cfg: CompStructureConfig): number {
   let s = 0;
+
+  // 0) 降低以永恩为首的近战战士被自动推荐为主C（玩家主动锁定则豁免）
+  if (m.highCostUnpinnedMeleeCarryCount > 0) {
+    s -= m.highCostUnpinnedMeleeCarryCount * 90;
+  }
 
   // 1) 高费主坦（1~2个甜点区）
   if (m.highCostTankCount === 0) s -= 42;
@@ -746,6 +804,8 @@ function buildKeepOnBench(params: {
   lv9UnlockFastUnits: Champion[];
   lv9SmeechUnits: Champion[];
   inspirationDone: boolean;
+  damagePref?: DamagePref;
+  pivotCarry?: Champion | null;
 }): BenchKeepItem[] {
   const {
     stageKey,
@@ -758,6 +818,8 @@ function buildKeepOnBench(params: {
     lv9UnlockFastUnits,
     lv9SmeechUnits,
     inspirationDone,
+    damagePref,
+    pivotCarry = null,
   } = params;
 
   const boardIds = new Set(boardUnits.map((u) => u.id));
@@ -784,6 +846,58 @@ function buildKeepOnBench(params: {
     items.push({ champion: champ, tag, reason, priority });
   };
 
+  const acceptableLateCarry = (c: Champion): boolean => {
+    if (isTankChampion(c)) return true;
+    if (damagePref) {
+      const pref = getChampionDmgPref(c);
+      if (pref && pref !== damagePref) return false;
+    }
+    if (isMeleeCarryChampion(c) && !collabIdSet.has(c.id)) return false;
+    return true;
+  };
+
+  const addPivotPartners = (maxCost: number, count = 2) => {
+    if (!pivotCarry || !canAppearAtLevel(pivotCarry, level)) return;
+    const pivotTraits = new Set(pivotCarry.traits);
+    const pref = getChampionDmgPref(pivotCarry) || damagePref;
+    const scorePartner = (c: Champion) => {
+      const shared = c.traits.filter((t) => pivotTraits.has(t)).length;
+      let s = shared * 14;
+      if (!isTankChampion(c) && pref && getChampionDmgPref(c) === pref) s += 6;
+      if (isMeleeCarryChampion(c)) s -= 4;
+      s -= c.cost * 0.2;
+      return s;
+    };
+    const partners = pool
+      .filter(
+        (c) =>
+          c.cost <= maxCost &&
+          !boardIds.has(c.id) &&
+          !picked.has(c.id) &&
+          c.id !== SMEECH.id &&
+          c.id !== SONA.id &&
+          !isRestrictedUnlock(c)
+      )
+      .filter((c) => {
+        const sharesTrait = c.traits.some((t) => pivotTraits.has(t));
+        const sameDmg = !isTankChampion(c) && pref && getChampionDmgPref(c) === pref;
+        return sharesTrait || sameDmg;
+      })
+      .sort((a, b) => scorePartner(b) - scorePartner(a));
+    for (const c of partners.slice(0, count)) {
+      const shared = c.traits.filter((t) => pivotTraits.has(t));
+      push(
+        c,
+        `围绕${pivotCarry.name}`,
+        shared.length > 0
+          ? `与嫖到的核心【${pivotCarry.name}】共享【${shared.join('/')}】羁绊，前期围绕它平滑过渡`
+          : `同为${pref === 'ap' ? '法术' : '物理'}输出路线，可无缝继承同一套过渡装`,
+        'must',
+        maxCost
+      );
+    }
+  };
+
   if (stageKey === 'early') {
     // 4-5级商店几乎只有 1-3 费，严禁推荐 4/5 费卡
     const maxCost = 3;
@@ -795,6 +909,7 @@ function buildKeepOnBench(params: {
         push(c, '低费合奏', '当前商店可刷到！凑3合奏尽早叠灵光并白嫖免费牌', 'must', maxCost);
       }
     }
+    addPivotPartners(maxCost, 2);
     // 下一阶段(5/6级)过渡衔接卡
     for (const c of nextStageUnits.filter((u) => u.cost <= maxCost).slice(0, 2)) {
       push(c, '下阶段过渡', '商店白嫖到顺手留着，拉人口直接上场无缝衔接', 'must', maxCost);
@@ -837,6 +952,7 @@ function buildKeepOnBench(params: {
         push(c, '合奏叠灵光', '6级商店可稳定搜到，保持3合奏稳叠灵光', 'must', maxCost);
       }
     }
+    addPivotPartners(maxCost, 2);
     // 7级衔接的 ≤3 费牌
     for (const c of nextStageUnits.filter((u) => u.cost <= maxCost).slice(0, 2)) {
       push(c, '7级衔接牌', '拉7人口可直接补强羁绊，白嫖到必留', 'good', maxCost);
@@ -871,6 +987,7 @@ function buildKeepOnBench(params: {
         push(c, '合奏叠灵光', '7级已能刷到，趁中期补齐/维持3合奏', 'must', maxCost);
       }
     }
+    addPivotPartners(maxCost, 2);
     // 8级即将用到的 4 费核心前排/主C（7级白嫖到直接留）
     for (const c of nextStageUnits.filter((u) => u.cost === 4).slice(0, 2)) {
       push(c, '8级4费核心', '7级10%概率白嫖到必留！4-2拉8直接变核心', 'must', maxCost);
@@ -895,6 +1012,7 @@ function buildKeepOnBench(params: {
         (c) =>
           c.cost === 5 &&
           !boardIds.has(c.id) &&
+          acceptableLateCarry(c) &&
           c.traits.some((t) => activeTraitNames.has(t))
       )
       .slice(0, 2);
@@ -916,7 +1034,7 @@ function buildKeepOnBench(params: {
   } else if (stageKey === 'lv9_smeech') {
     // 9级史密奇：为10级大成留联动5费补强
     const linkedFives = pool
-      .filter((c) => c.cost === 5 && !boardIds.has(c.id))
+      .filter((c) => c.cost === 5 && !boardIds.has(c.id) && acceptableLateCarry(c))
       .sort((a, b) => {
         const ma = a.traits.filter((t) => activeTraitNames.has(t)).length;
         const mb = b.traits.filter((t) => activeTraitNames.has(t)).length;
@@ -951,7 +1069,7 @@ function buildKeepOnBench(params: {
       push(c, '爵士摇摆位', '若对方阵容难打，可灵活调整爵士挂件与站位', 'good', 5);
     }
     const fiveCostAlts = pool
-      .filter((c) => c.cost === 5 && !boardIds.has(c.id))
+      .filter((c) => c.cost === 5 && !boardIds.has(c.id) && acceptableLateCarry(c))
       .sort((a, b) => {
         const ma = a.traits.filter((t) => activeTraitNames.has(t)).length;
         const mb = b.traits.filter((t) => activeTraitNames.has(t)).length;
@@ -973,15 +1091,34 @@ function buildFlexAlternatives(params: {
   pool: Champion[];
   minCost: number;
   maxCost: number;
+  damagePref?: DamagePref;
+  pivotCarry?: Champion | null;
 }): FlexAlternativeGroup[] {
-  const { stageKey, boardUnits, evaluation, pool, minCost, maxCost } = params;
+  const {
+    stageKey,
+    boardUnits,
+    evaluation,
+    pool,
+    minCost,
+    maxCost,
+    damagePref,
+    pivotCarry = null,
+  } = params;
   const boardIds = new Set(boardUnits.map((u) => u.id));
   const activeTraitNames = new Set(
     evaluation.traits.filter((t) => t.active && !t.isUnique).map((t) => t.name)
   );
+  const pivotTraits = new Set(pivotCarry?.traits || []);
 
-  const getMatchedTraits = (c: Champion): string[] =>
-    c.traits.filter((t) => activeTraitNames.has(t));
+  const getMatchedTraits = (c: Champion): string[] => {
+    const out = c.traits.filter((t) => activeTraitNames.has(t));
+    if (pivotCarry) {
+      for (const t of c.traits) {
+        if (pivotTraits.has(t) && !out.includes(t)) out.push(t);
+      }
+    }
+    return out;
+  };
 
   const scoreAlt = (c: Champion): number => {
     const matched = getMatchedTraits(c);
@@ -998,6 +1135,16 @@ function buildFlexAlternatives(params: {
     if (matched.length === 0) s -= 28;
     if (!isAnyUnlock(c)) s += 10;
     if (c.traits.includes(JAZZ_TRAIT_NAME)) s += 12;
+    // 备选也必须服从全局输出路线，避免把物理阵推荐成法系备选
+    if (!isTankChampion(c)) {
+      const pref = getChampionDmgPref(c);
+      if (damagePref && pref) s += pref === damagePref ? 18 : -14;
+      if (isMeleeCarryChampion(c)) s -= 14;
+    }
+    if (pivotCarry) {
+      const shared = c.traits.filter((t) => pivotTraits.has(t)).length;
+      s += shared * 10;
+    }
     return s;
   };
 
@@ -1360,6 +1507,47 @@ function optimizeBoard(config: SearchConfig): {
   };
 }
 
+function resolveDamageFocus(params: {
+  anchorCarry: Champion | null;
+  collabIdSet: ReadonlySet<string>;
+  latePool: Champion[];
+  useMetaStrength: boolean;
+  metaStats: MetaStatsSnapshot;
+}): DamagePref {
+  const { anchorCarry, collabIdSet, latePool, useMetaStrength, metaStats } = params;
+  if (anchorCarry) {
+    const anchorType = getChampionDmgType(anchorCarry);
+    if (anchorType === 1) return 'ap';
+    if (anchorType === 2) return 'ad';
+  }
+
+  // 先估算终局 4/5 费主C池的输出类别，再把该路线反推回前中期所有阶段
+  const metaIndex = useMetaStrength ? buildMetaStrengthIndex(metaStats) : null;
+  let apScore = 0;
+  let adScore = 0;
+  for (const c of latePool) {
+    if (c.cost < 4 || c.cost > 5 || isTankChampion(c)) continue;
+    const dt = getChampionDmgType(c);
+    if (dt !== 1 && dt !== 2) continue;
+    let w = unitCombatPower(c.cost) * 0.5;
+    if (collabIdSet.has(c.id)) w += 22;
+    if (c.traits.includes(JAZZ_TRAIT_NAME) || c.traits.includes('舞者')) w += 8;
+    if (c.traits.some((t) => (SONA_PRODUCER_BANDS as readonly string[]).includes(t))) {
+      w += 4;
+    }
+    const metaScore = metaIndex?.unitScoreMap.get(c.id);
+    if (metaScore !== undefined) w += Math.max(-10, Math.min(18, metaScore * 0.25));
+    // 降低近战战士（永恩/亚索/李青等）成为默认终局主C的权重
+    if (isMeleeCarryChampion(c)) w *= 0.45;
+    else w += 6;
+    if (dt === 1) apScore += w;
+    else adScore += w;
+  }
+  if (apScore === 0 && adScore === 0) return 'ap';
+  if (Math.abs(apScore - adScore) < 0.001) return 'ap';
+  return apScore >= adScore ? 'ap' : 'ad';
+}
+
 function makeVariant(params: {
   key: string;
   label: string;
@@ -1380,6 +1568,7 @@ function makeVariant(params: {
   rollAdvice: RollAdvice;
   boardMode?: 'collab107' | 'pivot84';
   pinnedCores?: { carryIds?: string[]; tankIds?: string[] };
+  damageFocus?: DamagePref;
 }): StageVariant {
   const unlockWarning = params.units
     .filter((u) => u.id !== SMEECH.id && u.id !== SONA.id && UNLOCK_CONDITIONS[u.name])
@@ -1399,7 +1588,8 @@ function makeVariant(params: {
       params.units,
       params.collabIdSet,
       params.boardMode || 'collab107',
-      params.pinnedCores
+      params.pinnedCores,
+      params.damageFocus
     ),
     evaluation: params.evaluation,
     diffFromPrev: computeDiff(params.prevUnits, params.units),
@@ -1415,7 +1605,8 @@ function makeVariant(params: {
       params.units,
       params.evaluation,
       pinnedCarrySet,
-      pinnedTankSet
+      pinnedTankSet,
+      params.damageFocus
     ),
     score: Math.round(params.score),
   };
@@ -1458,7 +1649,22 @@ export function generateMatchPlan(
     }
     return out;
   };
-  const pinnedCarries = resolveUniqueChamps(coreCarryIds, 2);
+  const pivotCarryCandidate = pivotCarryId ? CHAMPION_BY_ID.get(pivotCarryId) || null : null;
+  const pivotCarry =
+    pivotCarryCandidate && pivotCarryCandidate.cost <= 4 ? pivotCarryCandidate : null;
+
+  // 嫖到的 4 费卡作为全局主C锚点：前期/中期/8级必上场，终局也保持同一输出路线
+  const rawPinnedCarries = resolveUniqueChamps(coreCarryIds, 2);
+  const pinnedCarries: Champion[] = [];
+  const seenPinnedCarry = new Set<string>();
+  const addPinnedCarry = (c: Champion | null | undefined) => {
+    if (!c || seenPinnedCarry.has(c.id) || pinnedCarries.length >= 2) return;
+    seenPinnedCarry.add(c.id);
+    pinnedCarries.push(c);
+  };
+  addPinnedCarry(pivotCarry);
+  for (const c of rawPinnedCarries) addPinnedCarry(c);
+
   const pinnedTanks = resolveUniqueChamps(coreTankIds, 2);
   const pinnedCarrySet = new Set(pinnedCarries.map((c) => c.id));
   const pinnedTankSet = new Set(pinnedTanks.map((c) => c.id));
@@ -1470,23 +1676,62 @@ export function generateMatchPlan(
         }
       : undefined;
 
+  const basePool = CHAMPIONS.filter((c) => {
+    if (c.id === SMEECH.id || c.id === SONA.id || c.id === BARON.id) return false;
+    if (c.cost === 7) return false;
+    if (excludeHardUnlocks && isRestrictedUnlock(c) && !collabIdSet.has(c.id)) return false;
+    return true;
+  });
+
+  const latePool = CHAMPIONS.filter((c) => {
+    if (c.id === SMEECH.id || c.id === SONA.id || c.id === BARON.id) return false;
+    if (excludeHardUnlocks && isRestrictedUnlock(c) && !collabIdSet.has(c.id)) return false;
+    return true;
+  });
+
+  const noUnlockPool = CHAMPIONS.filter((c) => {
+    if (c.cost >= 7) return false;
+    return !isAnyUnlock(c);
+  });
+
+  // 先定终局输出类型，再反推所有阶段
+  const anchorCarry = pinnedCarries.find((c) => !isTankChampion(c)) || null;
+  const damageFocus = resolveDamageFocus({
+    anchorCarry,
+    collabIdSet,
+    latePool,
+    useMetaStrength,
+    metaStats,
+  });
+
+  const routeLabel = damageFocus === 'ap' ? 'AP法系' : 'AD物理';
+  const routeItemHint =
+    damageFocus === 'ap' ? '眼泪/大棒/拳套（法系输出装）' : '大剑/反曲弓/拳套（物理输出装）';
+  const pivotRouteTip = pivotCarry
+    ? `本局嫖到 4 费核心【${pivotCarry.name}】，前中期围绕它搭同系羁绊过渡，终局主C仍保持【${routeLabel}】`
+    : `全局输出路线已锁定为【${routeLabel}】，所有阶段只围绕同类型主C过渡`;
+
   const ctx = createFastContext(collabIdSet, emblems, {
     useMetaStrength,
     metaStats,
     pinnedCarrySet,
     pinnedTankSet,
+    damagePref: damageFocus,
   });
   const baseSeed = hashStrings([
     ...uniqueCollabIds,
     ...pinnedCarries.map((c) => `c:${c.id}`),
     ...pinnedTanks.map((c) => `t:${c.id}`),
+    pivotCarry ? `p:${pivotCarry.id}` : '',
+    damageFocus,
     useMetaStrength ? 'meta:1' : 'meta:0',
   ]);
   const diagnosis = analyzeCollabPool(uniqueCollabIds);
 
-  const pivotCarryCandidate = pivotCarryId ? CHAMPION_BY_ID.get(pivotCarryId) || null : null;
-  const pivotCarry =
-    pivotCarryCandidate && pivotCarryCandidate.cost <= 4 ? pivotCarryCandidate : null;
+  const makeKeepOnBench = (params: Parameters<typeof buildKeepOnBench>[0]) =>
+    buildKeepOnBench({ ...params, collabIdSet, damagePref: damageFocus, pivotCarry });
+  const makeFlexAlternatives = (params: Parameters<typeof buildFlexAlternatives>[0]) =>
+    buildFlexAlternatives({ ...params, damagePref: damageFocus, pivotCarry });
 
   const mergeLocked = (base: Champion[], maxTotal: number, maxCost = 7): Champion[] => {
     const out: Champion[] = [];
@@ -1506,24 +1751,6 @@ export function generateMatchPlan(
     }
     return out;
   };
-
-  const basePool = CHAMPIONS.filter((c) => {
-    if (c.id === SMEECH.id || c.id === SONA.id || c.id === BARON.id) return false;
-    if (c.cost === 7) return false;
-    if (excludeHardUnlocks && isRestrictedUnlock(c) && !collabIdSet.has(c.id)) return false;
-    return true;
-  });
-
-  const latePool = CHAMPIONS.filter((c) => {
-    if (c.id === SMEECH.id || c.id === SONA.id || c.id === BARON.id) return false;
-    if (excludeHardUnlocks && isRestrictedUnlock(c) && !collabIdSet.has(c.id)) return false;
-    return true;
-  });
-
-  const noUnlockPool = CHAMPIONS.filter((c) => {
-    if (c.cost >= 7) return false;
-    return !isAnyUnlock(c);
-  });
 
   const continuityScore = (units: Champion[], prevSet: Set<string>, weight: number) => {
     let s = 0;
@@ -1585,6 +1812,7 @@ export function generateMatchPlan(
     }
     s += balanceScore(m, 2, target >= 5 ? 2 : 1);
     if (m.jazzBreakpoint > 0) s += 18 + m.jazzBonusPct * 4;
+    s += focusPowerBonus(m, damageFocus, 0.55);
     for (let i = 0; i < units.length; i++) {
       const id = units[i].id;
       if (ctx.champIsAnyUnlock.get(id)) s -= 6;
@@ -1593,15 +1821,21 @@ export function generateMatchPlan(
     return s;
   };
 
+  // 嫖到的 4 费卡是玩家已拥有的牌，不占用商店概率，但仍遵守解锁等级门槛
+  const earlierPivotAt4 =
+    pivotCarry && canAppearAtLevel(pivotCarry, 4) ? [pivotCarry] : [];
+  const earlierPivotAt5 =
+    pivotCarry && canAppearAtLevel(pivotCarry, 5) ? [pivotCarry] : [];
+
   const early4 = optimizeBoard({
     targetSize: 4,
     pool: early4Pool,
-    lockedUnits: [],
+    lockedUnits: earlierPivotAt4,
     ctx,
     collabIdSet,
     emblems,
     seed: baseSeed + 101,
-    restarts: 8,
+    restarts: 5,
     scoreFn: (u, m) => scoreEarly(u, m, 4),
   });
 
@@ -1609,13 +1843,14 @@ export function generateMatchPlan(
   const early5 = optimizeBoard({
     targetSize: 5,
     pool: early5Pool,
-    lockedUnits: [],
+    lockedUnits: earlierPivotAt5,
     ctx,
     collabIdSet,
     emblems,
     seed: baseSeed + 102,
-    restarts: 8,
-    scoreFn: (u, m) => scoreEarly(u, m, 5) + continuityScore(u, early4Set, 24),
+    restarts: 5,
+    scoreFn: (u, m) =>
+      scoreEarly(u, m, 5) + continuityScore(u, early4Set, 40),
   });
 
   // ==================== 阶段 2：中期稳血 (6 / 7 人口) ====================
@@ -1641,7 +1876,9 @@ export function generateMatchPlan(
     }
     if (m.jazzBreakpoint > 0) s += 26 + m.jazzBonusPct * 6;
     s += balanceScore(m, level >= 7 ? 3 : 2, 2);
-    s += continuityScore(units, prevSet, ignoreCollab ? 18 : level >= 7 ? 34 : 26);
+    s += focusPowerBonus(m, damageFocus, 0.65);
+    s -= m.highCostUnpinnedMeleeCarryCount * 55;
+    s += continuityScore(units, prevSet, ignoreCollab ? 24 : level >= 7 ? 42 : 34);
     if (ignoreCollab) {
       // 没来合奏时保血过渡：控 4 费数量 0~2，尽量前排扎实+主 C 带装备
       if (m.fourCostCount >= 1 && m.fourCostCount <= 2) s += 24;
@@ -1656,15 +1893,20 @@ export function generateMatchPlan(
     return s;
   };
 
+  const pivotAt6 =
+    pivotCarry && canAppearAtLevel(pivotCarry, 6) ? [pivotCarry] : [];
+  const pivotAt7 =
+    pivotCarry && canAppearAtLevel(pivotCarry, 7) ? [pivotCarry] : [];
+
   const mid6 = optimizeBoard({
     targetSize: 6,
     pool: mid6Pool,
-    lockedUnits: [],
+    lockedUnits: pivotAt6,
     ctx,
     collabIdSet,
     emblems,
     seed: baseSeed + 201,
-    restarts: 8,
+    restarts: 5,
     scoreFn: (u, m) => scoreMid(u, m, early5Set, 6, false),
   });
 
@@ -1672,24 +1914,24 @@ export function generateMatchPlan(
   const mid7 = optimizeBoard({
     targetSize: 7,
     pool: mid7Pool,
-    lockedUnits: [],
+    lockedUnits: pivotAt7,
     ctx,
     collabIdSet,
     emblems,
     seed: baseSeed + 202,
-    restarts: 8,
+    restarts: 5,
     scoreFn: (u, m) => scoreMid(u, m, mid6Set, 7, false),
   });
 
   const mid7NoCollab = optimizeBoard({
     targetSize: 7,
     pool: mid7Pool,
-    lockedUnits: [],
+    lockedUnits: pivotAt7,
     ctx,
     collabIdSet,
     emblems,
     seed: baseSeed + 203,
-    restarts: 8,
+    restarts: 5,
     scoreFn: (u, m) => scoreMid(u, m, mid6Set, 7, true),
   });
   const mid7NoCollabSet = new Set(mid7NoCollab.units.map((u) => u.id));
@@ -1705,6 +1947,7 @@ export function generateMatchPlan(
     targetHighCarryMin: 1,
     targetHighCarryMax: 2,
     preferSameDmg: true,
+    dmgPref: damageFocus,
     rewardCoreSupport: 22,
   };
 
@@ -1717,12 +1960,12 @@ export function generateMatchPlan(
   const lv8Collab = optimizeBoard({
     targetSize: 8,
     pool: lv8PoolWithPinned,
-    lockedUnits: [],
+    lockedUnits: lv8LockedCombat,
     ctx,
     collabIdSet,
     emblems,
     seed: baseSeed + 301,
-    restarts: 10,
+    restarts: 7,
     scoreFn: (units, m) => {
       let s = sumCombatPower(units) * 0.55;
       s -= m.oneCostCount > 2 ? (m.oneCostCount - 2) * 18 : 0;
@@ -1731,12 +1974,13 @@ export function generateMatchPlan(
       s += m.activeNonUniqueCount * 20;
       s += m.activeUniqueCount * 10;
       s += compStructureScore(m, lv8StructureBase);
+      s += focusPowerBonus(m, damageFocus, 0.32);
       s += m.metaScore * 0.35;
       if (m.collabBreakpoint >= 3) s += 110;
       if (m.collabBreakpoint >= 5) s += 18;
       if (m.jazzBreakpoint > 0) s += 28 + m.jazzBonusPct * 6;
       s += balanceScore(m, 3, 2);
-      s += continuityScore(units, mid7Set, 18);
+      s += continuityScore(units, mid7Set, 24);
       s -= easyUnlockPenalty(units);
       return s;
     },
@@ -1750,7 +1994,7 @@ export function generateMatchPlan(
     collabIdSet,
     emblems,
     seed: baseSeed + 302,
-    restarts: 10,
+    restarts: 7,
     scoreFn: (units, m) => {
       let s = sumCombatPower(units) * 0.55;
       s -= m.oneCostCount > 2 ? (m.oneCostCount - 2) * 18 : 0;
@@ -1759,6 +2003,7 @@ export function generateMatchPlan(
       s += m.activeNonUniqueCount * 22;
       s += m.activeUniqueCount * 6;
       s += compStructureScore(m, lv8StructureBase);
+      s += focusPowerBonus(m, damageFocus, 0.32);
       s += m.core4ActiveTraitLinks * 4 + m.core4SupportUnits * 3;
       s += m.metaScore * 0.25;
       if (m.jazzBreakpoint > 0) s += 28 + m.jazzBonusPct * 6;
@@ -1767,7 +2012,7 @@ export function generateMatchPlan(
       for (let i = 0; i < units.length; i++) {
         if (mid7Set.has(units[i].id)) keptFromMid7++;
       }
-      s += keptFromMid7 * 22;
+      s += keptFromMid7 * 26;
       if (!pinnedCores && keptFromMid7 < 3) {
         s -= (3 - keptFromMid7) * 55;
       }
@@ -1776,19 +2021,12 @@ export function generateMatchPlan(
     },
   });
 
-  // 方案 C：迫降 84 保分版（严格限定 cost <= 4，支持指定主 C 如金克丝/阿狸/梅尔/永恩）
+  // 方案 C：迫降 84 保分版（严格限定 cost <= 4，与嫖牌核心/锁定主C及全局输出路线一致）
   const lv8Pool84 = basePool.filter((c) => c.cost <= 4);
-  const lv8Locked84 = pivotCarry ? [pivotCarry] : mergeLocked([], 4, 4);
+  const lv8Locked84 = mergeLocked(pivotCarry ? [pivotCarry] : [], 4, 4);
   for (const c of lv8Locked84) {
     if (!lv8Pool84.some((u) => u.id === c.id)) lv8Pool84.push(c);
   }
-  const pivotDmgPref: 'ap' | 'ad' | null = pivotCarry
-    ? getChampionDmgType(pivotCarry) === 1
-      ? 'ap'
-      : getChampionDmgType(pivotCarry) === 2
-      ? 'ad'
-      : null
-    : null;
 
   const lv8Pivot84 = optimizeBoard({
     targetSize: 8,
@@ -1798,7 +2036,7 @@ export function generateMatchPlan(
     collabIdSet,
     emblems,
     seed: baseSeed + 303 + (pivotCarry ? hashStrings([pivotCarry.id]) % 997 : 0),
-    restarts: 12,
+    restarts: 9,
     scoreFn: (units, m) => {
       let s = sumCombatPower(units) * 0.55;
       s -= m.oneCostCount > 2 ? (m.oneCostCount - 2) * 18 : 0;
@@ -1808,9 +2046,10 @@ export function generateMatchPlan(
       s += m.activeUniqueCount * 6;
       s += compStructureScore(m, {
         ...lv8StructureBase,
-        dmgPref: pivotDmgPref,
+        dmgPref: damageFocus,
         rewardCoreSupport: 24,
       });
+      s += focusPowerBonus(m, damageFocus, 0.32);
       s += m.core4ActiveTraitLinks * 6 + m.core4SupportUnits * 5;
       s += m.metaScore * 0.4;
       if (m.jazzBreakpoint > 0) s += 24 + m.jazzBonusPct * 6;
@@ -1836,6 +2075,14 @@ export function generateMatchPlan(
       m.activeNonUniqueCount >= 9
         ? 2000 + (m.activeNonUniqueCount - 9) * 35
         : m.activeNonUniqueCount * 180;
+
+    const sameHighCarry =
+      damageFocus === 'ap' ? m.highCostApCarryCount : m.highCostAdCarryCount;
+    const otherHighCarry =
+      damageFocus === 'ap' ? m.highCostAdCarryCount : m.highCostApCarryCount;
+    s += (sameHighCarry - otherHighCarry) * 24;
+    s += focusPowerBonus(m, damageFocus, 0.45);
+    s -= m.highCostUnpinnedMeleeCarryCount * 40;
 
     if (mode === 'combat') {
       s += sumCombatPower(units) * 0.9;
@@ -1864,7 +2111,7 @@ export function generateMatchPlan(
     collabIdSet,
     emblems,
     seed: baseSeed + 401,
-    restarts: 12,
+    restarts: 10,
     scoreFn: (u, m) => scoreLv9Unlock(u, m, 'combat'),
     mustSatisfy: (m) => m.activeNonUniqueCount >= 9,
   });
@@ -1878,7 +2125,7 @@ export function generateMatchPlan(
       collabIdSet,
       emblems,
       seed: baseSeed + 499,
-      restarts: 16,
+      restarts: 12,
       scoreFn: (u, m) => scoreLv9Unlock(u, m, 'combat'),
       mustSatisfy: (m) => m.activeNonUniqueCount >= 9,
     });
@@ -1895,7 +2142,7 @@ export function generateMatchPlan(
     collabIdSet,
     emblems,
     seed: baseSeed + 402,
-    restarts: 14,
+    restarts: 10,
     scoreFn: (u, m) => scoreLv9Unlock(u, m, 'fast_pve'),
     mustSatisfy: (m) => m.activeNonUniqueCount >= 9,
   });
@@ -1920,7 +2167,7 @@ export function generateMatchPlan(
     collabIdSet,
     emblems,
     seed: baseSeed + 501,
-    restarts: 12,
+    restarts: 9,
     scoreFn: (units, m) => {
       let s = sumCombatPower(units) * 0.7;
       s -= m.oneCostCount * 34;
@@ -1936,8 +2183,10 @@ export function generateMatchPlan(
         targetHighCarryMin: 1,
         targetHighCarryMax: 2,
         preferSameDmg: true,
+        dmgPref: damageFocus,
         rewardCoreSupport: 18,
       });
+      s += focusPowerBonus(m, damageFocus, 0.25);
       // 五六阶段围绕 2C + 2坦 搭配羁绊
       if (m.highCostTankCount === 2) s += 16;
       s += m.core4ActiveTraitLinks * 9 + m.core4SupportUnits * 7;
@@ -1965,7 +2214,7 @@ export function generateMatchPlan(
     collabIdSet,
     emblems,
     seed: baseSeed + 502,
-    restarts: 10,
+    restarts: 7,
     scoreFn: (units, m) => {
       let s = sumCombatPower(units) * 0.7;
       s -= lowCostPenalty(units, 26, 10);
@@ -1979,8 +2228,10 @@ export function generateMatchPlan(
         targetHighCarryMin: 1,
         targetHighCarryMax: 2,
         preferSameDmg: true,
+        dmgPref: damageFocus,
         rewardCoreSupport: 16,
       });
+      s += focusPowerBonus(m, damageFocus, 0.25);
       if (m.highCostTankCount === 2) s += 14;
       s += m.core4ActiveTraitLinks * 7 + m.core4SupportUnits * 5;
       s += m.metaScore * 0.35;
@@ -2012,7 +2263,7 @@ export function generateMatchPlan(
     collabIdSet,
     emblems,
     seed: baseSeed + 600,
-    restarts: 14,
+    restarts: 10,
     scoreFn: (units, m) => {
       let s = sumCombatPower(units) * 0.75;
       s -= m.oneCostCount * 48;
@@ -2027,9 +2278,11 @@ export function generateMatchPlan(
         maxFiveCost: 4,
         targetHighCarryMin: 1,
         targetHighCarryMax: 2,
-        preferSameDmg: false,
+        preferSameDmg: true,
+        dmgPref: damageFocus,
         rewardCoreSupport: 16,
       });
+      s += focusPowerBonus(m, damageFocus, 0.25);
       if (m.highCostTankCount === 2) s += 18;
       s += m.core4ActiveTraitLinks * 10 + m.core4SupportUnits * 7;
       s += m.metaScore * 0.45;
@@ -2056,7 +2309,7 @@ export function generateMatchPlan(
     collabIdSet,
     emblems,
     seed: baseSeed + 601,
-    restarts: 12,
+    restarts: 9,
     scoreFn: (units, m) => {
       let s = sumCombatPower(units) * 0.75;
       s -= lowCostPenalty(units, 26, 10);
@@ -2069,9 +2322,11 @@ export function generateMatchPlan(
         maxFiveCost: 4,
         targetHighCarryMin: 1,
         targetHighCarryMax: 2,
-        preferSameDmg: false,
+        preferSameDmg: true,
+        dmgPref: damageFocus,
         rewardCoreSupport: 16,
       });
+      s += focusPowerBonus(m, damageFocus, 0.25);
       if (m.highCostTankCount === 2) s += 14;
       s += m.core4ActiveTraitLinks * 7 + m.core4SupportUnits * 5;
       s += m.metaScore * 0.35;
@@ -2093,12 +2348,14 @@ export function generateMatchPlan(
     collabIdSet,
     emblems,
     seed: baseSeed + 602,
-    restarts: 10,
+    restarts: 7,
     scoreFn: (units, m) => {
       let s = sumCombatPower(units) * 0.9;
       s += m.activeNonUniqueCount * 16;
       s += m.activeUniqueCount * 14;
       s += m.metaScore * 0.25;
+      s += focusPowerBonus(m, damageFocus, 0.35);
+      s -= m.highCostUnpinnedMeleeCarryCount * 30;
       if (m.collabBreakpoint >= 5) s += 420;
       else s += m.collabCount * 55;
       if (m.jazzBreakpoint > 0) s += 40 + m.jazzBonusPct * 6;
@@ -2121,8 +2378,9 @@ export function generateMatchPlan(
     prevUnits: mid7.units,
     collabIdSet,
     pinnedCores,
+    damageFocus,
     benchPrepUnits,
-    keepOnBench: buildKeepOnBench({
+    keepOnBench: makeKeepOnBench({
       stageKey: 'lv8',
       level: 8,
       boardUnits: lv8Collab.units,
@@ -2133,7 +2391,7 @@ export function generateMatchPlan(
       lv9SmeechUnits: lv9SmeechHighCap.units,
       inspirationDone,
     }),
-    flexAlternatives: buildFlexAlternatives({
+    flexAlternatives: makeFlexAlternatives({
       stageKey: 'lv8',
       boardUnits: lv8Collab.units,
       evaluation: lv8Collab.evaluation,
@@ -2169,8 +2427,9 @@ export function generateMatchPlan(
     prevUnits: mid7.units,
     collabIdSet,
     pinnedCores,
+    damageFocus,
     benchPrepUnits,
-    keepOnBench: buildKeepOnBench({
+    keepOnBench: makeKeepOnBench({
       stageKey: 'lv8',
       level: 8,
       boardUnits: lv8Combat.units,
@@ -2181,7 +2440,7 @@ export function generateMatchPlan(
       lv9SmeechUnits: lv9SmeechHighCap.units,
       inspirationDone,
     }),
-    flexAlternatives: buildFlexAlternatives({
+    flexAlternatives: makeFlexAlternatives({
       stageKey: 'lv8',
       boardUnits: lv8Combat.units,
       evaluation: lv8Combat.evaluation,
@@ -2215,6 +2474,9 @@ export function generateMatchPlan(
       (c) =>
         c.cost === 5 &&
         !lv8Pivot84BoardIds.has(c.id) &&
+        (isTankChampion(c) ||
+          ((!getChampionDmgPref(c) || getChampionDmgPref(c) === damageFocus) &&
+            !(isMeleeCarryChampion(c) && !collabIdSet.has(c.id)))) &&
         c.traits.some((t) => lv8Pivot84ActiveTraits.has(t))
     )
     .sort((a, b) => {
@@ -2260,10 +2522,12 @@ export function generateMatchPlan(
     score: lv8Pivot84.score,
     prevUnits: pivotCarry ? mid7NoCollab.units : mid7NoCollab.units,
     collabIdSet,
+    pinnedCores,
+    damageFocus,
     benchPrepUnits,
     boardMode: 'pivot84',
     keepOnBench: lv8Pivot84Keep.slice(0, 6),
-    flexAlternatives: buildFlexAlternatives({
+    flexAlternatives: makeFlexAlternatives({
       stageKey: 'lv8',
       boardUnits: lv8Pivot84.units,
       evaluation: lv8Pivot84.evaluation,
@@ -2293,8 +2557,8 @@ export function generateMatchPlan(
       '3-5 没开出 3 合奏或 4-1 灵光 < 8 且血量 < 55：即使此时商店来了合奏也绝不要强转合奏！直接围绕主 C 主坦（1~2 高费主坦 + 1~2 同类主 C）凑低/中费羁绊稳血吃分，有余力上 9 再慢慢换 5 费！',
       '4 阶段不要全上高费卡！全员高费既难追 2 星又缺羁绊，优先主 C + 主坦找装备、低中费挂件围绕核心做羁绊。',
       pivotCarry
-        ? `当前已锁定【${pivotCarry.name}】作为迫降主 C，上方可随时切换自然来牌的其他 4 费主 C（金克丝/阿狸/梅尔/永恩等）。`
-        : '可在上方「迫降 84 指定主 C」栏点击你本局自然白嫖到的 4 费主 C（如金克丝），一键重算围绕它的 84 骨架！',
+        ? `当前已锁定【${pivotCarry.name}】作为嫖牌过渡主 C（${routeLabel}），上方可随时切换自然来牌的其他同系 4 费主 C（金克丝/霞/烬/阿狸/梅尔/悠米等）。`
+        : '可在上方「嫖牌过渡核心」栏点击你本局前期白嫖到的 4 费主 C（如霞/金克丝/阿狸），一键重算围绕它的前期过渡与全部阶段路线！',
     ],
     economyTip: '4-2 果断 D 到 10~20 金锁血；锁不住 8 级 D 干，锁住了 5 阶段再上 9 慢慢把低费挂件升级为联动 5 费。',
   });
@@ -2311,7 +2575,8 @@ export function generateMatchPlan(
     prevUnits: primaryLv8.units, // 与8级实战阵容对比，而非9级临时解锁阵
     collabIdSet,
     pinnedCores,
-    keepOnBench: buildKeepOnBench({
+    damageFocus,
+    keepOnBench: makeKeepOnBench({
       stageKey: 'lv9_smeech',
       level: 9,
       boardUnits: lv9SmeechHighCap.units,
@@ -2322,7 +2587,7 @@ export function generateMatchPlan(
       lv9SmeechUnits: lv9SmeechHighCap.units,
       inspirationDone,
     }),
-    flexAlternatives: buildFlexAlternatives({
+    flexAlternatives: makeFlexAlternatives({
       stageKey: 'lv9_smeech',
       boardUnits: lv9SmeechHighCap.units,
       evaluation: lv9SmeechHighCap.evaluation,
@@ -2339,7 +2604,7 @@ export function generateMatchPlan(
     }),
     coachingTips: [
       '换牌对照的是你的【8级实战主力】，刚刚凑9羁绊的工具牌可以直接卖掉换经济！',
-      '后期单卡质量（2星4/5费）远大于多挂一个低费小羁绊，优先把肉装和战士装给到高费核心。',
+      `后期单卡质量（2星4/5费）远大于多挂一个低费小羁绊，优先把肉装与【${routeLabel}】输出装给到高费核心。`,
       inspirationDone
         ? '灵光已满 20，安心稳血存钱冲 10 级直接迎接娑娜！'
         : `注意：灵光还差 ${remainInsp} 次，若还没攒满可切换隔壁【3合奏补灵光版】再叠几回合。`,
@@ -2358,7 +2623,9 @@ export function generateMatchPlan(
     score: lv9SmeechCollab.score,
     prevUnits: primaryLv8.units,
     collabIdSet,
-    keepOnBench: buildKeepOnBench({
+    pinnedCores,
+    damageFocus,
+    keepOnBench: makeKeepOnBench({
       stageKey: 'lv9_smeech',
       level: 9,
       boardUnits: lv9SmeechCollab.units,
@@ -2369,7 +2636,7 @@ export function generateMatchPlan(
       lv9SmeechUnits: lv9SmeechHighCap.units,
       inspirationDone,
     }),
-    flexAlternatives: buildFlexAlternatives({
+    flexAlternatives: makeFlexAlternatives({
       stageKey: 'lv9_smeech',
       boardUnits: lv9SmeechCollab.units,
       evaluation: lv9SmeechCollab.evaluation,
@@ -2386,7 +2653,7 @@ export function generateMatchPlan(
     }),
     coachingTips: [
       `当前每回合最多叠 ${lv9SmeechCollab.evaluation.inspirationsPerRound} 次灵光，满 20 后立刻切回【高费九五实战版】把低费合奏换掉！`,
-      '把前期物理/战士打工装全移给史密奇，让他稳定释放节拍技能并吐未激活纹章。',
+      `前期按【${routeLabel}】路线做的输出装无缝继承给同系主C；史密奇固定带汲取剑/泰坦等战士装，不占用主C装备散件。`,
     ],
     economyTip: '边叠灵光边存钱上10级，若血量跌破30则在9级D出2星史密奇和2星前排吃分。',
   });
@@ -2404,7 +2671,8 @@ export function generateMatchPlan(
       prevUnits: lv9SmeechHighCap.units,
       collabIdSet,
       pinnedCores,
-      keepOnBench: buildKeepOnBench({
+      damageFocus,
+      keepOnBench: makeKeepOnBench({
         stageKey: 'lv10_cap',
         level: 10,
         boardUnits: lv10HighCost.units,
@@ -2415,7 +2683,7 @@ export function generateMatchPlan(
         lv9SmeechUnits: lv9SmeechHighCap.units,
         inspirationDone: true,
       }),
-      flexAlternatives: buildFlexAlternatives({
+      flexAlternatives: makeFlexAlternatives({
         stageKey: 'lv10_cap',
         boardUnits: lv10HighCost.units,
         evaluation: lv10HighCost.evaluation,
@@ -2451,7 +2719,8 @@ export function generateMatchPlan(
       prevUnits: lv9SmeechHighCap.units,
       collabIdSet,
       pinnedCores,
-      keepOnBench: buildKeepOnBench({
+      damageFocus,
+      keepOnBench: makeKeepOnBench({
         stageKey: 'lv10_cap',
         level: 10,
         boardUnits: lv10Cap3.units,
@@ -2462,7 +2731,7 @@ export function generateMatchPlan(
         lv9SmeechUnits: lv9SmeechHighCap.units,
         inspirationDone: true,
       }),
-      flexAlternatives: buildFlexAlternatives({
+      flexAlternatives: makeFlexAlternatives({
         stageKey: 'lv10_cap',
         boardUnits: lv10Cap3.units,
         evaluation: lv10Cap3.evaluation,
@@ -2498,7 +2767,9 @@ export function generateMatchPlan(
         score: lv10Cap5.score,
         prevUnits: lv9SmeechHighCap.units,
         collabIdSet,
-        keepOnBench: buildKeepOnBench({
+        pinnedCores,
+        damageFocus,
+        keepOnBench: makeKeepOnBench({
           stageKey: 'lv10_cap',
           level: 10,
           boardUnits: lv10Cap5.units,
@@ -2509,7 +2780,7 @@ export function generateMatchPlan(
           lv9SmeechUnits: lv9SmeechHighCap.units,
           inspirationDone: true,
         }),
-        flexAlternatives: buildFlexAlternatives({
+        flexAlternatives: makeFlexAlternatives({
           stageKey: 'lv10_cap',
           boardUnits: lv10Cap5.units,
           evaluation: lv10Cap5.evaluation,
@@ -2553,7 +2824,9 @@ export function generateMatchPlan(
           score: early4.score,
           prevUnits: [],
           collabIdSet,
-          keepOnBench: buildKeepOnBench({
+          pinnedCores,
+          damageFocus,
+          keepOnBench: makeKeepOnBench({
             stageKey: 'early',
             level: 4,
             boardUnits: early4.units,
@@ -2565,7 +2838,7 @@ export function generateMatchPlan(
             lv9SmeechUnits: lv9SmeechHighCap.units,
             inspirationDone,
           }),
-          flexAlternatives: buildFlexAlternatives({
+          flexAlternatives: makeFlexAlternatives({
             stageKey: 'early',
             boardUnits: early4.units,
             evaluation: early4.evaluation,
@@ -2584,7 +2857,7 @@ export function generateMatchPlan(
             early4.evaluation.collabBreakpoint >= 3
               ? '恭喜！4人口直接激活3合奏，从2阶段就开始稳定叠灵光一闪并白嫖免费牌！'
               : `当前低费合奏仅 ${early4.evaluation.collabCount} 个，切勿硬留弱卡掉血，优先保证2星前排打连胜。`,
-            '琴女的启动装（蓝霸服/青龙刀/羊刀）可直接先合成给后排打工仔提升战力。',
+            `${pivotRouteTip}。优先合成${routeItemHint}，后续所有阶段无缝继承；琴女启动装可先给同系打工仔。`,
           ],
           economyTip: '2-1拉4人口，优先走连胜；经济海克斯（升级咯/利滚利/清晰头脑）必拿。',
         }),
@@ -2599,7 +2872,9 @@ export function generateMatchPlan(
           score: early5.score,
           prevUnits: early4.units,
           collabIdSet,
-          keepOnBench: buildKeepOnBench({
+          pinnedCores,
+          damageFocus,
+          keepOnBench: makeKeepOnBench({
             stageKey: 'early',
             level: 5,
             boardUnits: early5.units,
@@ -2611,7 +2886,7 @@ export function generateMatchPlan(
             lv9SmeechUnits: lv9SmeechHighCap.units,
             inspirationDone,
           }),
-          flexAlternatives: buildFlexAlternatives({
+          flexAlternatives: makeFlexAlternatives({
             stageKey: 'early',
             boardUnits: early5.units,
             evaluation: early5.evaluation,
@@ -2627,8 +2902,8 @@ export function generateMatchPlan(
             diagnosis,
           }),
           coachingTips: [
-            '5人口尽量把前排顶到2-3人，保证合奏弈子存活时间，触发更多次8下伤害灵光。',
-            '遇到爵士乐单卡（卢锡安/巴德/加里奥）可顺手留备战席。',
+            `${pivotRouteTip}；前中期不要把物理/法系输出装混做，否则后期只能跨系硬转。`,
+            '5人口尽量把前排顶到2-3人，保证合奏弈子存活时间，触发更多次8下伤害灵光；遇到爵士乐单卡（卢锡安/巴德/加里奥）可顺手留备战席。',
           ],
           economyTip: '2-5拉5人口，选秀优先抢眼泪/大棒/水滴/狂徒配件。',
         }),
@@ -2653,7 +2928,9 @@ export function generateMatchPlan(
           score: mid6.score,
           prevUnits: early5.units,
           collabIdSet,
-          keepOnBench: buildKeepOnBench({
+          pinnedCores,
+          damageFocus,
+          keepOnBench: makeKeepOnBench({
             stageKey: 'mid',
             level: 6,
             boardUnits: mid6.units,
@@ -2665,7 +2942,7 @@ export function generateMatchPlan(
             lv9SmeechUnits: lv9SmeechHighCap.units,
             inspirationDone,
           }),
-          flexAlternatives: buildFlexAlternatives({
+          flexAlternatives: makeFlexAlternatives({
             stageKey: 'mid',
             boardUnits: mid6.units,
             evaluation: mid6.evaluation,
@@ -2684,7 +2961,7 @@ export function generateMatchPlan(
             mid6.evaluation.collabBreakpoint >= 3
               ? `当前每回合最高可叠 ${mid6.evaluation.inspirationsPerRound} 次灵光一闪，记得在顶部进度条点击记录！`
               : '6人口是凑齐3合奏的关键节点，如仍差1张且经济允许可轻搜1~2次。',
-            '主坦装备（狂徒/石像鬼/龙牙）尽快合成，前排站得住后排才能打满伤害。',
+            `主坦装备（狂徒/石像鬼/龙牙）尽快合成；输出装只做【${routeLabel}】系（${routeItemHint}），保证中期主C与终局同类型。`,
           ],
           economyTip: '3-2拉6人口，尽量维持50金利息，只有连胜且对子多才考虑小 D 2~3 次。',
         }),
@@ -2699,7 +2976,9 @@ export function generateMatchPlan(
           score: mid7.score,
           prevUnits: mid6.units,
           collabIdSet,
-          keepOnBench: buildKeepOnBench({
+          pinnedCores,
+          damageFocus,
+          keepOnBench: makeKeepOnBench({
             stageKey: 'mid',
             level: 7,
             boardUnits: mid7.units,
@@ -2711,7 +2990,7 @@ export function generateMatchPlan(
             lv9SmeechUnits: lv9SmeechHighCap.units,
             inspirationDone,
           }),
-          flexAlternatives: buildFlexAlternatives({
+          flexAlternatives: makeFlexAlternatives({
             stageKey: 'mid',
             boardUnits: mid7.units,
             evaluation: mid7.evaluation,
@@ -2743,8 +3022,10 @@ export function generateMatchPlan(
           score: mid7NoCollab.score,
           prevUnits: mid6.units,
           collabIdSet,
+          pinnedCores,
+          damageFocus,
           boardMode: 'pivot84',
-          keepOnBench: buildKeepOnBench({
+          keepOnBench: makeKeepOnBench({
             stageKey: 'mid',
             level: 7,
             boardUnits: mid7NoCollab.units,
@@ -2756,7 +3037,7 @@ export function generateMatchPlan(
             lv9SmeechUnits: lv9SmeechHighCap.units,
             inspirationDone: true,
           }),
-          flexAlternatives: buildFlexAlternatives({
+          flexAlternatives: makeFlexAlternatives({
             stageKey: 'mid',
             boardUnits: mid7NoCollab.units,
             evaluation: mid7NoCollab.evaluation,
@@ -2816,8 +3097,10 @@ export function generateMatchPlan(
           score: lv9UnlockCombat.score,
           prevUnits: primaryLv8.units,
           collabIdSet,
+          pinnedCores,
+          damageFocus,
           temporaryUnlockUnits: tempUnlockCombat,
-          keepOnBench: buildKeepOnBench({
+          keepOnBench: makeKeepOnBench({
             stageKey: 'lv9_unlock',
             level: 9,
             boardUnits: lv9UnlockCombat.units,
@@ -2828,7 +3111,7 @@ export function generateMatchPlan(
             lv9SmeechUnits: lv9SmeechHighCap.units,
             inspirationDone,
           }),
-          flexAlternatives: buildFlexAlternatives({
+          flexAlternatives: makeFlexAlternatives({
             stageKey: 'lv9_unlock',
             boardUnits: lv9UnlockCombat.units,
             evaluation: lv9UnlockCombat.evaluation,
@@ -2860,8 +3143,10 @@ export function generateMatchPlan(
           score: lv9UnlockFast.score,
           prevUnits: primaryLv8.units,
           collabIdSet,
+          pinnedCores,
+          damageFocus,
           temporaryUnlockUnits: tempUnlockFast,
-          keepOnBench: buildKeepOnBench({
+          keepOnBench: makeKeepOnBench({
             stageKey: 'lv9_unlock',
             level: 9,
             boardUnits: lv9UnlockFast.units,
@@ -2872,7 +3157,7 @@ export function generateMatchPlan(
             lv9SmeechUnits: lv9SmeechHighCap.units,
             inspirationDone,
           }),
-          flexAlternatives: buildFlexAlternatives({
+          flexAlternatives: makeFlexAlternatives({
             stageKey: 'lv9_unlock',
             boardUnits: lv9UnlockFast.units,
             evaluation: lv9UnlockFast.evaluation,

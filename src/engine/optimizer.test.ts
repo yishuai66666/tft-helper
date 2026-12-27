@@ -10,9 +10,11 @@ import {
   UNIQUE_TRAITS,
 } from '../data/dataset';
 import { DEFAULT_META_STATS } from '../data/metaStatsService';
-import { COLLAB_PRESETS, UNLOCK_CONDITIONS } from '../data/s19Meta';
+import { COLLAB_PRESETS, PIVOT_84_CARRIES, UNLOCK_CONDITIONS } from '../data/s19Meta';
 import { generateMatchPlan } from './optimizer';
 import { evaluateBoard, SONA_PRODUCER_BANDS } from './traits';
+import { isMeleeCarryChampion } from './damageUtils';
+import { parsePersistedPlannerState } from '../data/plannerStorage';
 
 function seededShuffle<T>(arr: T[], seed: number): T[] {
   const out = [...arr];
@@ -555,5 +557,165 @@ describe('Multi-Stage Optimizer & Coaching Features', () => {
     expect(lv10Pinned.units.some((u) => u.id === jinx.id)).toBe(true);
     expect(lv10Pinned.units.some((u) => u.id === leona.id)).toBe(true);
     expect(lv10Pinned.units.some((u) => u.id === garen.id)).toBe(true);
+  });
+});
+
+describe('Planner Persistence, Looted 4-Cost Pivot & Global Damage Route', () => {
+  it('sanitizes and restores persisted collab cards and inspiration progress', () => {
+    const ids = COLLAB_PRESETS[0].names.map((n) => CHAMPION_BY_NAME.get(n)!.id);
+    const xayah = CHAMPION_BY_NAME.get('霞')!;
+    const jinx = CHAMPION_BY_NAME.get('金克丝')!;
+    const leona = CHAMPION_BY_NAME.get('蕾欧娜')!;
+
+    const parsed = parsePersistedPlannerState(
+      JSON.stringify({
+        selectedCollabIds: ids,
+        emblems: { 法师: 2, 不存在羁绊: 1 },
+        excludeHardUnlocks: false,
+        useMetaStrength: false,
+        inspirationCount: 17,
+        pivotCarryId: xayah.id,
+        coreCarryIds: [jinx.id],
+        coreTankIds: [leona.id],
+        activeStageKey: 'mid',
+        activeVariantIndex: 1,
+        activeView: 'rankings',
+      })
+    );
+    expect(parsed.selectedCollabIds).toEqual(ids);
+    expect(parsed.emblems).toEqual({ 法师: 2 });
+    expect(parsed.inspirationCount).toBe(17);
+    expect(parsed.pivotCarryId).toBe(xayah.id);
+    expect(parsed.coreCarryIds).toEqual([jinx.id]);
+    expect(parsed.coreTankIds).toEqual([leona.id]);
+    expect(parsed.activeStageKey).toBe('mid');
+    expect(parsed.activeVariantIndex).toBe(1);
+    expect(parsed.excludeHardUnlocks).toBe(false);
+    expect(parsed.activeView).toBe('rankings');
+
+    expect(parsePersistedPlannerState('not-json')).toEqual({});
+    const cleaned = parsePersistedPlannerState(
+      JSON.stringify({
+        inspirationCount: 999,
+        selectedCollabIds: ['not-a-champion', SONA.id],
+        emblems: { 法师: 5, 伪造: 2 },
+        pivotCarryId: 'missing',
+        activeStageKey: 'unknown',
+        activeVariantIndex: -3,
+        coreCarryIds: [ids[0], ids[0], 'bad'],
+      })
+    );
+    expect(cleaned.inspirationCount).toBe(40);
+    expect(cleaned.selectedCollabIds).toEqual([]);
+    expect(cleaned.emblems).toEqual({ 法师: 3 });
+    expect(cleaned.pivotCarryId).toBeUndefined();
+    expect(cleaned.activeStageKey).toBeUndefined();
+    expect(cleaned.activeVariantIndex).toBeUndefined();
+    expect(cleaned.coreCarryIds).toEqual([ids[0]]);
+  });
+
+  it('supports early/mid transition around a looted 4-cost pivot with one locked damage route', () => {
+    const ids = COLLAB_PRESETS[0].names.map((n) => CHAMPION_BY_NAME.get(n)!.id);
+    const xayah = CHAMPION_BY_NAME.get('霞')!;
+    const ahri = CHAMPION_BY_NAME.get('阿狸')!;
+
+    const planAd = generateMatchPlan(ids, {
+      emblems: {},
+      excludeHardUnlocks: true,
+      inspirationCount: 0,
+      pivotCarryId: xayah.id,
+    });
+    const getVariant = (plan: typeof planAd, stageKey: string, variantKey: string) =>
+      plan.stages.find((s) => s.key === stageKey)!.variants.find((v) => v.key === variantKey)!;
+
+    for (const [stageKey, variantKey] of [
+      ['early', 'early_4'],
+      ['early', 'early_5'],
+      ['mid', 'mid_6'],
+      ['mid', 'mid_7'],
+      ['mid', 'mid_7_no_collab'],
+    ] as const) {
+      const v = getVariant(planAd, stageKey, variantKey);
+      expect(v.units.some((u) => u.id === xayah.id)).toBe(true);
+      expect(v.coreSummary?.damageFocus).toBe('AD物理');
+    }
+
+    for (const stageKey of ['lv8', 'lv9_smeech', 'lv10_cap'] as const) {
+      const stage = planAd.stages.find((s) => s.key === stageKey)!;
+      for (const v of stage.variants) {
+        expect(v.units.some((u) => u.id === xayah.id)).toBe(true);
+        expect(v.coreSummary?.damageFocus).toBe('AD物理');
+      }
+    }
+    const early4 = getVariant(planAd, 'early', 'early_4');
+    expect(early4.keepOnBench.some((k) => k.tag.includes(`围绕${xayah.name}`))).toBe(true);
+
+    const planAp = generateMatchPlan(ids, {
+      emblems: {},
+      excludeHardUnlocks: true,
+      inspirationCount: 20,
+      pivotCarryId: ahri.id,
+    });
+    const focusesAp = new Set(
+      planAp.stages.flatMap((s) => s.variants.map((v) => v.coreSummary?.damageFocus))
+    );
+    expect(focusesAp).toEqual(new Set(['AP法系']));
+    for (const [stageKey, variantKey] of [
+      ['early', 'early_4'],
+      ['early', 'early_5'],
+      ['mid', 'mid_6'],
+      ['mid', 'mid_7'],
+    ] as const) {
+      expect(getVariant(planAp, stageKey, variantKey).units.some((u) => u.id === ahri.id)).toBe(true);
+    }
+    for (const stageKey of ['lv8', 'lv9_smeech', 'lv10_cap'] as const) {
+      const stage = planAp.stages.find((s) => s.key === stageKey)!;
+      for (const v of stage.variants) {
+        expect(v.units.some((u) => u.id === ahri.id)).toBe(true);
+        expect(v.coreSummary?.damageFocus).toBe('AP法系');
+      }
+    }
+  });
+
+  it('keeps a single AD/AP route across every stage and avoids recommending Yone/warrior carries', () => {
+    const yone = CHAMPION_BY_NAME.get('永恩')!;
+    expect(PIVOT_84_CARRIES.some((c) => c.name === '永恩')).toBe(false);
+
+    const dmgPref = (c: { role: string; name: string }): 'ap' | 'ad' | 'none' => {
+      if (c.role.includes('坦克') || c.name === '努努和威朗普') return 'none';
+      if (c.role.includes('魔法')) return 'ap';
+      return 'ad';
+    };
+
+    for (const preset of COLLAB_PRESETS) {
+      const ids = preset.names.map((n) => CHAMPION_BY_NAME.get(n)!.id);
+      const plan = generateMatchPlan(ids, {
+        emblems: {},
+        excludeHardUnlocks: true,
+        inspirationCount: 20,
+      });
+
+      const focuses = new Set(
+        plan.stages.flatMap((s) => s.variants.map((v) => v.coreSummary?.damageFocus))
+      );
+      expect(focuses.size).toBe(1);
+      expect(focuses.has('双核混伤')).toBe(false);
+      const focus = [...focuses][0];
+      const focusPref = focus === 'AP法系' ? 'ap' : 'ad';
+
+      for (const stageKey of ['lv8', 'lv9_smeech', 'lv10_cap'] as const) {
+        const stage = plan.stages.find((s) => s.key === stageKey)!;
+        for (const v of stage.variants) {
+          expect(v.units.some((u) => u.id === yone.id)).toBe(false);
+          const coreHighCarries = (v.coreSummary?.coreCarries || []).filter(
+            (u) => u.cost >= 4 && u.cost <= 5 && u.id !== SONA.id && u.id !== SMEECH.id
+          );
+          for (const core of coreHighCarries) {
+            expect(dmgPref(core)).toBe(focusPref);
+            expect(isMeleeCarryChampion(core)).toBe(false);
+          }
+        }
+      }
+    }
   });
 });

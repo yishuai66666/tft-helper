@@ -1,5 +1,11 @@
 import { SMEECH, SONA } from '../data/dataset';
 import type { Champion, HexCoord, PlacedUnit } from './types';
+import {
+  getChampionDmgPref,
+  isMeleeCarryChampion,
+  isTankChampion,
+  type DamagePref,
+} from './damageUtils';
 
 const FRONTLINE_SLOTS: HexCoord[] = [
   { row: 0, col: 3 },
@@ -65,17 +71,6 @@ function claimSlot(preferred: HexCoord[], used: Set<string>): HexCoord {
   return { row: 0, col: 0 };
 }
 
-function isTankUnit(u: Champion): boolean {
-  return u.role.includes('坦克') || u.name === '努努和威朗普';
-}
-
-function getDmgGroup(u: Champion): 'ap' | 'ad' | 'none' {
-  if (isTankUnit(u)) return 'none';
-  if (u.role.includes('魔法')) return 'ap';
-  if (u.role.includes('物理') || u.role.includes('混伤')) return 'ad';
-  return 'none';
-}
-
 /**
  * 自动将阵容排布至 4×7 蜂巢六边形棋盘，并指派核心装备打工位
  */
@@ -83,8 +78,10 @@ export function autoPositionBoard(
   units: Champion[],
   collabIdSet: ReadonlySet<string>,
   mode: 'collab107' | 'pivot84' = 'collab107',
-  pinnedCores?: { carryIds?: string[]; tankIds?: string[] }
+  pinnedCores?: { carryIds?: string[]; tankIds?: string[] },
+  damageFocus?: DamagePref
 ): PlacedUnit[] {
+  void mode;
   const used = new Set<string>();
 
   const hasSona = units.some((u) => u.id === SONA.id);
@@ -95,7 +92,7 @@ export function autoPositionBoard(
   // 选出装备持有者（双坦 + 双C）
   const sortedByCostDesc = [...units].sort((a, b) => b.cost - a.cost || b.hp - a.hp);
   const tankPool = sortedByCostDesc.filter(
-    (u) => isTankUnit(u) && u.id !== SMEECH.id && u.id !== SONA.id
+    (u) => isTankChampion(u) && u.id !== SMEECH.id && u.id !== SONA.id
   );
   const pinnedTanks = tankPool.filter((u) => pinnedTankSet.has(u.id));
   const otherTanks = tankPool.filter((u) => !pinnedTankSet.has(u.id));
@@ -125,67 +122,63 @@ export function autoPositionBoard(
   if (mainTankHolder) tankHolderIds.add(mainTankHolder.id);
   if (subTankHolder) tankHolderIds.add(subTankHolder.id);
 
-  const nonTankSorted = sortedByCostDesc.filter(
-    (u) =>
-      !tankHolderIds.has(u.id) &&
-      !isTankUnit(u) &&
-      u.id !== SONA.id &&
-      u.id !== SMEECH.id
-  );
-  const pinnedCarries = nonTankSorted.filter((u) => pinnedCarrySet.has(u.id));
-  const otherCarries = nonTankSorted.filter((u) => !pinnedCarrySet.has(u.id));
-  const orderedCarries = [...pinnedCarries, ...otherCarries];
+  const carryRank = (u: Champion): number => {
+    let s = u.cost * 10 + u.hp * 0.001;
+    if (pinnedCarrySet.has(u.id)) s += 100;
+    const pref = getChampionDmgPref(u);
+    if (damageFocus && pref) s += pref === damageFocus ? 6 : -3;
+    if (isMeleeCarryChampion(u)) s -= 5;
+    return s;
+  };
+  const nonTankSorted = sortedByCostDesc
+    .filter(
+      (u) =>
+        !tankHolderIds.has(u.id) &&
+        !isTankChampion(u) &&
+        u.id !== SONA.id &&
+        u.id !== SMEECH.id
+    )
+    .sort((a, b) => carryRank(b) - carryRank(a));
 
+  const orderedCarries = [...nonTankSorted];
   const topCarry = orderedCarries[0] || null;
-  const usePivotBadges =
-    mode === 'pivot84' ||
-    (!hasSona && !hasSmeech && topCarry !== null && getDmgGroup(topCarry) === 'ad');
-
-  let sonaHolder: Champion | null = null;
-  let smeechHolder: Champion | null = null;
-  let mainCarryHolder: Champion | null = null;
-  let subCarryHolder: Champion | null = null;
-
-  if (usePivotBadges) {
-    mainCarryHolder = topCarry;
-    const mainDmg = mainCarryHolder ? getDmgGroup(mainCarryHolder) : 'none';
-    subCarryHolder =
-      orderedCarries.find(
-        (u) => u.id !== mainCarryHolder?.id && pinnedCarrySet.has(u.id)
-      ) ||
-      orderedCarries.find(
-        (u) =>
-          u.id !== mainCarryHolder?.id &&
-          u.cost >= 4 &&
-          mainDmg !== 'none' &&
-          getDmgGroup(u) === mainDmg
-      ) ||
-      orderedCarries.find((u) => u.id !== mainCarryHolder?.id && u.cost >= 4) ||
-      (units.length >= 7
-        ? orderedCarries.find((u) => u.id !== mainCarryHolder?.id) || null
-        : null);
-  } else {
-    sonaHolder = hasSona
-      ? SONA
-      : orderedCarries.find(
+  const mainCarryHolder = topCarry;
+  const mainPref = mainCarryHolder ? getChampionDmgPref(mainCarryHolder) : null;
+  const subCarryHolder =
+    units.length >= 7
+      ? orderedCarries.find((u) => u.id !== mainCarryHolder?.id && pinnedCarrySet.has(u.id)) ||
+        orderedCarries.find(
           (u) =>
-            !u.isFrontline &&
-            (u.role.includes('魔法') || u.role.includes('专家'))
+            u.id !== mainCarryHolder?.id &&
+            u.cost >= 4 &&
+            mainPref &&
+            getChampionDmgPref(u) === mainPref
         ) ||
-        orderedCarries.find((u) => !u.isFrontline) ||
-        null;
+        orderedCarries.find((u) => u.id !== mainCarryHolder?.id && u.cost >= 4) ||
+        orderedCarries.find((u) => u.id !== mainCarryHolder?.id) ||
+        null
+      : null;
 
-    smeechHolder = hasSmeech
-      ? SMEECH
-      : orderedCarries.find(
-          (u) =>
-            u.id !== sonaHolder?.id &&
-            (pinnedCarrySet.has(u.id) ||
-              u.role.includes('战士') ||
-              u.role.includes('刺客') ||
-              u.role.includes('物理'))
-        ) || null;
-  }
+  const sonaHolder = hasSona
+    ? SONA
+    : orderedCarries.find(
+        (u) =>
+          !u.isFrontline &&
+          (u.role.includes('魔法') || u.role.includes('专家'))
+      ) ||
+      orderedCarries.find((u) => !u.isFrontline) ||
+      null;
+
+  const smeechHolder = hasSmeech
+    ? SMEECH
+    : orderedCarries.find(
+        (u) =>
+          u.id !== sonaHolder?.id &&
+          (pinnedCarrySet.has(u.id) ||
+            u.role.includes('战士') ||
+            u.role.includes('刺客') ||
+            u.role.includes('物理'))
+      ) || null;
 
   const getItemRole = (u: Champion): PlacedUnit['itemHolderRole'] => {
     if (mainCarryHolder && u.id === mainCarryHolder.id) return 'main_carry';
@@ -203,7 +196,7 @@ export function autoPositionBoard(
     if (u.id === subTankHolder?.id) return 1;
     if (u.id === SONA.id) return 2;
     if (u.id === SMEECH.id) return 3;
-    if (isTankUnit(u)) return 4;
+    if (isTankChampion(u)) return 4;
     if (u.isFrontline) return 5;
     if (u.attackRange <= 3) return 6;
     return 7;
@@ -218,7 +211,7 @@ export function autoPositionBoard(
       slot = claimSlot(BACKLINE_SLOTS, used);
     } else if (unit.id === SMEECH.id) {
       slot = claimSlot(MELEE_CARRY_SLOTS, used);
-    } else if (unit.id === mainTankHolder?.id || unit.id === subTankHolder?.id || isTankUnit(unit)) {
+    } else if (unit.id === mainTankHolder?.id || unit.id === subTankHolder?.id || isTankChampion(unit)) {
       slot = claimSlot(FRONTLINE_SLOTS, used);
     } else if (unit.isFrontline) {
       slot = claimSlot([...MELEE_CARRY_SLOTS, ...FRONTLINE_SLOTS], used);

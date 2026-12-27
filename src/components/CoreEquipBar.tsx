@@ -4,6 +4,7 @@ import { CHAMPIONS, CHAMPION_BY_ID } from '../data/dataset';
 import { buildMetaStrengthIndex } from '../data/metaStatsService';
 import { CHAMPION_ALIASES } from '../data/s19Meta';
 import type { Champion, CompCoreSummary, MetaStatsSnapshot, StageKey } from '../engine/types';
+import { isMeleeCarryChampion, isTankChampion } from '../engine/damageUtils';
 import { getCostBorderClass, getCostTextColor } from './uiUtils';
 
 interface CoreEquipBarProps {
@@ -21,10 +22,6 @@ type SlotTarget = {
   index: 0 | 1;
   label: string;
 };
-
-function isTankChampion(champ: Champion): boolean {
-  return champ.role.includes('坦克') || champ.name === '努努和威朗普';
-}
 
 export function CoreEquipBar({
   stageKey,
@@ -120,6 +117,12 @@ export function CoreEquipBar({
       const avgB = metaIndex.unitStatMap.get(b.id)?.smoothedAvg ?? 4.8;
       if (b.cost >= 4 && a.cost < 4) return 1;
       if (a.cost >= 4 && b.cost < 4) return -1;
+      // 主C候选优先远程输出，降低以永恩为首的近战战士被推荐为主C
+      if (editingSlot.kind === 'carry') {
+        const aMelee = isMeleeCarryChampion(a);
+        const bMelee = isMeleeCarryChampion(b);
+        if (aMelee !== bMelee) return aMelee ? 1 : -1;
+      }
       return avgA - avgB;
     });
   }, [editingSlot, query, coreCarryIds, coreTankIds, metaIndex]);

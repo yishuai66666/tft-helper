@@ -225,6 +225,18 @@ export function CoachingPanel({
 
       {effectiveTab === 'items' && (
         <div className="space-y-3 lg:space-y-2.5">
+          {variant.coreSummary?.damageFocus && (
+            <div className="rounded-xl border border-cyan-500/35 bg-cyan-950/20 p-3 text-[22px] leading-relaxed text-cyan-100 lg:rounded-lg lg:p-2 lg:text-[10.5px]">
+              <b>本局 4/5 费主C输出路线：{variant.coreSummary.damageFocus}</b>
+              <p className="mt-1 text-slate-300">
+                （娑娜/史密奇为固定双7费核心，不计入此路线）全程优先做
+                {variant.coreSummary.damageFocus === 'AP法系'
+                  ? '法术输出装（眼泪 / 大棒 / 拳套）'
+                  : '物理输出装（大剑 / 反曲弓 / 拳套）'}
+                ，前中期同系打工装可无缝继承给最终主C，不需要物理转法术；若中途改选相反类型的嫖牌核心，路线会整体重算。
+              </p>
+            </div>
+          )}
           {dynamicEquipCards.length > 0 && (
             <div className="space-y-2.5 rounded-xl border border-[#C8AA6E]/35 bg-[#0C1322] p-3.5 lg:space-y-2 lg:rounded-lg lg:p-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">

@@ -217,7 +217,6 @@ export interface CollabPreset {
 export const PIVOT_84_CARRIES: { name: string; dmg: 'ad' | 'ap' }[] = [
   { name: '金克丝', dmg: 'ad' },
   { name: '霞', dmg: 'ad' },
-  { name: '永恩', dmg: 'ad' },
   { name: '烬', dmg: 'ad' },
   { name: '阿狸', dmg: 'ap' },
   { name: '梅尔', dmg: 'ap' },

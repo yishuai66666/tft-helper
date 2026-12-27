@@ -35,8 +35,7 @@ export function StageTabs({
   }, [activeStageKey, activeVariantIndex]);
   const activeStage = stages.find((s) => s.key === activeStageKey) || stages[0];
   const activeVariant = activeStage.variants[activeVariantIndex] || activeStage.variants[0];
-  const showPivotCarryBar =
-    activeStageKey === 'lv8' && activeVariant?.key === 'lv8_pivot_84' && Boolean(onChangePivotCarryId);
+  const showPivotCarryBar = Boolean(onChangePivotCarryId);
 
   return (
     <div className="flex flex-col gap-3 lg:gap-2">
@@ -137,12 +136,17 @@ export function StageTabs({
         </span>
       </div>
 
-      {/* Pivot-84 Carry Selector */}
+      {/* Looted 4-cost pivot carry selector: drives early/mid transition and global damage route */}
       {showPivotCarryBar && (
         <div className="flex flex-wrap items-center gap-2 rounded-xl border border-orange-500/35 bg-orange-950/20 px-3 py-3 lg:gap-1.5 lg:rounded-lg lg:px-2.5 lg:py-1.5">
-          <span className="mr-1 flex w-full items-center gap-1.5 text-[24px] font-semibold text-orange-200 sm:w-auto lg:gap-1 lg:text-[11px]">
+          <span className="mr-1 flex w-full flex-wrap items-center gap-1.5 text-[24px] font-semibold text-orange-200 sm:w-auto lg:gap-1 lg:text-[11px]">
             <Crosshair className="h-5 w-5 shrink-0 text-orange-400 lg:h-3.5 lg:w-3.5" />
-            迫降 84 指定主 C：
+            嫖牌过渡核心（4费）：
+            {activeVariant?.coreSummary?.damageFocus && (
+              <span className="rounded-full border border-orange-400/40 bg-orange-500/15 px-2.5 py-0.5 text-[20px] font-bold text-orange-100 lg:px-1.5 lg:text-[9.5px]">
+                当前路线 · {activeVariant.coreSummary.damageFocus}
+              </span>
+            )}
           </span>
           <button
             type="button"
@@ -153,7 +157,7 @@ export function StageTabs({
                 : 'border-slate-700 bg-slate-900/80 text-slate-300 hover:border-orange-400/60'
             }`}
           >
-            自动最优
+            不指定（自动）
           </button>
           {PIVOT_84_CARRIES.map(({ name, dmg }) => {
             const champ = CHAMPION_BY_NAME.get(name);
@@ -169,7 +173,7 @@ export function StageTabs({
                     ? 'border-[#C8AA6E] bg-[#C8AA6E] text-slate-950 font-bold'
                     : 'border-slate-700 bg-slate-900/80 text-slate-200 hover:border-[#C8AA6E]/70'
                 }`}
-                title={`以 ${name}（${dmg === 'ad' ? 'AD物理' : 'AP法系'} · ${champ.traits.join('/')}）为核心重算迫降 84`}
+                title={`前期嫖到 ${name}（${dmg === 'ad' ? 'AD物理' : 'AP法系'} · ${champ.traits.join('/')}）时选择：前中后期全部围绕该输出路线过渡，不再物理/法术横跳`}
               >
                 <img
                   src={champ.avatarUrl}

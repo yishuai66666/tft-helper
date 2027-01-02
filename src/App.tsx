@@ -519,7 +519,7 @@ export function App() {
                         key={t.key}
                         type="button"
                         onClick={() => setMobilePanel(t.key as typeof mobilePanel)}
-                        className={`rounded-lg py-3.5 text-[26px] font-bold transition ${
+                        className={`rounded-lg py-2 text-sm font-bold transition ${
                           active
                             ? 'bg-[#C8AA6E] text-slate-950'
                             : 'text-slate-400 hover:text-slate-100'
@@ -538,7 +538,7 @@ export function App() {
                       onQuickSwapAlt={handleQuickSwapAlt}
                     />
                   ) : (
-                    <div className="gold-panel rounded-xl px-4 py-6 text-center text-[24px] text-slate-400">
+                    <div className="gold-panel rounded-xl px-4 py-5 text-center text-sm text-slate-400">
                       当前阶段暂无额外留牌与备选建议
                     </div>
                   ))}
@@ -557,16 +557,16 @@ export function App() {
                   type="button"
                   onClick={() => setShowReferenceDrawer((v) => !v)}
                   aria-expanded={showReferenceDrawer}
-                  className="flex w-full items-center justify-between gap-2 rounded-xl border border-slate-800/80 bg-[#0B111E]/70 px-3.5 py-3 text-[20px] font-medium text-slate-400 transition hover:border-slate-700 hover:text-slate-200 sm:px-4 sm:py-3.5 sm:text-[22px] lg:py-2 lg:text-xs"
+                  className="flex w-full items-center justify-between gap-2 rounded-xl border border-slate-800/80 bg-[#0B111E]/70 px-3.5 py-2.5 text-xs font-medium text-slate-400 transition hover:border-slate-700 hover:text-slate-200 sm:px-4 lg:py-2"
                 >
                   <span className="sm:hidden">参考附录 · 运营/装备/海克斯</span>
                   <span className="hidden sm:inline">参考附录（节奏 / 装备 / 海克斯）</span>
                   <span className="flex shrink-0 items-center gap-1">
                     {showReferenceDrawer ? '收起' : '展开'}
                     {showReferenceDrawer ? (
-                      <ChevronUp className="h-6 w-6 lg:h-3.5 lg:w-3.5" />
+                      <ChevronUp className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
                     ) : (
-                      <ChevronDown className="h-6 w-6 lg:h-3.5 lg:w-3.5" />
+                      <ChevronDown className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
                     )}
                   </span>
                 </button>
@@ -594,7 +594,7 @@ export function App() {
               type="button"
               aria-label="关闭"
               onClick={() => setShowBoard(false)}
-              className="sticky top-2 z-10 float-right mr-2 mt-2 flex h-12 w-12 items-center justify-center rounded-full border border-slate-600 bg-slate-900 text-2xl text-slate-200 hover:border-[#C8AA6E] lg:h-8 lg:w-8 lg:text-sm"
+              className="sticky top-2 z-10 float-right mr-2 mt-2 flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-slate-900 text-base text-slate-200 hover:border-[#C8AA6E] lg:h-8 lg:w-8 lg:text-sm"
             >
               ✕
             </button>
